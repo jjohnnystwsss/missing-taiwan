@@ -176,12 +176,12 @@
     if (!source.startsWith("hybrid:")) return sources[source].release || sources[source].title;
     return source.slice(7).split("+").map((part) => {
       const { name, release } = sources[part];
-      return release.startsWith(name) ? release : `${name}${release}`;
+      return release.startsWith(name) ? release : `${spaced(name)}${release}`;
     }).join("，加上");
   };
 
   const partsOf = (source) => (source.startsWith("hybrid:") ? source.slice(7).split("+") : [source]);
-  const credit = (keys) => [...new Set(keys)].map((x) => sources[x].license.attribution).join(" ");
+  const credit = (keys) => [...new Set(keys)].map((x) => sources[x].license.attribution).join("\n");
   const resultsOnly = (keys) => keys.filter((x) => meta.profile === "public" && sources[x].license.publish === "derived");
   const hiddenNote = (keys) => {
     const names = resultsOnly(keys).map((x) => sources[x].name);
@@ -366,7 +366,7 @@
           h("span", {}, which === "a" ? "案例甲" : "案例乙")))),
     );
     drawCases(k);
-    $("values-credit").textContent = `${credit(partsOf(state.source))} ${hiddenNote(partsOf(state.source))}`.trim();
+    $("values-credit").textContent = `${credit(partsOf(state.source))}\n${hiddenNote(partsOf(state.source))}`.trim();
     const rows = years.map((y) => {
       const e = yearData(k, y);
       return e && e.delta ? [y, e.value[target], e.n, e.full, e.n - 1, e.minus[target], e.delta[target]] : [y, null, null, null, null, null, e ? explain(e.missing) : "沒有資料"];
@@ -578,7 +578,7 @@
     }
     $("multiples-finding").textContent = parts.join("");
     const used = shown.flatMap((x) => partsOf(x.source));
-    $("multiples-credit").textContent = `${credit(used)} ${hiddenNote([...new Set(used)])}`.trim();
+    $("multiples-credit").textContent = `${credit(used)}\n${hiddenNote([...new Set(used)])}`.trim();
 
     const growth = Object.keys(sources).filter((source) => ((data.cells[source] || {}).real_gdp_growth_pct || {}).cells)
       .filter((source) => data.cells[source].real_gdp_growth_pct.cells[target].some((c) => c[2] !== null));
@@ -619,18 +619,19 @@
     const ranked = [...new Set(data.ranks.map((r) => r.source))];
     const header = ["經濟體", `${label(state.rank)}（${data.metrics.find((x) => x.key === state.rank).unit}）`, "全部的名次", `拿掉${zh[target]}後`, "同分成員"];
     const raw = rows.map((r) => [zh[r.iso3], r.value, r.rank_full, r.rank_minus, r.tie_count]);
-    const shownValue = (v) => (v === null ? (resultsOnly(ranked).length ? "不列" : "—") : grouped(v));
+    const hideValues = resultsOnly(ranked).length > 0; // 整欄都沒有數值時，不留空欄
+    const visible = (row) => (hideValues ? row.filter((_, i) => i !== 1) : row);
     box.replaceChildren(
       h("p", {}, finding, "名次往前移只是因為少了一個成員，不代表競爭力改變。"),
       h("div", { class: "controls" },
         h("label", {}, "指標 ", h("select", { "data-fk": "rank", onchange: (e) => update({ rank: e.target.value }) }, rankMetrics.map((m) => h("option", { value: m, selected: m === state.rank }, label(m))))),
         h("label", {}, "年份 ", h("select", { "data-fk": "ry", onchange: (e) => update({ ry: e.target.value }) }, years.map((y) => h("option", { value: y, selected: String(y) === state.ry }, String(y))))),
-        h("button", { type: "button", onclick: () => download(`ranks-${state.rank}-${state.ry}.csv`, header, raw) }, "下載 CSV")),
-      h("div", { class: "scroll" }, table(header, raw.map((r) => (r[2] === null
-        ? [r[0], shownValue(r[1]), "湊不齊成員，不排名", "", ""]
-        : [r[0], shownValue(r[1]), String(r[2]), r[3] === null ? "—" : `${r[3]}${r[3] < r[2] ? "（往前 1）" : ""}`, r[4] > 1 ? `${r[4]} 個同分` : "無"])),
-      { numeric: [1, 2, 3], mark: (r) => r[0] === zh[target] })),
-      h("p", { class: "note" }, `${credit(ranked)} ${hiddenNote(ranked)}`.trim()));
+        h("button", { type: "button", onclick: () => download(`ranks-${state.rank}-${state.ry}.csv`, visible(header), raw.map(visible)) }, "下載 CSV")),
+      h("div", { class: "scroll" }, table(visible(header), raw.map((r) => visible(r[2] === null
+        ? [r[0], r[1] === null ? "—" : grouped(r[1]), "湊不齊成員，不排名", "", ""]
+        : [r[0], r[1] === null ? "—" : grouped(r[1]), String(r[2]), r[3] === null ? "—" : `${r[3]}${r[3] < r[2] ? "（往前 1）" : ""}`, r[4] > 1 ? `${r[4]} 個同分` : "無"])),
+      { numeric: hideValues ? [1, 2] : [1, 2, 3], mark: (r) => r[0] === zh[target] })),
+      h("p", { class: "note credit" }, `${credit(ranked)}\n${hiddenNote(ranked)}`.trim()));
   }
 
   function drawRegression() {

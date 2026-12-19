@@ -7,13 +7,25 @@
 | `pwt11` | [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/?lang=en)，2025-10-07 發布 | CC BY 4.0 | 可放數值與衍生結果 |
 | `wdi` | 世界銀行 [World Development Indicators](https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures)，五個指標 | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses)，個別指標可能另有第三方條款 | 可放；CPI 的原始出處是 IMF，公開版只列狀態，不列數值 |
 | `dgbas` | 主計總處 [國民所得統計-常用資料-年](https://data.gov.tw/dataset/44218) | [政府資料開放授權條款第 1 版](https://data.gov.tw/license) | 可放，必須標示來源 |
-| `weo` | IMF [World Economic Outlook](https://data.imf.org/datasets/WEO)，經 [DataMapper API](https://www.imf.org/external/datamapper/api/help) | [IMF Copyright and Usage](https://www.imf.org/en/About/copyright-and-terms) | 預設完全不放，等人核准 |
+| `weo` | IMF [World Economic Outlook](https://data.imf.org/datasets/WEO)，經 [DataMapper API](https://www.imf.org/external/datamapper/api/help) | [IMF Copyright and Usage](https://www.imf.org/en/About/copyright-and-terms) | 只放算出的平均、差值與名次，並標示來源；各經濟體的原始數值不放 |
 
 ## IMF 條款的注意事項
 
 2026-12-19 查閱的條款裡，統計資料專章允許下載、衍生與散布，條件是標示來源並說明改動；商業用途要先寫信取得許可。同一頁也禁止未經許可以自動化方式大量下載。本專案對公開 API 只發五個請求，原始回應只留本機。
 
-要把 IMF 的衍生結果放進公開版，先確認用途符合條款，再把 `configs/sources.yaml` 裡 `weo` 的 `publish: withheld` 改成 `values`，重新執行 `mt run` 和 `mt export`。
+Johnny 於 2026-12-19 核准公開版放 IMF 的衍生結果並標示來源。若日後要用在商業用途，需先取得 IMF 許可。
+
+## 公開層級
+
+每個來源在 `configs/sources.yaml` 的 `license.publish` 登記一個層級，改了之後要重新執行 `mt run` 和 `mt export`：
+
+| 層級 | 公開版放什麼 |
+|---|---|
+| `values` | 數值與算出的結果 |
+| `derived` | 只放平均、差值、權重、名次等算出的結果。個別原始值留空，研究頁會說明 |
+| `withheld` | 完全不放，頁面顯示「公開版不含」 |
+
+`mt export` 和 `mt check` 會檢查：`derived` 來源沒有留下原始值，用到的來源都有標示。要注意的是，等權平均與差值已經公開，所以個別成長率可以用算式反推；`derived` 的用意是不重新散布資料表，不是保密。
 
 ## 人工下載
 

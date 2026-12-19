@@ -13,6 +13,7 @@
 - 2010–2023 年，加入或移除臺灣，平均每年差 **0.180** 個百分點。4 年拉高平均，10 年拉低。
 - 在 12 個經濟體裡，臺灣的影響排**第 7**。拿掉日本、中國、越南、香港、印度、菲律賓造成的平均差距都更大。日本最大，0.296。
 - 改用前一年人口加權，臺灣的平均差距縮小到 0.022，排第 9。
+- 用 IMF 的 World Economic Outlook（2026 年 10 月版）獨立重跑，平均每年差 0.179，也排第 7；14 年的方向都和 PWT 相同。
 
 兩個年份的例子，一個是差最多的 2020 年，一個是 PWT 的最後一年 2023 年：
 
@@ -53,7 +54,7 @@ uv run mt export --run build/study01 --profile public --out build/public
 | `validate` | 檢查雜湊、格式、版本與控制列，通過就封存 |
 | `run` | 離線重算全部表格與研究頁。`--profile pwt-only` 只跑主實驗；`--degraded` 把失敗的次要來源標成「無法判斷」後繼續 |
 | `check` | 用 SQL 從觀察值重算一次，核對所有研究不變量；公開資料夾則檢查白名單 |
-| `export` | 只用有明確發布許可的來源重算，輸出可公開的資料夾 |
+| `export` | 依每個來源登記的公開層級重算，輸出可公開的資料夾。IMF 只放算出的結果，不放個別原始數值 |
 
 結束碼：0 成功、2 參數錯、3 來源或快照無效、4 研究不變量失敗、5 公開輸出違反白名單。
 
@@ -85,6 +86,8 @@ CI 只用自造的小檔案，不下載外部資料。真資料驗收測試在�
 程式碼採 [MIT](LICENSE)。來源資料依各自條款，不在 MIT 範圍內，見 [DATA_SOURCES.md](DATA_SOURCES.md)。
 
 圖表資料：Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table", *American Economic Review*, 105(10), 3150–3182。Penn World Table 11.0，[doi:10.34894/FABVLR](https://doi.org/10.34894/FABVLR)，CC BY 4.0。年增率與選樣由本專案計算。
+
+IMF 結果：Source: International Monetary Fund, World Economic Outlook Database, October 2026, <https://data.imf.org/datasets/WEO>。平均、差值與名次由本專案計算，不是 IMF 發布的數字。
 
 ## In English
 
