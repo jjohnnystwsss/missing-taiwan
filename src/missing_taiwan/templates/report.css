@@ -168,6 +168,7 @@ pre { background: var(--tint); padding: 16px; overflow-x: auto; font-size: 13.5p
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 760px) {
   .year i { display: none; }
+  .year::before { content: "’"; }
   .ranking .wide { display: none; }
   .ranking .track { width: 40%; }
 }
