@@ -1,0 +1,60 @@
+[project]
+name = "missing-taiwan"
+version = "0.1.0"
+description = "Leave-one-out sensitivity experiments on adding or removing Taiwan in cross-country statistics"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "jjohnnystwsss" }]
+dependencies = [
+  "defusedxml>=0.7",
+  "duckdb>=1.1",
+  "httpx>=0.27",
+  "jinja2>=3.1",
+  "numpy>=2.0",
+  "openpyxl>=3.1",
+  "pandas>=2.2,<3",
+  "pyarrow>=17",
+  "pydantic>=2.8",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+]
+
+[project.scripts]
+mt = "missing_taiwan.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/missing_taiwan"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs" = "missing_taiwan/_configs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["error"]
+markers = ["realdata: needs a sealed local snapshot; skipped when it is absent"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4"]
+ignore = [
+  "RUF001", # full-width punctuation is intended in Traditional Chinese text
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]

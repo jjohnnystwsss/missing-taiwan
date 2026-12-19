@@ -1,0 +1,144 @@
+# 來源登記：網址、版本、授權與換算。換版本要另開快照並在這裡登記。
+schema_version: 1
+
+http:
+  connect_timeout: 10
+  read_timeout: 90
+  max_attempts: 3
+  # stop：遇到 429 記下 Retry-After 後停止。wait：等 Retry-After 指定的秒數再試。
+  on_429: stop
+  max_retry_after_seconds: 120
+  pause_seconds: 1.5
+  max_download_mb: 120
+  max_uncompressed_mb: 600
+
+sources:
+  pwt11:
+    kind: pwt
+    title: Penn World Table 11.0
+    publisher: Groningen Growth and Development Centre, University of Groningen
+    release: "11.0"
+    landing_url: https://www.rug.nl/ggdc/productivity/pwt/?lang=en
+    doi: https://doi.org/10.34894/FABVLR
+    # 正式實驗鎖定這個檔案；雜湊不同就停止，要用新版請另外登記。
+    pinned: true
+    control_rows: [JPN, KOR]
+    files:
+      - name: pwt110.xlsx
+        url: https://dataverse.nl/api/access/datafile/554105
+        sha256: 7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3
+    license:
+      name: CC BY 4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+      publish: values
+      attribution: >-
+        Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the
+        Penn World Table", American Economic Review, 105(10), 3150-3182. Data: Penn World Table 11.0,
+        doi:10.34894/FABVLR, CC BY 4.0. Growth rates and sample selection computed by this project.
+    metrics:
+      real_gdp_growth_pct:
+        raw_key: rgdpna
+        derived: true
+        raw_unit: 百萬 2021 美元（固定本國價格）
+        conversion: 100 × (rgdpna[t] ÷ rgdpna[t−1] − 1)
+        note: 由 rgdpna 自行換算的年增率
+      population:
+        raw_key: pop
+        raw_unit: 百萬人
+        legend: "in millions"
+        scale: 1000000
+        conversion: pop × 10⁶
+    auxiliary:
+      rgdpna:
+        raw_key: rgdpna
+        raw_unit: 百萬 2021 美元（固定本國價格）
+        legend: "in mil. 2021US$"
+        scale: 1
+        conversion: 原值
+      cgdpo:
+        raw_key: cgdpo
+        raw_unit: 百萬 2021 美元（當期 PPP，產出面）
+        legend: "in mil. 2021US$"
+        scale: 1
+        conversion: 原值
+    not_applicable:
+      gdp_usd: PWT 沒有當期美元 GDP；PPP 金額不可代用
+      gdp_pc_usd: PWT 沒有當期美元每人 GDP
+      cpi_avg_growth_pct: PWT 沒有 CPI 年增率
+
+  wdi:
+    kind: wdi
+    title: World Development Indicators
+    publisher: World Bank
+    release: null
+    landing_url: https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures
+    control_rows: [JPN, KOR]
+    data_source_label: World Development Indicators
+    files:
+      - {name: NY.GDP.MKTP.KD.ZG.zip, key: NY.GDP.MKTP.KD.ZG, url: "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv"}
+      - {name: NY.GDP.MKTP.CD.zip, key: NY.GDP.MKTP.CD, url: "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD?downloadformat=csv"}
+      - {name: NY.GDP.PCAP.CD.zip, key: NY.GDP.PCAP.CD, url: "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv"}
+      - {name: FP.CPI.TOTL.ZG.zip, key: FP.CPI.TOTL.ZG, url: "https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv"}
+      - {name: SP.POP.TOTL.zip, key: SP.POP.TOTL, url: "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv"}
+    license:
+      name: CC BY 4.0
+      url: https://datacatalog.worldbank.org/public-licenses
+      publish: values
+      attribution: "Source: World Bank, World Development Indicators, CC BY 4.0. Computation by this project."
+    metrics:
+      real_gdp_growth_pct: {raw_key: NY.GDP.MKTP.KD.ZG, raw_unit: "GDP growth (annual %)", scale: 1, conversion: 原值（%）}
+      gdp_usd: {raw_key: NY.GDP.MKTP.CD, raw_unit: "GDP (current US$)", scale: 1, conversion: 原值（美元）}
+      gdp_pc_usd: {raw_key: NY.GDP.PCAP.CD, raw_unit: "GDP per capita (current US$)", scale: 1, conversion: 原值（美元／人）}
+      cpi_avg_growth_pct: {raw_key: FP.CPI.TOTL.ZG, raw_unit: "Inflation, consumer prices (annual %)", scale: 1, conversion: 原值（%）}
+      population: {raw_key: SP.POP.TOTL, raw_unit: "Population, total", scale: 1, conversion: 原值（人）}
+
+  dgbas:
+    kind: dgbas
+    title: 國民所得統計-常用資料-年
+    publisher: 行政院主計總處
+    release: null
+    landing_url: https://data.gov.tw/dataset/44218
+    only_economies: [TWN]
+    files:
+      - name: na8101a1a.xml
+        url: https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230514/na8101a1a.xml
+    license:
+      name: 政府資料開放授權條款第 1 版
+      url: https://data.gov.tw/license
+      publish: values
+      attribution: 資料來源：行政院主計總處「國民所得統計-常用資料-年」（data.gov.tw/dataset/44218），依政府資料開放授權條款第 1 版使用，由本專案計算。
+    metrics:
+      real_gdp_growth_pct: {raw_key: "經濟成長率(%)", raw_unit: "%", scale: 1, conversion: 原值（已是年增率，不再換算）}
+      gdp_usd: {raw_key: "國內生產毛額GDP(名目值，百萬美元)", raw_unit: 百萬美元, scale: 1000000, conversion: 原值 × 10⁶}
+      gdp_pc_usd: {raw_key: "平均每人GDP(名目值，美元)", raw_unit: 美元／人, scale: 1, conversion: 原值}
+      population: {raw_key: "期中人口(人)", raw_unit: 人, scale: 1, conversion: 原值}
+    not_applicable:
+      cpi_avg_growth_pct: 此表不提供 CPI
+
+  weo:
+    kind: weo
+    title: World Economic Outlook
+    publisher: International Monetary Fund
+    release: World Economic Outlook (October 2026)
+    landing_url: https://www.imf.org/external/datamapper/api/help
+    control_rows: [JPN, KOR]
+    files:
+      - {name: NGDP_RPCH.json, key: NGDP_RPCH, url: "https://www.imf.org/external/datamapper/api/v2/NGDP_RPCH"}
+      - {name: NGDPD.json, key: NGDPD, url: "https://www.imf.org/external/datamapper/api/v2/NGDPD"}
+      - {name: NGDPDPC.json, key: NGDPDPC, url: "https://www.imf.org/external/datamapper/api/v2/NGDPDPC"}
+      - {name: PCPIPCH.json, key: PCPIPCH, url: "https://www.imf.org/external/datamapper/api/v2/PCPIPCH"}
+      - {name: LP.json, key: LP, url: "https://www.imf.org/external/datamapper/api/v2/LP"}
+    license:
+      name: IMF Copyright and Usage（含 Special Terms for Statistical Data）
+      url: https://www.imf.org/en/About/copyright-and-terms
+      # withheld：公開輸出完全不放 IMF 數值與由它算出的結果，直到有人核准。
+      publish: withheld
+      attribution: "Source: International Monetary Fund, World Economic Outlook Database, October 2026, via IMF DataMapper."
+    # 回應缺 projection-year 時，只有在這裡登記已核對的歷史區間才放行。
+    historical_through: {}
+    metrics:
+      real_gdp_growth_pct: {raw_key: NGDP_RPCH, raw_unit: Annual percent change, scale: 1, conversion: 原值（%）}
+      gdp_usd: {raw_key: NGDPD, raw_unit: Billions of U.S. dollars, scale: 1000000000, conversion: 原值 × 10⁹}
+      gdp_pc_usd: {raw_key: NGDPDPC, raw_unit: U.S. dollars per capita, scale: 1, conversion: 原值}
+      cpi_avg_growth_pct: {raw_key: PCPIPCH, raw_unit: Annual percent change, scale: 1, conversion: 原值（%）}
+      population: {raw_key: LP, raw_unit: Millions of people, scale: 1000000, conversion: 原值 × 10⁶}

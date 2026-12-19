@@ -1,0 +1,30 @@
+# 本研究的亞洲 12 經濟體樣本。這是目的性樣本，不代表亞洲總體。
+# 換樣本時必須另取 experiment_id，保留這份基準。
+schema_version: 1
+experiment_id: asia12-2010-2023-v1
+economies: [TWN, CHN, HKG, JPN, KOR, IDN, MYS, PHL, SGP, THA, VNM, IND]
+target: TWN
+years: {start: 2010, end: 2023, warmup: 2009}
+primary: {source: pwt11, indicator: real_gdp_growth_pct, weighting: equal}
+replication: {source: weo, indicator: real_gdp_growth_pct, weighting: equal}
+secondary: [population_weighted, hybrid_growth, nominal_rank, pwt_ols]
+missing_policy: strict_by_analysis
+language: zh-Hant
+
+# 以下只影響顯示，不影響計算。
+sample_label: 本研究的亞洲 12 經濟體樣本
+sample_label_en: this study's purposive sample of 12 Asian economies
+showcase_years: [2020, 2023]
+labels:
+  TWN: {zh: 臺灣, en: Taiwan}
+  CHN: {zh: 中國, en: China}
+  HKG: {zh: 香港, en: Hong Kong}
+  JPN: {zh: 日本, en: Japan}
+  KOR: {zh: 韓國, en: Korea}
+  IDN: {zh: 印尼, en: Indonesia}
+  MYS: {zh: 馬來西亞, en: Malaysia}
+  PHL: {zh: 菲律賓, en: Philippines}
+  SGP: {zh: 新加坡, en: Singapore}
+  THA: {zh: 泰國, en: Thailand}
+  VNM: {zh: 越南, en: Viet Nam}
+  IND: {zh: 印度, en: India}

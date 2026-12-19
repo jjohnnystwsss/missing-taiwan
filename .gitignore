@@ -1,0 +1,16 @@
+# 原始資料與輸出只留在本機
+/data/
+/local/
+/build/
+/runs/
+*.part
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.DS_Store
+.claude/
