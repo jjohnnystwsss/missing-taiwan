@@ -4,6 +4,8 @@
 
 **Does the answer change when Taiwan is left out of cross-country statistics?**
 
+**[Open the results page](https://jjohnnystwsss.github.io/missing-taiwan/)** · [Interactive report, in Traditional Chinese](https://jjohnnystwsss.github.io/missing-taiwan/report.html)
+
 Files downloaded from the World Bank's World Development Indicators (WDI) have no row for Taiwan, so a comparison built only on them runs without it. This project turns that gap into an experiment you can rerun: take the same year, the same source and the same 12 Asian economies, compute the average real GDP growth rate with and without Taiwan, then leave out every other economy in turn to see whether Taiwan's effect is large.
 
 **Short answer: the average moves by 0.180 percentage points a year, and Taiwan ranks 7th of 12. Its effect is not unusually large.** Leaving out Japan, China, Viet Nam, Hong Kong, India or the Philippines moves the average more.
