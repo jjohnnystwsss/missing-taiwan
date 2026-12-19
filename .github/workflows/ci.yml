@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      # 只用自造的小檔案。真資料驗收在沒有本機快照時會自動略過。
+      - run: uv run pytest -q
+      - name: 合成資料走完整流程
+        run: |
+          uv run mt demo --out build/demo
+          uv run mt check --run build/demo
+          uv run mt export --run build/demo --profile public --out build/public
+          uv run mt check --run build/public

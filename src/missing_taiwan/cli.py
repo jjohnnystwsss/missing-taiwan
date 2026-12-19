@@ -86,7 +86,10 @@ def fetch_command(
     if failed:
         typer.echo("\n" + manual_guide(target, settings, failed), err=True)
         raise SnapshotError(f"{len(failed)} 個檔案沒有取得。這是來源錯誤，不代表來源沒有臺灣資料")
-    typer.echo(f"下載完成。下一步：uv run mt validate --snapshot {snapshot}")
+    if target.manifest["status"] == "sealed":
+        typer.echo("快照已封存，沒有需要下載的檔案。")
+    else:
+        typer.echo(f"檔案齊全。下一步：uv run mt validate --snapshot {snapshot}")
 
 
 @app.command("ingest")

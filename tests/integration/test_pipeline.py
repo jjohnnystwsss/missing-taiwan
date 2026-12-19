@@ -250,3 +250,16 @@ def test_public_whitelist_rejects_withheld_rows(copy, tmp_path):
         with pytest.raises(PublishError, match=message):
             check_public(public)
         (public / name).write_bytes(kept)
+
+
+def test_export_refuses_and_keeps_the_previous_public_folder(copy, tmp_path):
+    public = tmp_path / "public"
+    export(copy, public)
+    before = (public / "manifest.json").read_bytes()
+    manifest = json.loads((copy / "manifest.json").read_text())
+    manifest["config"]["sources"]["pwt11"]["license"]["attribution"] = "見 /Users/someone/notes.txt"
+    (copy / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False))
+    reseal(copy)
+    with pytest.raises(PublishError, match="本機路徑"):
+        export(copy, public)
+    assert (public / "manifest.json").read_bytes() == before
