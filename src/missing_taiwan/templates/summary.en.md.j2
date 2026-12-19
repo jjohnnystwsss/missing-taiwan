@@ -1,0 +1,50 @@
+{% if meta.synthetic %}
+> **SYNTHETIC TEST DATA.** Every number below is made up to demonstrate the software.
+
+{% endif %}
+# Missing Taiwan: does the answer change when Taiwan is left out of cross-country statistics?
+
+**Question.** Same year, same source, same list of economies. How much does the average real GDP growth rate move when {{ facts.target_en }} is included or left out, and is that large compared with leaving out any other economy?
+
+**Design.** {{ config.sample_label_en[0]|upper }}{{ config.sample_label_en[1:] }}: {{ facts.en.values()|join(", ") }}. {{ meta.years|first }}–{{ meta.years|last }}. For every year we compute the mean of all {{ facts.n }} economies and the mean after dropping one, for each economy in turn. A year is skipped if any member is missing; nothing is imputed. This is a purposive sample, not an estimate for Asia.
+
+{% if facts.own %}
+**Result ({{ sources[meta.primary].title }}, equal weights).** Including {{ facts.target_en }} changes the yearly average by {{ facts.own.mean_abs_delta_pp|pct }} percentage points on average in absolute terms ({{ facts.own.mean_signed_delta_pp|pp }} with sign). It raises the average in {{ facts.positive }} years and lowers it in {{ facts.negative }}{% if facts.flat %} (no change in {{ facts.flat }}){% endif %}. The largest change is {{ facts.peak_delta|pp }} in {{ facts.own.max_abs_year }}. {{ facts.target_en }} ranks {{ facts.own.influence_rank }} of {{ facts.n }} by mean absolute change; the largest is {{ facts.en[facts.top.iso3] }} at {{ facts.top.mean_abs_delta_pp|pct }}.
+
+| Year | All {{ facts.n }} (%) | Without {{ facts.target_en }} (%) | Difference (pp) |
+|---|---:|---:|---:|
+{% for year in meta.years %}
+{% if year in facts.by_year %}
+{% set row = facts.by_year[year] %}
+| {{ year }} | {{ row.full|pct }} | {{ row.minus|pct }} | {{ row.delta|pp }} |
+{% else %}
+| {{ year }} | not computable | | |
+{% endif %}
+{% endfor %}
+{% else %}
+**Result.** No year in the primary source has a complete panel, so nothing is reported.
+{% endif %}
+{% if facts.other_ranks %}
+
+**Other series.** Rank of {{ facts.target_en }} by mean absolute change:
+
+| Series | Rank | Mean absolute change (pp) | Years |
+|---|---:|---:|---:|
+{% for row in facts.other_ranks %}
+| {{ row.label_en }}, {{ "population weights" if row.analysis == "population_weighted" else "equal weights" }} | {{ row.influence_rank }} of {{ facts.n }} | {{ row.mean_abs_delta_pp|pct }} | {{ row.valid_years }}/{{ row.expected_years }} |
+{% endfor %}
+
+Hybrid series take the other members from WDI and only {{ facts.target_en }} from the second source. No institution publishes them.
+{% endif %}
+
+**Where is {{ facts.target_en }} listed?** {% if facts.listed %}A separate row exists in: {{ facts.listed_en|join(", ") }}. {% endif %}{% if facts.unlisted %}No row in the downloaded files of: {{ facts.unlisted_en|join(", ") }}. {% endif %}{% if facts.unknown %}Not determined in this run: {{ facts.unknown_en|join(", ") }}. {% endif %}A missing row does not tell us whether the database has a code for the economy or whether published aggregates include it.
+
+**Limits.** Descriptive statistics only: no causal claim, no significance test, and no inference about why a source lists or omits an economy. Results depend on the chosen sample. Historical values may contain estimates and later revisions.
+
+**Data.**
+
+{% for source in sources.values() if source.state == "ok" %}
+- {{ source.license.attribution_en or source.license.attribution }}
+{% endfor %}
+
+run_id `{{ meta.run_id }}`, Missing Taiwan {{ meta.version }}.

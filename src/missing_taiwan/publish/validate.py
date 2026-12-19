@@ -25,6 +25,7 @@ RUN_FILES = {
     "report.html",
     "methods.md",
     "summary.en.md",
+    "figure-deltas.svg",
 }
 PUBLIC_FILES = frozenset(
     {
@@ -37,6 +38,7 @@ PUBLIC_FILES = frozenset(
         "report.html",
         "methods.md",
         "summary.en.md",
+        "figure-deltas.svg",
     }
 )
 SYNTHETIC_MARK = "合成測試資料"
@@ -293,6 +295,15 @@ def _no_withheld_json(folder: Path, withheld: list[str]) -> None:
         "audit.json": json.loads((folder / "audit.json").read_text(encoding="utf-8")),
         "regression.json": json.loads((folder / "regression.json").read_text(encoding="utf-8")),
     }
+    metadata = {"sources", "config", "files"}  # 出處與授權說明本來就要列出來
+
+    def has_number(node: object) -> bool:
+        if isinstance(node, dict):
+            return any(has_number(child) for child in node.values())
+        if isinstance(node, list):
+            return any(has_number(child) for child in node)
+        return isinstance(node, (int, float)) and not isinstance(node, bool)
+
     numeric = {
         "value",
         "value_a",
@@ -316,7 +327,11 @@ def _no_withheld_json(folder: Path, withheld: list[str]) -> None:
             carries = any(isinstance(node.get(k), (int, float)) for k in numeric) or isinstance(values, dict)
             if carries and tokens & set(withheld):
                 raise PublishError(f"{name} 含有未核准來源的數值")
-            for child in node.values():
+            for key, child in node.items():
+                if key in metadata:
+                    continue
+                if set(re.split(r"[:+|]", key)) & set(withheld) and has_number(child):
+                    raise PublishError(f"{name} 含有未核准來源 {key} 的數值")
                 walk(child, name)
         elif isinstance(node, list):
             for child in node:

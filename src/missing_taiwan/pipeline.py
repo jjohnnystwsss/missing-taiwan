@@ -84,7 +84,7 @@ def analyse(
     skipped: list[dict[str, str]] = []
 
     def unavailable(source: str) -> str:
-        return f"{source}：{failed.get(source) or absent.get(source) or '沒有資料'}"
+        return f"{config.sources[source].title}：{failed.get(source) or absent.get(source) or '沒有資料'}"
 
     def skip(analysis: str, source: str, reason: str) -> None:
         skipped.append({"analysis": analysis, "source": source, "reason": reason})

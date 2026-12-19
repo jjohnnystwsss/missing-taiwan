@@ -12,7 +12,7 @@ from typing import Literal
 
 import pandas as pd
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 TOLERANCE = 1e-10
 
@@ -189,6 +189,7 @@ class License(_Strict):
     url: str
     publish: Literal["values", "withheld"]
     attribution: str
+    attribution_en: str | None = None
 
 
 class DocumentedFact(_Strict):
@@ -238,7 +239,7 @@ class HttpConfig(_Strict):
     max_uncompressed_mb: float = 600
 
 
-SECONDARY = ("population_weighted", "hybrid_growth", "nominal_rank", "pwt_ols")
+KIND_ORDER = ("pwt", "wdi", "dgbas", "weo")
 
 
 class Config(_Strict):
@@ -259,6 +260,12 @@ class Config(_Strict):
     synthetic: bool = False
     http: HttpConfig = HttpConfig()
     sources: dict[str, SourceConfig]
+
+    @field_validator("sources", mode="after")
+    @classmethod
+    def _fixed_order(cls, sources: dict[str, SourceConfig]) -> dict[str, SourceConfig]:
+        """順序固定，不受 YAML 或 JSON 的鍵順序影響。"""
+        return dict(sorted(sources.items(), key=lambda item: (KIND_ORDER.index(item[1].kind), item[0])))
 
     @model_validator(mode="after")
     def _consistent(self) -> Config:

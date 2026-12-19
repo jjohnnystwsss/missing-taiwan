@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>{{ "合成示範：" if meta.synthetic else "" }}從跨國統計中拿掉{{ facts.target_zh }}，結論會變嗎？</title>
+<style>{{ css|safe }}</style>
+</head>
+<body>
+{% if meta.synthetic %}
+<p class="banner" data-synthetic="true">合成測試資料：這一頁的所有數字都是編的，只用來示範程式。</p>
+{% endif %}
+<a class="skip" href="#values">跳到主要結果</a>
+
+<header class="wrap top">
+  <h1>從跨國統計中<span class="keep">拿掉{{ facts.target_zh }}</span>，結論會變嗎？</h1>
+  <p class="lede">同一年、同一個來源、同一組經濟體，只差要不要算進{{ facts.target_zh }}。這裡比較兩種算法的平均實質 GDP 成長率，再把其他經濟體也逐一拿掉，看{{ facts.target_zh }}造成的差距算大還是小。</p>
+  <dl class="answers">
+    <div>
+      <dt>哪些資料集單列{{ facts.target_zh }}？</dt>
+      <dd>
+        {% if facts.listed %}{{ names(facts.listed) }}有單列。{% endif %}
+        {% if facts.unlisted %}{{ names(facts.unlisted) }}的下載檔沒有{{ facts.target_zh }}這一列。{% endif %}
+        {% if facts.unknown %}{{ names(facts.unknown) }}這次沒有納入或讀取失敗，無法判斷。{% endif %}
+        <a href="#coverage">看逐年狀態</a>
+      </dd>
+    </div>
+    <div>
+      <dt>加入或移除{{ facts.target_zh }}，差多少？</dt>
+      <dd>
+        {% if facts.own %}
+        依 {{ sources[meta.primary].name }}，{{ meta.years|first }}–{{ meta.years|last }} 年平均每年差 <strong>{{ facts.own.mean_abs_delta_pp|pct }}</strong> 個百分點。{{ facts.positive }} 年拉高平均，{{ facts.negative }} 年拉低{% if facts.flat %}，{{ facts.flat }} 年沒有差{% endif %}。差最多的是 {{ facts.own.max_abs_year }} 年，{{ facts.peak_delta|pp }}。
+        {% else %}
+        主要來源沒有任何一年湊得齊全部成員，無法計算。
+        {% endif %}
+      </dd>
+    </div>
+    <div>
+      <dt>跟拿掉別的經濟體比，算大嗎？</dt>
+      <dd>
+        {% if facts.own %}
+        {{ facts.n }} 個經濟體裡排第 <strong>{{ facts.own.influence_rank }}</strong>。{% if facts.bigger %}拿掉{{ names(facts.bigger) }}造成的平均差距都更大。{% else %}沒有其他經濟體造成更大的平均差距。{% endif %}
+        {% endif %}
+      </dd>
+    </div>
+  </dl>
+  <p class="note">這是描述統計。樣本是{{ meta.sample_label }}，事先選定，不代表整個亞洲；差距只說明平均值對成員名單有多敏感，不說明原因，也不評論任何資料機構。</p>
+</header>
+
+<noscript>
+  <div class="wrap">
+    <p>圖表需要 JavaScript。以下是主要來源（{{ sources[meta.primary].title }}，等權平均）的完整數字。</p>
+    <table>
+      <caption>逐年：全部 {{ facts.n }} 個，與拿掉{{ facts.target_zh }}後的 {{ facts.n - 1 }} 個</caption>
+      <thead><tr><th scope="col">年</th><th scope="col">{{ facts.target_zh }}成長率（%）</th><th scope="col">全部平均（%）</th><th scope="col">拿掉後（%）</th><th scope="col">差（百分點）</th></tr></thead>
+      <tbody>
+      {% for year, row in facts.by_year|dictsort %}
+        <tr><th scope="row">{{ year }}</th><td>{{ row.value|pct(6) }}</td><td>{{ row.full|pct(6) }}</td><td>{{ row.minus|pct(6) }}</td><td>{{ row.delta|pp(6) }}</td></tr>
+      {% endfor %}
+      {% for year, reason in facts.missing_years|dictsort %}
+        <tr><th scope="row">{{ year }}</th><td colspan="4">無法計算：{{ reason }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <table>
+      <caption>逐一拿掉每個經濟體的平均絕對差</caption>
+      <thead><tr><th scope="col">名次</th><th scope="col">經濟體</th><th scope="col">平均絕對差（百分點）</th><th scope="col">有效年數</th></tr></thead>
+      <tbody>
+      {% for row in facts.influence %}
+        <tr><td>{{ row.influence_rank }}</td><th scope="row">{{ facts.zh[row.iso3] }}</th><td>{{ row.mean_abs_delta_pp|pct(6) }}</td><td>{{ row.valid_years }}／{{ row.expected_years }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</noscript>
+
+<main hidden id="app">
+  <div class="scope">
+    <div class="toolbar">
+      <div class="wrap toolbar-row">
+        <label>資料來源 <select id="source"></select></label>
+        <fieldset class="segmented" id="weight"><legend>權重</legend></fieldset>
+        <p class="toolbar-note" id="series-note"></p>
+      </div>
+    </div>
+
+    <section class="wrap" id="values" aria-labelledby="h-values">
+      <h2 id="h-values">每一年差多少</h2>
+      <p class="finding" id="values-finding"></p>
+      <figure>
+        <figcaption id="values-caption"></figcaption>
+        <div class="chart" id="chart-deltas"></div>
+      </figure>
+      <div class="pick" id="pick"></div>
+      <div class="cases" id="cases"></div>
+      <details id="values-table"><summary>逐年數字</summary><div class="table-tools"></div><div class="scroll"></div></details>
+    </section>
+
+    <section class="wrap" id="influence" aria-labelledby="h-influence">
+      <h2 id="h-influence">跟拿掉其他經濟體比</h2>
+      <p class="finding" id="influence-finding"></p>
+      <div class="split">
+        <figure>
+          <figcaption id="influence-caption"></figcaption>
+          <div class="chart" id="chart-influence"></div>
+        </figure>
+        <figure>
+          <figcaption id="compare-caption"></figcaption>
+          <div class="chart" id="chart-compare"></div>
+        </figure>
+      </div>
+      <details id="influence-table"><summary>完整排序</summary><div class="table-tools"></div><div class="scroll"></div></details>
+    </section>
+  </div>
+
+  <section class="wrap" id="coverage" aria-labelledby="h-coverage">
+    <h2 id="h-coverage">資料裡到底有沒有{{ facts.target_zh }}</h2>
+    <p>「資料庫有代碼」「下載檔有這一列」「那一年有數字」「彙總值有算進去」是四件不同的事，不能互相推論。</p>
+    <div class="scroll" id="presence"></div>
+    <h3>每個來源、每項指標的有效格數</h3>
+    <p>分母是這個來源應該提供的「經濟體 × 年」格數。各來源分母不同，不能拿來比較品質。點一格看逐年狀態與出處。</p>
+    <div class="scroll" id="coverage-matrix"></div>
+    <div id="coverage-detail" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" id="sensitivity" aria-labelledby="h-sensitivity">
+    <h2 id="h-sensitivity">換來源、換問法，結果還一樣嗎</h2>
+    <h3>同一年、同一把尺</h3>
+    <p id="multiples-finding"></p>
+    <div class="multiples" id="chart-multiples"></div>
+    <details id="comparison-table"><summary>來源之間的差異</summary><div class="table-tools"></div><div class="scroll"></div></details>
+
+    <h3>名次與前五名單</h3>
+    <div id="ranks"></div>
+
+    <h3>起始所得與後續成長</h3>
+    <div id="regression"></div>
+  </section>
+
+  <section class="wrap" id="reproduce" aria-labelledby="h-reproduce">
+    <h2 id="h-reproduce">怎麼重現</h2>
+    <h3>算法</h3>
+    <ul class="formulas">
+      <li>全部平均：<code>full = Σ gᵢ ÷ N</code></li>
+      <li>拿掉 j 之後：<code>minusⱼ = Σᵢ≠ⱼ gᵢ ÷ (N − 1)</code></li>
+      <li>差值：<code>deltaⱼ = full − minusⱼ</code>，並以 <code>(gⱼ − full) ÷ (N − 1)</code> 驗算。每年所有 delta 加總為零。</li>
+      <li>影響：各年 <code>|deltaⱼ|</code> 的平均。等權差值由「這個成員離平均多遠」和「樣本有幾個」共同決定，這是算式的性質，不是經濟發現。</li>
+      <li>人口加權：用同一來源的前一年人口，拿掉成員後重新正規化。這是以人口加權的成長率平均，不是區域 GDP 成長率。</li>
+      <li>任何成員缺值，那一年就不算，不會改成少一個成員的比較。</li>
+    </ul>
+    <h3>輸入檔案</h3>
+    <div class="scroll" id="files"></div>
+    <h3>重跑</h3>
+    <pre><code>uv sync --frozen
+uv run mt fetch --config configs/asia12.yaml --snapshot {{ meta.snapshot_id }}
+uv run mt validate --snapshot {{ meta.snapshot_id }} --config configs/asia12.yaml
+uv run mt run --snapshot {{ meta.snapshot_id }} --config configs/asia12.yaml --out build/{{ meta.snapshot_id }} --offline
+uv run mt check --run build/{{ meta.snapshot_id }}</code></pre>
+    <h3>限制</h3>
+    <ul>
+      <li>{{ meta.sample_label }}是目的性樣本。換一組成員，數字和名次都會改變。</li>
+      <li>一次只拿掉一個成員，看不出同時缺兩個以上的情況。</li>
+      <li>各來源的基期、修訂時間和估計方法不同。來源間有差異時，單看差額無法知道哪個比較準。IMF 的歷史值也可能含估計與後續修訂。</li>
+      <li>沒有檢定、信賴區間或因果推論。迴歸只描述這 {{ facts.n }} 個點。</li>
+    </ul>
+    {% if payload.skipped %}
+    <h3>這次沒有執行的分析</h3>
+    <ul>{% for item in payload.skipped %}<li>{{ item.label }}：{{ item.reason }}</li>{% endfor %}</ul>
+    {% endif %}
+    <h3>引用圖說</h3>
+    <div class="captions">
+      <div><p lang="zh-Hant" id="cite-zh"></p><button type="button" data-copy="cite-zh">複製中文圖說</button></div>
+      <div><p lang="en" id="cite-en"></p><button type="button" data-copy="cite-en">複製英文圖說</button></div>
+    </div>
+    <h3>下載</h3>
+    <p id="downloads"></p>
+    <h3>資料授權</h3>
+    <ul>
+    {% for key, source in sources.items() %}
+      <li>{{ source.title }}：{{ source.license.name }}。{{ source.license.attribution }}{% if source.state == "withheld" %}（{{ source.reason }}）{% endif %}</li>
+    {% endfor %}
+      <li>程式碼採 MIT 授權。來源資料依各自條款，不在 MIT 範圍內。</li>
+    </ul>
+    <p class="note">run_id <code>{{ meta.run_id }}</code>，實驗 {{ meta.experiment_id }}，快照 {{ meta.snapshot_id }}，程式版本 {{ meta.version }}{% if meta.run_profile != "full" %}，只執行 {{ meta.run_profile }}{% endif %}{% if meta.profile == "public" %}，公開版{% endif %}。</p>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script type="application/json" id="data">{{ data|safe }}</script>
+<script>{{ js|safe }}</script>
+</body>
+</html>

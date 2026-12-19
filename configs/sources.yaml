@@ -116,6 +116,10 @@ sources:
       url: https://data.gov.tw/license
       publish: values
       attribution: 資料來源：行政院主計總處「國民所得統計-常用資料-年」（data.gov.tw/dataset/44218），依政府資料開放授權條款第 1 版使用，由本專案計算。
+      attribution_en: >-
+        Source: Directorate-General of Budget, Accounting and Statistics (DGBAS), Executive Yuan, Taiwan,
+        annual national accounts series (data.gov.tw/dataset/44218), Open Government Data License, version 1.0.
+        Computation by this project.
     metrics:
       real_gdp_growth_pct: {raw_key: "經濟成長率(%)", raw_unit: "%", scale: 1, conversion: 原值（已是年增率，不再換算）}
       gdp_usd: {raw_key: "國內生產毛額GDP(名目值，百萬美元)", raw_unit: 百萬美元, scale: 1000000, conversion: 原值 × 10⁶}

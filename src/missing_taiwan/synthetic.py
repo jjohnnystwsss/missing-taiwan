@@ -193,7 +193,7 @@ POPULATION = {
     "TWN": dict.fromkeys(YEARS, 2000000),
 }
 START_LEVEL = {"AAA": 40_000.0, "BBB": 8_000.0, "TWN": 50_000.0}
-NAMES = {"AAA": "甲地（合成）", "BBB": "乙地（合成）", "TWN": "臺灣（合成數字）"}
+NAMES = {"AAA": "甲地", "BBB": "乙地", "TWN": "合成臺灣"}
 
 
 def demo_config() -> Config:

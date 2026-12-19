@@ -1,0 +1,86 @@
+{% if meta.synthetic %}
+> **合成測試資料**：以下數字都是編的，只用來示範程式。
+
+{% endif %}
+# 方法與版本
+
+- run_id：`{{ meta.run_id }}`
+- 實驗：`{{ meta.experiment_id }}`，快照 `{{ meta.snapshot_id }}`，程式版本 {{ meta.version }}
+- 執行範圍：{{ meta.run_profile }}{{ "（有來源讀取失敗，降級執行）" if meta.degraded else "" }}{{ "，公開版" if meta.profile == "public" else "" }}
+
+## 樣本
+
+{{ config.sample_label }}：{{ names(facts.zh.values()|list) }}。期間 {{ meta.years|first }}–{{ meta.years|last }} 年，{{ config.years.warmup }} 年只用於計算年增率與落後一期的人口權重。這是事先選定的目的性樣本，不代表整個亞洲。
+
+## 算法
+
+固定每年完整樣本 S，N = {{ facts.n }}。
+
+```text
+full_t      = Σ g_it ÷ N                  （i 屬於 S）
+minus_jt    = Σ g_it ÷ (N − 1)            （i 屬於 S，不含 j）
+delta_jt    = full_t − minus_jt
+check       = (g_jt − full_t) ÷ (N − 1)
+influence_j = 各年 |delta_jt| 的平均
+```
+
+- 每一格驗算 delta 與 check，每年所有 delta 加總為零，容差 1e−10。
+- 任何成員缺值，該來源該年不計算，不會改成少一個成員的比較。缺值不補零、不向前填補，也不用其他來源代替。
+- 人口加權使用同一來源的前一年人口，剔除後重新正規化。這是以人口加權的成長率平均，不是區域 GDP 成長率。
+- 混合來源固定 WDI 的非{{ facts.target_zh }}成員，分別加入主計總處或 IMF 的{{ facts.target_zh }}成長率，結果另列，不寫回 WDI。
+- 名次由高到低，同分同名次（1、2、2、4），只用 IMF 同一版的當期美元資料。
+- 迴歸是含截距的最小平方法，每個經濟體一個點，不做推論統計。
+
+等權差值由「成員離平均多遠」和「樣本數」共同決定，這是算式的性質，不是經濟發現。
+
+## 主要結果（{{ sources[meta.primary].title }}，等權）
+
+| 年 | {{ facts.target_zh }}成長率（%） | 全部 {{ facts.n }} 個（%） | 拿掉{{ facts.target_zh }}後（%） | 差（百分點） |
+|---|---:|---:|---:|---:|
+{% for year in meta.years %}
+{% if year in facts.by_year %}
+{% set row = facts.by_year[year] %}
+| {{ year }} | {{ row.value|pct(6) }} | {{ row.full|pct(6) }} | {{ row.minus|pct(6) }} | {{ row.delta|pp(6) }} |
+{% else %}
+| {{ year }} | 無法計算：{{ facts.missing_years.get(year, "沒有資料") }} | | | |
+{% endif %}
+{% endfor %}
+
+| 名次 | 拿掉 | 平均絕對差 | 帶符號平均 | 最大絕對差的年份 | 有效年數 |
+|---:|---|---:|---:|---:|---:|
+{% for row in facts.influence %}
+| {{ row.influence_rank }} | {{ facts.zh[row.iso3] }} | {{ row.mean_abs_delta_pp|pct(6) }} | {{ row.mean_signed_delta_pp|pp(6) }} | {{ row.max_abs_year }} | {{ row.valid_years }}／{{ row.expected_years }} |
+{% endfor %}
+
+## 來源
+
+{% for key, source in sources.items() %}
+### {{ source.title }}
+
+- 發布者：{{ source.publisher }}，{{ source.landing_url }}
+- 授權：{{ source.license.name }}，{{ source.license.url }}
+- 標示：{{ source.license.attribution }}
+{% if source.state == "ok" %}
+- 版本：{{ source.release }}
+{% else %}
+- 狀態：{{ source.reason }}
+{% endif %}
+{% for file in source.files %}
+- `{{ file.file }}`，SHA-256 `{{ file.sha256 }}`，取得時間 {{ file.retrieved_at_utc }}，{{ file.url }}
+{% endfor %}
+
+{% endfor %}
+## 限制
+
+- 換一組成員，數字和名次都會改變。
+- 一次只剔除一個成員，看不出同時缺兩個以上的情況。
+- 各來源的基期、修訂時間與估計方法不同，單看差額無法知道哪個比較準。歷史值也可能含估計與後續修訂。
+- 沒有檢定、信賴區間或因果推論，也不推論任何資料機構的動機。
+{% if payload.skipped %}
+
+## 沒有執行的分析
+
+{% for item in payload.skipped %}
+- {{ item.label }}：{{ item.reason }}
+{% endfor %}
+{% endif %}
