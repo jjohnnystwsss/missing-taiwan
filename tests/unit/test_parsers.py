@@ -82,14 +82,14 @@ def test_wdi_duplicate_rows(tmp_path, demo):
     observations = parse_snapshot("wdi", wdi_files(tmp_path / "a", demo, data, extra_rows=[same]), demo)
     assert cell(observations, "real_gdp_growth_pct", "AAA", 2023)["canonical_value"] == 2.0
     other = [*same[:-1], "2.5"]
-    with pytest.raises(SourceParseError, match=r"第 8 行, 2023 欄：重複鍵"):
+    with pytest.raises(SourceParseError, match=r"第 8 行，2023 欄：重複鍵"):
         parse_snapshot("wdi", wdi_files(tmp_path / "b", demo, data, extra_rows=[other]), demo)
 
 
 @pytest.mark.parametrize("bad", ["n/a", "NaN", "Infinity", "1,2"])
 def test_wdi_illegal_numbers_report_the_line(tmp_path, demo, bad):
     data = {"AAA": FULL, "BBB": {**FULL, 2022: bad}}
-    with pytest.raises(SourceParseError, match="第 7 行, 2022 欄"):
+    with pytest.raises(SourceParseError, match="第 7 行，2022 欄"):
         parse_snapshot("wdi", wdi_files(tmp_path, demo, data), demo)
 
 

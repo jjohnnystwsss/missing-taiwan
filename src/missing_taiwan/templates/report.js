@@ -79,10 +79,15 @@
 
   /* ---------- 提示框與鍵盤 ---------- */
   const tip = $("tip");
+  let tipOwner = null;
   function showTip(element, lines) {
+    tipOwner = element;
     tip.replaceChildren(h("strong", {}, lines[0]), ...lines.slice(1).map((line) => h("span", {}, line)));
     tip.hidden = false;
-    const box = element.getBoundingClientRect();
+    placeTip();
+  }
+  function placeTip() {
+    const box = tipOwner.getBoundingClientRect();
     const size = tip.getBoundingClientRect();
     const left = Math.min(Math.max(8, box.left + box.width / 2 - size.width / 2), innerWidth - size.width - 8);
     const above = box.top - size.height - 10;
@@ -90,7 +95,12 @@
     tip.style.top = `${above > 8 ? above : Math.min(box.bottom + 10, innerHeight - size.height - 8)}px`;
   }
   const hideTip = () => { tip.hidden = true; };
-  addEventListener("scroll", hideTip, { passive: true });
+  // 用鍵盤移到圖上時瀏覽器會自動捲動，提示框要跟著走，不能被當成使用者捲開。
+  addEventListener("scroll", () => {
+    if (tip.hidden) return;
+    if (tipOwner === document.activeElement) placeTip();
+    else hideTip();
+  }, { passive: true });
   addEventListener("keydown", (event) => { if (event.key === "Escape") hideTip(); });
 
   /** 一組圖形只佔一個 Tab 停留點，方向鍵在裡面移動，Enter 或空白鍵選取。 */
@@ -164,7 +174,10 @@
   }
   const releaseOf = (source) => {
     if (!source.startsWith("hybrid:")) return sources[source].release || sources[source].title;
-    return source.slice(7).split("+").map((part) => `${sources[part].name}（${sources[part].release}）`).join("＋");
+    return source.slice(7).split("+").map((part) => {
+      const { name, release } = sources[part];
+      return release.startsWith(name) ? release : `${name}${release}`;
+    }).join("，加上");
   };
 
   /* ---------- 以零為中心的逐年直條圖 ---------- */
@@ -701,7 +714,7 @@
     const own = influenceOf(k).find((r) => r.iso3 === target);
     const involved = state.source.replace("hybrid:", "").split("+");
     const credit = involved.map((x) => `${sources[x].title}（${sources[x].license.name}）`).join("、");
-    const creditEn = involved.map((x) => `${sources[x].title} (${sources[x].license.name})`).join(" and ");
+    const creditEn = involved.map((x) => `${sources[x].title_en} (${sources[x].license.name_en || sources[x].license.name})`).join(" and ");
     const tail = own ? `平均絕對差 ${fixed(own.mean_abs_delta_pp)} 個百分點，在 ${N} 個經濟體中排第 ${own.influence_rank}。` : "沒有可計算的年份。";
     const synthetic = meta.synthetic ? ["合成測試資料。", "SYNTHETIC TEST DATA. "] : ["", ""];
     $("cite-zh").textContent = `${synthetic[0]}圖：加入與移除${zh[target]}時，${meta.sample_label}的${weightName()}平均實質 GDP 成長率之差，${years[0]}–${years[years.length - 1]} 年，單位百分點。${tail}資料：${credit}；${current.hybrid ? "混合來源，" : ""}由 Missing Taiwan ${meta.version} 計算，run_id ${meta.run_id}。描述統計，不作因果解釋。`;

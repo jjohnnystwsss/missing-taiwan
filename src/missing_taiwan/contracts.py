@@ -188,6 +188,7 @@ class License(_Strict):
     name: str
     url: str
     publish: Literal["values", "withheld"]
+    name_en: str | None = None
     attribution: str
     attribution_en: str | None = None
 
@@ -204,6 +205,7 @@ class DocumentedFact(_Strict):
 class SourceConfig(_Strict):
     kind: Literal["pwt", "wdi", "dgbas", "weo"]
     title: str
+    title_en: str | None = None
     publisher: str
     release: str | None = None
     landing_url: str

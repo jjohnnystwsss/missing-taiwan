@@ -104,6 +104,7 @@ sources:
   dgbas:
     kind: dgbas
     title: 國民所得統計-常用資料-年
+    title_en: DGBAS annual national accounts series
     publisher: 行政院主計總處
     release: null
     landing_url: https://data.gov.tw/dataset/44218
@@ -113,6 +114,7 @@ sources:
         url: https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230514/na8101a1a.xml
     license:
       name: 政府資料開放授權條款第 1 版
+      name_en: Open Government Data License, version 1.0
       url: https://data.gov.tw/license
       publish: values
       attribution: 資料來源：行政院主計總處「國民所得統計-常用資料-年」（data.gov.tw/dataset/44218），依政府資料開放授權條款第 1 版使用，由本專案計算。
@@ -143,6 +145,7 @@ sources:
       - {name: LP.json, key: LP, url: "https://www.imf.org/external/datamapper/api/v2/LP"}
     license:
       name: IMF Copyright and Usage（含 Special Terms for Statistical Data）
+      name_en: IMF Copyright and Usage
       url: https://www.imf.org/en/About/copyright-and-terms
       # withheld：公開輸出完全不放 IMF 數值與由它算出的結果，直到有人核准。
       publish: withheld

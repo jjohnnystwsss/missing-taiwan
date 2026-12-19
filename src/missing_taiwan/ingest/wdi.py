@@ -85,7 +85,7 @@ def _parse_main(rows, name, metric, metric_spec, spec, config, into) -> None:
         label = row[column["Country Name"]].strip()
         for year in config.years.with_warmup:
             raw = row[column[str(year)]].strip()
-            locator = f"{where}, {year} 欄"
+            locator = f"{where}，{year} 欄"
             value = parse_number(raw, file=name, locator=locator)
             if iso3 in spec.control_rows and value is not None and year >= config.years.start:
                 controls.add(iso3)

@@ -250,6 +250,7 @@ def build_payload(folder: Path, profile: str) -> dict[str, object]:
             key: {
                 "name": names[key],
                 "title": spec.title,
+                "title_en": spec.title_en or spec.title,
                 "publisher": spec.publisher,
                 "landing_url": spec.landing_url,
                 "license": spec.license.model_dump(),
