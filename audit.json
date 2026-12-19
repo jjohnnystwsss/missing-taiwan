@@ -1,0 +1,1586 @@
+{
+  "contains_synthetic": false,
+  "coverage_by_source": [
+    {
+      "eligible": 336,
+      "observed": 336,
+      "rate": 1.0,
+      "source": "pwt11"
+    },
+    {
+      "eligible": 840,
+      "observed": 770,
+      "rate": 0.9166666666666666,
+      "source": "wdi"
+    },
+    {
+      "eligible": 56,
+      "observed": 56,
+      "rate": 1.0,
+      "source": "dgbas"
+    },
+    {
+      "eligible": 840,
+      "observed": 840,
+      "rate": 1.0,
+      "source": "weo"
+    }
+  ],
+  "coverage_rates": [
+    {
+      "eligible": 168,
+      "metric": "real_gdp_growth_pct",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "pwt11"
+    },
+    {
+      "eligible": 0,
+      "metric": "gdp_usd",
+      "observed": 0,
+      "rate": null,
+      "source": "pwt11"
+    },
+    {
+      "eligible": 0,
+      "metric": "gdp_pc_usd",
+      "observed": 0,
+      "rate": null,
+      "source": "pwt11"
+    },
+    {
+      "eligible": 0,
+      "metric": "cpi_avg_growth_pct",
+      "observed": 0,
+      "rate": null,
+      "source": "pwt11"
+    },
+    {
+      "eligible": 168,
+      "metric": "population",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "pwt11"
+    },
+    {
+      "eligible": 168,
+      "metric": "real_gdp_growth_pct",
+      "observed": 154,
+      "rate": 0.9166666666666666,
+      "source": "wdi"
+    },
+    {
+      "eligible": 168,
+      "metric": "gdp_usd",
+      "observed": 154,
+      "rate": 0.9166666666666666,
+      "source": "wdi"
+    },
+    {
+      "eligible": 168,
+      "metric": "gdp_pc_usd",
+      "observed": 154,
+      "rate": 0.9166666666666666,
+      "source": "wdi"
+    },
+    {
+      "eligible": 168,
+      "metric": "cpi_avg_growth_pct",
+      "observed": 154,
+      "rate": 0.9166666666666666,
+      "source": "wdi"
+    },
+    {
+      "eligible": 168,
+      "metric": "population",
+      "observed": 154,
+      "rate": 0.9166666666666666,
+      "source": "wdi"
+    },
+    {
+      "eligible": 14,
+      "metric": "real_gdp_growth_pct",
+      "observed": 14,
+      "rate": 1.0,
+      "source": "dgbas"
+    },
+    {
+      "eligible": 14,
+      "metric": "gdp_usd",
+      "observed": 14,
+      "rate": 1.0,
+      "source": "dgbas"
+    },
+    {
+      "eligible": 14,
+      "metric": "gdp_pc_usd",
+      "observed": 14,
+      "rate": 1.0,
+      "source": "dgbas"
+    },
+    {
+      "eligible": 0,
+      "metric": "cpi_avg_growth_pct",
+      "observed": 0,
+      "rate": null,
+      "source": "dgbas"
+    },
+    {
+      "eligible": 14,
+      "metric": "population",
+      "observed": 14,
+      "rate": 1.0,
+      "source": "dgbas"
+    },
+    {
+      "eligible": 168,
+      "metric": "real_gdp_growth_pct",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "weo"
+    },
+    {
+      "eligible": 168,
+      "metric": "gdp_usd",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "weo"
+    },
+    {
+      "eligible": 168,
+      "metric": "gdp_pc_usd",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "weo"
+    },
+    {
+      "eligible": 168,
+      "metric": "cpi_avg_growth_pct",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "weo"
+    },
+    {
+      "eligible": 168,
+      "metric": "population",
+      "observed": 168,
+      "rate": 1.0,
+      "source": "weo"
+    }
+  ],
+  "flagged_values": {
+    "large_growth": [
+      {
+        "iso3": "TWN",
+        "source": "dgbas",
+        "value": 10.25,
+        "year": 2010
+      },
+      {
+        "iso3": "CHN",
+        "source": "pwt11",
+        "value": 10.635856377705032,
+        "year": 2010
+      },
+      {
+        "iso3": "SGP",
+        "source": "pwt11",
+        "value": 14.519749338964495,
+        "year": 2010
+      },
+      {
+        "iso3": "TWN",
+        "source": "pwt11",
+        "value": 10.245445421562337,
+        "year": 2010
+      },
+      {
+        "iso3": "VNM",
+        "source": "pwt11",
+        "value": 11.629329097637298,
+        "year": 2010
+      },
+      {
+        "iso3": "CHN",
+        "source": "wdi",
+        "value": 10.5916903885952,
+        "year": 2010
+      },
+      {
+        "iso3": "SGP",
+        "source": "wdi",
+        "value": 14.5197497108994,
+        "year": 2010
+      },
+      {
+        "iso3": "SGP",
+        "source": "wdi",
+        "value": 10.1410845197192,
+        "year": 2021
+      },
+      {
+        "iso3": "CHN",
+        "source": "weo",
+        "value": null,
+        "year": 2010
+      },
+      {
+        "iso3": "SGP",
+        "source": "weo",
+        "value": null,
+        "year": 2010
+      },
+      {
+        "iso3": "SGP",
+        "source": "weo",
+        "value": null,
+        "year": 2021
+      },
+      {
+        "iso3": "TWN",
+        "source": "weo",
+        "value": null,
+        "year": 2010
+      }
+    ],
+    "rule": "成長率絕對值 ≥ 10%，或同一格在不同來源相差 ≥ 1 個百分點。只標示，不剔除。",
+    "source_spread": [
+      {
+        "iso3": "VNM",
+        "spread_pp": 5.229329097637297,
+        "values": {
+          "pwt11": 11.629329097637298,
+          "wdi": 6.42324482239482,
+          "weo": null
+        },
+        "year": 2010
+      },
+      {
+        "iso3": "JPN",
+        "spread_pp": 1.0406882680039167,
+        "values": {
+          "pwt11": 2.5593117319960834,
+          "wdi": 3.56419531474475,
+          "weo": null
+        },
+        "year": 2021
+      }
+    ]
+  },
+  "insufficient_years": [
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2010:entity_absent",
+      "source": "wdi",
+      "year": 2010
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2011:entity_absent",
+      "source": "wdi",
+      "year": 2011
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2012:entity_absent",
+      "source": "wdi",
+      "year": 2012
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2013:entity_absent",
+      "source": "wdi",
+      "year": 2013
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2014:entity_absent",
+      "source": "wdi",
+      "year": 2014
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2015:entity_absent",
+      "source": "wdi",
+      "year": 2015
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2016:entity_absent",
+      "source": "wdi",
+      "year": 2016
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2017:entity_absent",
+      "source": "wdi",
+      "year": 2017
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2018:entity_absent",
+      "source": "wdi",
+      "year": 2018
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2019:entity_absent",
+      "source": "wdi",
+      "year": 2019
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2020:entity_absent",
+      "source": "wdi",
+      "year": 2020
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2021:entity_absent",
+      "source": "wdi",
+      "year": 2021
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2022:entity_absent",
+      "source": "wdi",
+      "year": 2022
+    },
+    {
+      "analysis": "equal_growth",
+      "excluded_reason": "TWN 2023:entity_absent",
+      "source": "wdi",
+      "year": 2023
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2010:entity_absent; TWN population 2009:entity_absent",
+      "source": "wdi",
+      "year": 2010
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2011:entity_absent; TWN population 2010:entity_absent",
+      "source": "wdi",
+      "year": 2011
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2012:entity_absent; TWN population 2011:entity_absent",
+      "source": "wdi",
+      "year": 2012
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2013:entity_absent; TWN population 2012:entity_absent",
+      "source": "wdi",
+      "year": 2013
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2014:entity_absent; TWN population 2013:entity_absent",
+      "source": "wdi",
+      "year": 2014
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2015:entity_absent; TWN population 2014:entity_absent",
+      "source": "wdi",
+      "year": 2015
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2016:entity_absent; TWN population 2015:entity_absent",
+      "source": "wdi",
+      "year": 2016
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2017:entity_absent; TWN population 2016:entity_absent",
+      "source": "wdi",
+      "year": 2017
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2018:entity_absent; TWN population 2017:entity_absent",
+      "source": "wdi",
+      "year": 2018
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2019:entity_absent; TWN population 2018:entity_absent",
+      "source": "wdi",
+      "year": 2019
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2020:entity_absent; TWN population 2019:entity_absent",
+      "source": "wdi",
+      "year": 2020
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2021:entity_absent; TWN population 2020:entity_absent",
+      "source": "wdi",
+      "year": 2021
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2022:entity_absent; TWN population 2021:entity_absent",
+      "source": "wdi",
+      "year": 2022
+    },
+    {
+      "analysis": "population_weighted",
+      "excluded_reason": "TWN 2023:entity_absent; TWN population 2022:entity_absent",
+      "source": "wdi",
+      "year": 2023
+    }
+  ],
+  "missing": [
+    {
+      "cell_status": "entity_absent",
+      "economy": "TWN",
+      "metric": "real_gdp_growth_pct",
+      "missing_years": "2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023",
+      "reason": "entity_absent×14",
+      "source": "wdi"
+    },
+    {
+      "cell_status": "entity_absent",
+      "economy": "TWN",
+      "metric": "gdp_usd",
+      "missing_years": "2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023",
+      "reason": "entity_absent×14",
+      "source": "wdi"
+    },
+    {
+      "cell_status": "entity_absent",
+      "economy": "TWN",
+      "metric": "gdp_pc_usd",
+      "missing_years": "2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023",
+      "reason": "entity_absent×14",
+      "source": "wdi"
+    },
+    {
+      "cell_status": "entity_absent",
+      "economy": "TWN",
+      "metric": "cpi_avg_growth_pct",
+      "missing_years": "2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023",
+      "reason": "entity_absent×14",
+      "source": "wdi"
+    },
+    {
+      "cell_status": "entity_absent",
+      "economy": "TWN",
+      "metric": "population",
+      "missing_years": "2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023",
+      "reason": "entity_absent×14",
+      "source": "wdi"
+    }
+  ],
+  "skipped": [
+    {
+      "analysis": "equal_growth",
+      "reason": "此來源只有部分經濟體，不能單獨組成樣本",
+      "source": "dgbas"
+    }
+  ],
+  "target": "TWN",
+  "target_source_differences": [
+    {
+      "gap_pp": 0.004554578437662826,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 10.25,
+      "value_b": 10.245445421562337,
+      "year": 2010
+    },
+    {
+      "gap_pp": -0.004041991084386964,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 3.67,
+      "value_b": 3.674041991084387,
+      "year": 2011
+    },
+    {
+      "gap_pp": -0.0015137487211265288,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 2.22,
+      "value_b": 2.2215137487211267,
+      "year": 2012
+    },
+    {
+      "gap_pp": -0.003607311018309911,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 2.48,
+      "value_b": 2.48360731101831,
+      "year": 2013
+    },
+    {
+      "gap_pp": 0.0007592621186303106,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 4.72,
+      "value_b": 4.719240737881369,
+      "year": 2014
+    },
+    {
+      "gap_pp": 0.004237663690249471,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 1.47,
+      "value_b": 1.4657623363097505,
+      "year": 2015
+    },
+    {
+      "gap_pp": 0.004900978494099206,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 2.17,
+      "value_b": 2.1650990215059007,
+      "year": 2016
+    },
+    {
+      "gap_pp": 0.34862728790605946,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 3.66,
+      "value_b": 3.3113727120939407,
+      "year": 2017
+    },
+    {
+      "gap_pp": 0.12322227371733696,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 2.91,
+      "value_b": 2.786777726282663,
+      "year": 2018
+    },
+    {
+      "gap_pp": -0.003936663534083618,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 3.06,
+      "value_b": 3.0639366635340837,
+      "year": 2019
+    },
+    {
+      "gap_pp": 0.03336083115052979,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 3.42,
+      "value_b": 3.38663916884947,
+      "year": 2020
+    },
+    {
+      "gap_pp": 0.09956105607643195,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 6.72,
+      "value_b": 6.620438943923568,
+      "year": 2021
+    },
+    {
+      "gap_pp": 0.09158820384634447,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 2.68,
+      "value_b": 2.5884117961536557,
+      "year": 2022
+    },
+    {
+      "gap_pp": -0.19935745162497387,
+      "source_a": "dgbas",
+      "source_b": "pwt11",
+      "value_a": 1.08,
+      "value_b": 1.279357451624974,
+      "year": 2023
+    },
+    {
+      "gap_pp": 0.05000000000000071,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 10.25,
+      "value_b": null,
+      "year": 2010
+    },
+    {
+      "gap_pp": -0.03000000000000025,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 3.67,
+      "value_b": null,
+      "year": 2011
+    },
+    {
+      "gap_pp": 0.020000000000000018,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 2.22,
+      "value_b": null,
+      "year": 2012
+    },
+    {
+      "gap_pp": -0.020000000000000018,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 2.48,
+      "value_b": null,
+      "year": 2013
+    },
+    {
+      "gap_pp": 0.019999999999999574,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 4.72,
+      "value_b": null,
+      "year": 2014
+    },
+    {
+      "gap_pp": -0.030000000000000027,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 1.47,
+      "value_b": null,
+      "year": 2015
+    },
+    {
+      "gap_pp": -0.03000000000000025,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 2.17,
+      "value_b": null,
+      "year": 2016
+    },
+    {
+      "gap_pp": -0.040000000000000036,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 3.66,
+      "value_b": null,
+      "year": 2017
+    },
+    {
+      "gap_pp": 0.010000000000000231,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 2.91,
+      "value_b": null,
+      "year": 2018
+    },
+    {
+      "gap_pp": -0.040000000000000036,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 3.06,
+      "value_b": null,
+      "year": 2019
+    },
+    {
+      "gap_pp": 0.020000000000000018,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 3.42,
+      "value_b": null,
+      "year": 2020
+    },
+    {
+      "gap_pp": 0.019999999999999574,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 6.72,
+      "value_b": null,
+      "year": 2021
+    },
+    {
+      "gap_pp": -0.020000000000000018,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 2.68,
+      "value_b": null,
+      "year": 2022
+    },
+    {
+      "gap_pp": -0.020000000000000018,
+      "source_a": "dgbas",
+      "source_b": "weo",
+      "value_a": 1.08,
+      "value_b": null,
+      "year": 2023
+    },
+    {
+      "gap_pp": 0.045445421562337884,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 10.245445421562337,
+      "value_b": null,
+      "year": 2010
+    },
+    {
+      "gap_pp": -0.025958008915613284,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 3.674041991084387,
+      "value_b": null,
+      "year": 2011
+    },
+    {
+      "gap_pp": 0.021513748721126547,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 2.2215137487211267,
+      "value_b": null,
+      "year": 2012
+    },
+    {
+      "gap_pp": -0.016392688981690107,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 2.48360731101831,
+      "value_b": null,
+      "year": 2013
+    },
+    {
+      "gap_pp": 0.019240737881369263,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 4.719240737881369,
+      "value_b": null,
+      "year": 2014
+    },
+    {
+      "gap_pp": -0.0342376636902495,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 1.4657623363097505,
+      "value_b": null,
+      "year": 2015
+    },
+    {
+      "gap_pp": -0.034900978494099455,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 2.1650990215059007,
+      "value_b": null,
+      "year": 2016
+    },
+    {
+      "gap_pp": -0.3886272879060595,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 3.3113727120939407,
+      "value_b": null,
+      "year": 2017
+    },
+    {
+      "gap_pp": -0.11322227371733673,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 2.786777726282663,
+      "value_b": null,
+      "year": 2018
+    },
+    {
+      "gap_pp": -0.03606333646591642,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 3.0639366635340837,
+      "value_b": null,
+      "year": 2019
+    },
+    {
+      "gap_pp": -0.013360831150529773,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 3.38663916884947,
+      "value_b": null,
+      "year": 2020
+    },
+    {
+      "gap_pp": -0.07956105607643238,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 6.620438943923568,
+      "value_b": null,
+      "year": 2021
+    },
+    {
+      "gap_pp": -0.11158820384634449,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 2.5884117961536557,
+      "value_b": null,
+      "year": 2022
+    },
+    {
+      "gap_pp": 0.17935745162497385,
+      "source_a": "pwt11",
+      "source_b": "weo",
+      "value_a": 1.279357451624974,
+      "value_b": null,
+      "year": 2023
+    }
+  ],
+  "top5": [
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2010
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2011
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2012
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "JPN",
+        "HKG",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2013
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2014
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2015
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2016
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2017
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2018
+    },
+    {
+      "changed": true,
+      "entered": [
+        "MYS"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "MYS"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2019
+    },
+    {
+      "changed": true,
+      "entered": [
+        "CHN"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "CHN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2020
+    },
+    {
+      "changed": true,
+      "entered": [
+        "CHN"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "CHN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2021
+    },
+    {
+      "changed": true,
+      "entered": [
+        "CHN"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "JPN",
+        "KOR",
+        "CHN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2022
+    },
+    {
+      "changed": true,
+      "entered": [
+        "CHN"
+      ],
+      "full": [
+        "SGP",
+        "HKG",
+        "KOR",
+        "JPN",
+        "TWN"
+      ],
+      "has_ties": false,
+      "left": [
+        "TWN"
+      ],
+      "metric": "gdp_pc_usd",
+      "minus": [
+        "SGP",
+        "HKG",
+        "KOR",
+        "JPN",
+        "CHN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 5,
+      "year": 2023
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2010
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2011
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2012
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2013
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2014
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2015
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2016
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2017
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2018
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2019
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2020
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2021
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2022
+    },
+    {
+      "changed": false,
+      "entered": [],
+      "full": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "has_ties": false,
+      "left": [],
+      "metric": "gdp_usd",
+      "minus": [
+        "CHN",
+        "JPN",
+        "IND",
+        "KOR",
+        "IDN"
+      ],
+      "n": 5,
+      "source": "weo",
+      "target_rank": 6,
+      "year": 2023
+    }
+  ]
+}

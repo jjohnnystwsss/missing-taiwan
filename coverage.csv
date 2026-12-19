@@ -1,0 +1,241 @@
+source,metric,economy,eligible_years,observed_years,missing_years,cell_status,reason
+pwt11,real_gdp_growth_pct,TWN,14,14,,derived,
+pwt11,real_gdp_growth_pct,CHN,14,14,,derived,
+pwt11,real_gdp_growth_pct,HKG,14,14,,derived,
+pwt11,real_gdp_growth_pct,JPN,14,14,,derived,
+pwt11,real_gdp_growth_pct,KOR,14,14,,derived,
+pwt11,real_gdp_growth_pct,IDN,14,14,,derived,
+pwt11,real_gdp_growth_pct,MYS,14,14,,derived,
+pwt11,real_gdp_growth_pct,PHL,14,14,,derived,
+pwt11,real_gdp_growth_pct,SGP,14,14,,derived,
+pwt11,real_gdp_growth_pct,THA,14,14,,derived,
+pwt11,real_gdp_growth_pct,VNM,14,14,,derived,
+pwt11,real_gdp_growth_pct,IND,14,14,,derived,
+pwt11,gdp_usd,TWN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,CHN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,HKG,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,JPN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,KOR,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,IDN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,MYS,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,PHL,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,SGP,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,THA,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,VNM,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_usd,IND,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元 GDP；PPP 金額不可代用
+pwt11,gdp_pc_usd,TWN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,CHN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,HKG,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,JPN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,KOR,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,IDN,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,MYS,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,PHL,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,SGP,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,THA,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,VNM,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,gdp_pc_usd,IND,0,0,,not_applicable,not_applicable×14；PWT 沒有當期美元每人 GDP
+pwt11,cpi_avg_growth_pct,TWN,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,CHN,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,HKG,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,JPN,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,KOR,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,IDN,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,MYS,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,PHL,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,SGP,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,THA,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,VNM,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,cpi_avg_growth_pct,IND,0,0,,not_applicable,not_applicable×14；PWT 沒有 CPI 年增率
+pwt11,population,TWN,14,14,,observed,
+pwt11,population,CHN,14,14,,observed,
+pwt11,population,HKG,14,14,,observed,
+pwt11,population,JPN,14,14,,observed,
+pwt11,population,KOR,14,14,,observed,
+pwt11,population,IDN,14,14,,observed,
+pwt11,population,MYS,14,14,,observed,
+pwt11,population,PHL,14,14,,observed,
+pwt11,population,SGP,14,14,,observed,
+pwt11,population,THA,14,14,,observed,
+pwt11,population,VNM,14,14,,observed,
+pwt11,population,IND,14,14,,observed,
+wdi,real_gdp_growth_pct,TWN,14,0,2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,entity_absent,entity_absent×14
+wdi,real_gdp_growth_pct,CHN,14,14,,observed,
+wdi,real_gdp_growth_pct,HKG,14,14,,observed,
+wdi,real_gdp_growth_pct,JPN,14,14,,observed,
+wdi,real_gdp_growth_pct,KOR,14,14,,observed,
+wdi,real_gdp_growth_pct,IDN,14,14,,observed,
+wdi,real_gdp_growth_pct,MYS,14,14,,observed,
+wdi,real_gdp_growth_pct,PHL,14,14,,observed,
+wdi,real_gdp_growth_pct,SGP,14,14,,observed,
+wdi,real_gdp_growth_pct,THA,14,14,,observed,
+wdi,real_gdp_growth_pct,VNM,14,14,,observed,
+wdi,real_gdp_growth_pct,IND,14,14,,observed,
+wdi,gdp_usd,TWN,14,0,2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,entity_absent,entity_absent×14
+wdi,gdp_usd,CHN,14,14,,observed,
+wdi,gdp_usd,HKG,14,14,,observed,
+wdi,gdp_usd,JPN,14,14,,observed,
+wdi,gdp_usd,KOR,14,14,,observed,
+wdi,gdp_usd,IDN,14,14,,observed,
+wdi,gdp_usd,MYS,14,14,,observed,
+wdi,gdp_usd,PHL,14,14,,observed,
+wdi,gdp_usd,SGP,14,14,,observed,
+wdi,gdp_usd,THA,14,14,,observed,
+wdi,gdp_usd,VNM,14,14,,observed,
+wdi,gdp_usd,IND,14,14,,observed,
+wdi,gdp_pc_usd,TWN,14,0,2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,entity_absent,entity_absent×14
+wdi,gdp_pc_usd,CHN,14,14,,observed,
+wdi,gdp_pc_usd,HKG,14,14,,observed,
+wdi,gdp_pc_usd,JPN,14,14,,observed,
+wdi,gdp_pc_usd,KOR,14,14,,observed,
+wdi,gdp_pc_usd,IDN,14,14,,observed,
+wdi,gdp_pc_usd,MYS,14,14,,observed,
+wdi,gdp_pc_usd,PHL,14,14,,observed,
+wdi,gdp_pc_usd,SGP,14,14,,observed,
+wdi,gdp_pc_usd,THA,14,14,,observed,
+wdi,gdp_pc_usd,VNM,14,14,,observed,
+wdi,gdp_pc_usd,IND,14,14,,observed,
+wdi,cpi_avg_growth_pct,TWN,14,0,2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,entity_absent,entity_absent×14
+wdi,cpi_avg_growth_pct,CHN,14,14,,observed,
+wdi,cpi_avg_growth_pct,HKG,14,14,,observed,
+wdi,cpi_avg_growth_pct,JPN,14,14,,observed,
+wdi,cpi_avg_growth_pct,KOR,14,14,,observed,
+wdi,cpi_avg_growth_pct,IDN,14,14,,observed,
+wdi,cpi_avg_growth_pct,MYS,14,14,,observed,
+wdi,cpi_avg_growth_pct,PHL,14,14,,observed,
+wdi,cpi_avg_growth_pct,SGP,14,14,,observed,
+wdi,cpi_avg_growth_pct,THA,14,14,,observed,
+wdi,cpi_avg_growth_pct,VNM,14,14,,observed,
+wdi,cpi_avg_growth_pct,IND,14,14,,observed,
+wdi,population,TWN,14,0,2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023,entity_absent,entity_absent×14
+wdi,population,CHN,14,14,,observed,
+wdi,population,HKG,14,14,,observed,
+wdi,population,JPN,14,14,,observed,
+wdi,population,KOR,14,14,,observed,
+wdi,population,IDN,14,14,,observed,
+wdi,population,MYS,14,14,,observed,
+wdi,population,PHL,14,14,,observed,
+wdi,population,SGP,14,14,,observed,
+wdi,population,THA,14,14,,observed,
+wdi,population,VNM,14,14,,observed,
+wdi,population,IND,14,14,,observed,
+dgbas,real_gdp_growth_pct,TWN,14,14,,observed,
+dgbas,real_gdp_growth_pct,CHN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,HKG,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,JPN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,KOR,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,IDN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,MYS,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,PHL,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,SGP,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,THA,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,VNM,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,real_gdp_growth_pct,IND,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,TWN,14,14,,observed,
+dgbas,gdp_usd,CHN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,HKG,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,JPN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,KOR,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,IDN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,MYS,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,PHL,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,SGP,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,THA,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,VNM,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_usd,IND,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,TWN,14,14,,observed,
+dgbas,gdp_pc_usd,CHN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,HKG,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,JPN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,KOR,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,IDN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,MYS,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,PHL,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,SGP,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,THA,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,VNM,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,gdp_pc_usd,IND,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,cpi_avg_growth_pct,TWN,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,CHN,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,HKG,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,JPN,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,KOR,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,IDN,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,MYS,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,PHL,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,SGP,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,THA,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,VNM,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,cpi_avg_growth_pct,IND,0,0,,not_applicable,not_applicable×14；此表不提供 CPI
+dgbas,population,TWN,14,14,,observed,
+dgbas,population,CHN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,HKG,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,JPN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,KOR,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,IDN,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,MYS,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,PHL,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,SGP,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,THA,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,VNM,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+dgbas,population,IND,0,0,,not_applicable,not_applicable×14；此來源只提供 TWN
+weo,real_gdp_growth_pct,TWN,14,14,,observed,
+weo,real_gdp_growth_pct,CHN,14,14,,observed,
+weo,real_gdp_growth_pct,HKG,14,14,,observed,
+weo,real_gdp_growth_pct,JPN,14,14,,observed,
+weo,real_gdp_growth_pct,KOR,14,14,,observed,
+weo,real_gdp_growth_pct,IDN,14,14,,observed,
+weo,real_gdp_growth_pct,MYS,14,14,,observed,
+weo,real_gdp_growth_pct,PHL,14,14,,observed,
+weo,real_gdp_growth_pct,SGP,14,14,,observed,
+weo,real_gdp_growth_pct,THA,14,14,,observed,
+weo,real_gdp_growth_pct,VNM,14,14,,observed,
+weo,real_gdp_growth_pct,IND,14,14,,observed,
+weo,gdp_usd,TWN,14,14,,observed,
+weo,gdp_usd,CHN,14,14,,observed,
+weo,gdp_usd,HKG,14,14,,observed,
+weo,gdp_usd,JPN,14,14,,observed,
+weo,gdp_usd,KOR,14,14,,observed,
+weo,gdp_usd,IDN,14,14,,observed,
+weo,gdp_usd,MYS,14,14,,observed,
+weo,gdp_usd,PHL,14,14,,observed,
+weo,gdp_usd,SGP,14,14,,observed,
+weo,gdp_usd,THA,14,14,,observed,
+weo,gdp_usd,VNM,14,14,,observed,
+weo,gdp_usd,IND,14,14,,observed,
+weo,gdp_pc_usd,TWN,14,14,,observed,
+weo,gdp_pc_usd,CHN,14,14,,observed,
+weo,gdp_pc_usd,HKG,14,14,,observed,
+weo,gdp_pc_usd,JPN,14,14,,observed,
+weo,gdp_pc_usd,KOR,14,14,,observed,
+weo,gdp_pc_usd,IDN,14,14,,observed,
+weo,gdp_pc_usd,MYS,14,14,,observed,
+weo,gdp_pc_usd,PHL,14,14,,observed,
+weo,gdp_pc_usd,SGP,14,14,,observed,
+weo,gdp_pc_usd,THA,14,14,,observed,
+weo,gdp_pc_usd,VNM,14,14,,observed,
+weo,gdp_pc_usd,IND,14,14,,observed,
+weo,cpi_avg_growth_pct,TWN,14,14,,observed,
+weo,cpi_avg_growth_pct,CHN,14,14,,observed,
+weo,cpi_avg_growth_pct,HKG,14,14,,observed,
+weo,cpi_avg_growth_pct,JPN,14,14,,observed,
+weo,cpi_avg_growth_pct,KOR,14,14,,observed,
+weo,cpi_avg_growth_pct,IDN,14,14,,observed,
+weo,cpi_avg_growth_pct,MYS,14,14,,observed,
+weo,cpi_avg_growth_pct,PHL,14,14,,observed,
+weo,cpi_avg_growth_pct,SGP,14,14,,observed,
+weo,cpi_avg_growth_pct,THA,14,14,,observed,
+weo,cpi_avg_growth_pct,VNM,14,14,,observed,
+weo,cpi_avg_growth_pct,IND,14,14,,observed,
+weo,population,TWN,14,14,,observed,
+weo,population,CHN,14,14,,observed,
+weo,population,HKG,14,14,,observed,
+weo,population,JPN,14,14,,observed,
+weo,population,KOR,14,14,,observed,
+weo,population,IDN,14,14,,observed,
+weo,population,MYS,14,14,,observed,
+weo,population,PHL,14,14,,observed,
+weo,population,SGP,14,14,,observed,
+weo,population,THA,14,14,,observed,
+weo,population,VNM,14,14,,observed,
+weo,population,IND,14,14,,observed,

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="description" content="Does the average growth rate change when Taiwan is left out of a cross-country comparison? A reproducible leave-one-out experiment.">
+<title>Does the answer change when Taiwan is left out?</title>
+<style>:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --tint: #f2f5f8;
+  --ink: #20262e;
+  --muted: #56606c;
+  --hairline: #d9dee4;
+  --context: #9aa3ad;
+  --target: #a01f63;
+  --target-wash: #fbeef4;
+  --other: #3d7fc1;
+  --focus: #1b4f86;
+  --text: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--text); }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+a { color: var(--focus); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 30; background: var(--paper); padding: 8px 12px; }
+.banner { margin: 0; max-width: none; padding: 10px 20px; background: #ffe9a8; color: #4a3500; font-weight: 600; text-align: center; position: sticky; top: 0; z-index: 25; }
+
+h1 { font-size: clamp(30px, 5.2vw, 52px); line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; margin: 28px 0 20px; max-width: 18em; text-wrap: balance; }
+.keep { white-space: nowrap; }
+h2 { font-size: clamp(23px, 3vw, 30px); line-height: 1.35; font-weight: 600; margin: 0 0 8px; }
+h3 { font-size: 18px; line-height: 1.5; font-weight: 600; margin: 40px 0 4px; }
+p { margin: 0 0 12px; max-width: 44em; }
+section { padding: 56px 0 24px; }
+.lede { font-size: 18px; max-width: 40em; }
+.note { color: var(--muted); font-size: 14px; }
+
+.credit { max-width: none; white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; margin-top: 8px; }
+
+.answers { margin: 36px 0 28px; border-top: 2px solid var(--ink); }
+.answers > div { display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--hairline); }
+.answers dt { font-weight: 600; }
+.answers dd { margin: 0; }
+.answers strong { font-size: 1.3em; color: var(--target); font-weight: 600; }
+
+.toolbar { position: sticky; top: 0; z-index: 20; background: var(--tint); border-block: 1px solid var(--hairline); }
+.banner ~ main .toolbar { top: 48px; }
+.toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 10px 0; }
+.toolbar-note { margin: 0; color: var(--muted); font-size: 14px; flex: 1 1 16em; }
+label { font-size: 15px; }
+select, button { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid #9aa3ad; border-radius: 4px; min-height: 40px; padding: 4px 10px; }
+button { cursor: pointer; }
+button:hover { background: var(--tint); }
+.segmented { border: 0; margin: 0; padding: 0; display: flex; align-items: center; }
+.segmented legend { float: left; padding: 0 8px 0 0; font-size: 15px; }
+.segmented label { position: relative; }
+.segmented input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.segmented span { display: block; padding: 6px 14px; border: 1px solid #9aa3ad; background: var(--paper); margin-left: -1px; }
+.segmented input:checked + span { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.segmented input:disabled + span { color: var(--context); cursor: not-allowed; }
+.segmented input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; position: relative; z-index: 1; }
+
+.finding { font-size: 17px; }
+figure { margin: 20px 0 0; min-width: 0; }
+figcaption { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--text); }
+.chart text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .strong { fill: var(--ink); font-weight: 600; }
+.chart .hit { fill: transparent; cursor: pointer; }
+.chart .hit:focus { outline: none; }
+.chart .hit:focus-visible { stroke: var(--focus); stroke-width: 2.5; }
+.chart .hit:hover { fill: rgb(32 38 46 / 5%); }
+
+.pick { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 12px 0 20px; }
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.case { border-top: 2px solid var(--ink); padding-top: 12px; }
+.case.active { border-top-color: var(--target); }
+.case header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.case h3 { margin: 0; }
+.sums { margin: 12px 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-variant-numeric: tabular-nums; font-size: 15px; }
+.sums dt { color: var(--muted); }
+.sums dd { margin: 0; }
+.sums .result { color: var(--ink); font-weight: 600; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+.multiples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); padding: 0; margin: 0 0 6px; list-style: none; }
+.legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend .line { width: 20px; height: 0; border-top: 2px solid; }
+.legend .dashed { border-top-style: dashed; }
+
+details { margin: 20px 0; border-block: 1px solid var(--hairline); }
+summary { cursor: pointer; padding: 10px 0; font-weight: 600; min-height: 44px; }
+.table-tools { margin-bottom: 8px; }
+.scroll { overflow-x: auto; max-width: 100%; padding-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding: 8px 0; }
+th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; font-weight: 400; }
+thead th { color: var(--muted); border-bottom-color: var(--ink); white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.is-target th, tr.is-target td { background: var(--target-wash); }
+tbody th { white-space: nowrap; }
+.matrix button { width: 100%; min-width: 8.5em; text-align: left; line-height: 1.45; padding: 6px 10px; }
+.matrix button small, .state small { display: block; color: var(--muted); font-size: 13px; }
+.matrix button[aria-expanded="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.matrix .none { color: var(--muted); padding: 6px 10px; display: block; }
+#files td:last-child { white-space: nowrap; }
+.hash { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; min-width: 16em; white-space: normal; }
+.detail { border: 1px solid var(--hairline); padding: 16px 20px; margin-top: 16px; }
+.detail h4 { margin: 0 0 4px; font-size: 16px; }
+#presence table { min-width: 780px; }
+.grid-years td, .grid-years th { padding: 4px 6px; text-align: center; }
+.grid-years tbody th { text-align: left; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0 12px; }
+
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+pre { background: var(--tint); padding: 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.7; }
+.formulas code { background: var(--tint); padding: 1px 6px; }
+.captions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.captions p { font-size: 15px; }
+#reproduce { padding-bottom: 96px; }
+
+#tip { position: fixed; z-index: 40; pointer-events: none; background: var(--paper); border: 1px solid var(--ink); padding: 8px 12px; font-size: 14px; line-height: 1.5; max-width: 280px; box-shadow: 0 4px 14px rgb(32 38 46 / 14%); }
+#tip[hidden] { display: none; }
+#tip strong { display: block; font-variant-numeric: tabular-nums; }
+#tip span { color: var(--muted); display: block; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 124px; }
+  .wrap { width: calc(100% - 32px); }
+  section { padding-top: 44px; }
+  .answers > div { grid-template-columns: 1fr; }
+  .cases, .split, .multiples, .captions { grid-template-columns: minmax(0, 1fr); }
+  .toolbar-note { display: none; }
+  .detail { padding: 12px; }
+  .sums { grid-template-columns: 1fr; }
+  .sums dd { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media print {
+  .toolbar { position: static; }
+  .pick, button { display: none; }
+}
+
+/* 英文頁：沒有程式碼，圖用百分比定位 */
+.english { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; }
+.english h1 { max-width: 20em; font-size: clamp(30px, 4.6vw, 46px); margin-top: 20px; }
+.english .lede, .english p, .english li { max-width: 46em; }
+.switch { margin: 24px 0 0; font-size: 15px; }
+.plot { position: relative; height: 300px; margin: 28px 0 44px 52px; }
+.tick { position: absolute; left: 0; right: 0; border-top: 1px solid var(--hairline); }
+.tick.zero { border-color: var(--ink); z-index: 1; }
+.tick span { position: absolute; right: 100%; top: 0; transform: translate(-8px, -50%); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: absolute; transform: translateX(-50%); max-width: 24px; background: var(--target); }
+.bar.up { border-radius: 4px 4px 0 0; }
+.bar.down { border-radius: 0 0 4px 4px; }
+.bar b { position: absolute; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 1.3; background: var(--paper); padding: 0 2px; white-space: nowrap; z-index: 2; }
+.bar.up b { bottom: calc(100% + 4px); }
+.bar.down b { top: calc(100% + 4px); }
+.year, .gap { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--muted); }
+.year { top: calc(100% + 8px); }
+.year i { font-style: normal; }
+.gap { bottom: calc(50% + 4px); }
+.ranking { table-layout: auto; }
+.ranking .track { width: 60%; vertical-align: middle; }
+.ranking .track span { display: block; height: 12px; background: var(--context); border-radius: 0 4px 4px 0; }
+.ranking .is-target .track span { background: var(--target); }
+.ranking .is-target th, .ranking .is-target td { font-weight: 600; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .year i { display: none; }
+  .year::before { content: "’"; }
+  .ranking .wide { display: none; }
+  .ranking .track { width: 40%; }
+}
+</style>
+</head>
+<body class="english">
+<header class="wrap top">
+  <p class="switch"><a href="report.html" hreflang="zh-Hant">Interactive report (in Traditional Chinese)</a></p>
+  <h1>Does the answer change when Taiwan is left out of cross-country statistics?</h1>
+  <p class="lede">The files downloaded from the World Bank World Development Indicators (WDI) have no row for Taiwan, so a comparison built only on them runs without it. This page measures how much that matters for one simple number: the average growth rate of 12 economies.</p>
+  <dl class="answers">
+    <div>
+      <dt>How much does the average move?</dt>
+      <dd>By <strong>0.180</strong> percentage points a year on average, 2010–2023. Including Taiwan raises the average in 4 years and lowers it in 10. The largest change is +0.578 in 2020.</dd>
+    </div>
+    <div>
+      <dt>Is that a lot?</dt>
+      <dd>Taiwan ranks <strong>7 of 12</strong>. Leaving out any one of these moves the average more: Japan, China, Viet Nam, Hong Kong, India, Philippines. In this sample, Taiwan’s effect is not unusually large.</dd>
+    </div>
+  </dl>
+  <p class="note">Data: Penn World Table 11.0, equal weights. The list of economies is fixed and was not adjusted to the results. It does not represent Asia as a whole.</p>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="h-years">
+  <h2 id="h-years">Every year, with and without Taiwan</h2>
+  <p>Each bar is the mean real GDP growth rate of all 12 economies minus the mean of the 11 without Taiwan, in percentage points.</p>
+  <div class="plot" role="img" aria-label="Bar chart of the yearly difference. The same numbers are in the table below.">
+    <div class="tick" style="top:0.0%"><span>+0.75</span></div>
+    <div class="tick" style="top:16.6667%"><span>+0.5</span></div>
+    <div class="tick" style="top:33.3333%"><span>+0.25</span></div>
+    <div class="tick zero" style="top:50.0%"><span>0</span></div>
+    <div class="tick" style="top:66.6667%"><span>−0.25</span></div>
+    <div class="tick" style="top:83.3333%"><span>−0.5</span></div>
+    <div class="tick" style="top:100.0%"><span>−0.75</span></div>
+    <div class="bar up" style="left:3.5714%;width:4.2857%;top:39.3568%;height:10.6432%"></div>
+    <span class="year" style="left:3.5714%"><i>20</i>10</span>
+    <div class="bar down" style="left:10.7143%;width:4.2857%;top:50%;height:5.9063%"></div>
+    <span class="year" style="left:10.7143%"><i>20</i>11</span>
+    <div class="bar down" style="left:17.8571%;width:4.2857%;top:50%;height:15.1967%"></div>
+    <span class="year" style="left:17.8571%"><i>20</i>12</span>
+    <div class="bar down" style="left:25.0%;width:4.2857%;top:50%;height:12.773%"></div>
+    <span class="year" style="left:25.0%"><i>20</i>13</span>
+    <div class="bar up" style="left:32.1429%;width:4.2857%;top:48.9401%;height:1.0599%"></div>
+    <span class="year" style="left:32.1429%"><i>20</i>14</span>
+    <div class="bar down" style="left:39.2857%;width:4.2857%;top:50%;height:17.7763%"></div>
+    <span class="year" style="left:39.2857%"><i>20</i>15</span>
+    <div class="bar down" style="left:46.4286%;width:4.2857%;top:50%;height:14.008%"></div>
+    <span class="year" style="left:46.4286%"><i>20</i>16</span>
+    <div class="bar down" style="left:53.5714%;width:4.2857%;top:50%;height:9.9326%"></div>
+    <span class="year" style="left:53.5714%"><i>20</i>17</span>
+    <div class="bar down" style="left:60.7143%;width:4.2857%;top:50%;height:10.4946%"></div>
+    <span class="year" style="left:60.7143%"><i>20</i>18</span>
+    <div class="bar down" style="left:67.8571%;width:4.2857%;top:50%;height:1.3777%"></div>
+    <span class="year" style="left:67.8571%"><i>20</i>19</span>
+    <div class="bar up" style="left:75.0%;width:4.2857%;top:11.4751%;height:38.5249%"><b>+0.578</b></div>
+    <span class="year" style="left:75.0%"><i>20</i>20</span>
+    <div class="bar up" style="left:82.1429%;width:4.2857%;top:42.6606%;height:7.3394%"></div>
+    <span class="year" style="left:82.1429%"><i>20</i>21</span>
+    <div class="bar down" style="left:89.2857%;width:4.2857%;top:50%;height:8.8015%"></div>
+    <span class="year" style="left:89.2857%"><i>20</i>22</span>
+    <div class="bar down" style="left:96.4286%;width:4.2857%;top:50%;height:14.1251%"><b>−0.212</b></div>
+    <span class="year" style="left:96.4286%"><i>20</i>23</span>
+  </div>
+  <details>
+    <summary>Table</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Year</th><th scope="col" class="num">Taiwan (%)</th><th scope="col" class="num">All 12 (%)</th><th scope="col" class="num">Without Taiwan (%)</th><th scope="col" class="num">Difference (pp)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">2010</th><td class="num">10.245</td><td class="num">8.489</td><td class="num">8.330</td><td class="num">+0.160</td></tr>
+      <tr><th scope="row">2011</th><td class="num">3.674</td><td class="num">4.649</td><td class="num">4.737</td><td class="num">−0.089</td></tr>
+      <tr><th scope="row">2012</th><td class="num">2.222</td><td class="num">4.729</td><td class="num">4.957</td><td class="num">−0.228</td></tr>
+      <tr><th scope="row">2013</th><td class="num">2.484</td><td class="num">4.591</td><td class="num">4.783</td><td class="num">−0.192</td></tr>
+      <tr><th scope="row">2014</th><td class="num">4.719</td><td class="num">4.544</td><td class="num">4.528</td><td class="num">+0.016</td></tr>
+      <tr><th scope="row">2015</th><td class="num">1.466</td><td class="num">4.399</td><td class="num">4.665</td><td class="num">−0.267</td></tr>
+      <tr><th scope="row">2016</th><td class="num">2.165</td><td class="num">4.476</td><td class="num">4.687</td><td class="num">−0.210</td></tr>
+      <tr><th scope="row">2017</th><td class="num">3.311</td><td class="num">4.950</td><td class="num">5.099</td><td class="num">−0.149</td></tr>
+      <tr><th scope="row">2018</th><td class="num">2.787</td><td class="num">4.518</td><td class="num">4.676</td><td class="num">−0.157</td></tr>
+      <tr><th scope="row">2019</th><td class="num">3.064</td><td class="num">3.291</td><td class="num">3.312</td><td class="num">−0.021</td></tr>
+      <tr><th scope="row">2020</th><td class="num">3.387</td><td class="num">−2.970</td><td class="num">−3.548</td><td class="num">+0.578</td></tr>
+      <tr><th scope="row">2021</th><td class="num">6.620</td><td class="num">5.409</td><td class="num">5.299</td><td class="num">+0.110</td></tr>
+      <tr><th scope="row">2022</th><td class="num">2.588</td><td class="num">4.041</td><td class="num">4.173</td><td class="num">−0.132</td></tr>
+      <tr><th scope="row">2023</th><td class="num">1.279</td><td class="num">3.610</td><td class="num">3.822</td><td class="num">−0.212</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <p>Take 2020. Taiwan grew 3.387%. The mean of all 12 economies was −2.970%; without Taiwan it was −3.548%. The difference is +0.578, which equals (3.387 − (−2.970)) ÷ 11.</p>
+</section>
+
+<section class="wrap" aria-labelledby="h-rank">
+  <h2 id="h-rank">Compared with leaving out any other economy</h2>
+  <p>The same experiment, repeated for each economy in turn. The number is the average absolute change in the yearly mean, in percentage points.</p>
+  <div class="scroll"><table class="ranking">
+    <thead><tr><th scope="col" class="num">Rank</th><th scope="col">Left out</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col" class="num">Average change</th><th scope="col" class="num wide">Largest in</th></tr></thead>
+    <tbody>
+    <tr><td class="num">1</td><th scope="row">Japan</th><td class="track" aria-hidden="true"><span style="width:100.0%"></span></td><td class="num">0.296</td><td class="num wide">2011</td></tr>
+    <tr><td class="num">2</td><th scope="row">China</th><td class="track" aria-hidden="true"><span style="width:85.69%"></span></td><td class="num">0.254</td><td class="num wide">2020</td></tr>
+    <tr><td class="num">3</td><th scope="row">Viet Nam</th><td class="track" aria-hidden="true"><span style="width:80.03%"></span></td><td class="num">0.237</td><td class="num wide">2020</td></tr>
+    <tr><td class="num">4</td><th scope="row">Hong Kong</th><td class="track" aria-hidden="true"><span style="width:72.21%"></span></td><td class="num">0.214</td><td class="num wide">2022</td></tr>
+    <tr><td class="num">5</td><th scope="row">India</th><td class="track" aria-hidden="true"><span style="width:70.76%"></span></td><td class="num">0.210</td><td class="num wide">2023</td></tr>
+    <tr><td class="num">6</td><th scope="row">Philippines</th><td class="track" aria-hidden="true"><span style="width:69.35%"></span></td><td class="num">0.206</td><td class="num wide">2020</td></tr>
+    <tr class="is-target"><td class="num">7</td><th scope="row">Taiwan</th><td class="track" aria-hidden="true"><span style="width:60.7%"></span></td><td class="num">0.180</td><td class="num wide">2020</td></tr>
+    <tr><td class="num">8</td><th scope="row">Thailand</th><td class="track" aria-hidden="true"><span style="width:60.32%"></span></td><td class="num">0.179</td><td class="num wide">2021</td></tr>
+    <tr><td class="num">9</td><th scope="row">Singapore</th><td class="track" aria-hidden="true"><span style="width:48.93%"></span></td><td class="num">0.145</td><td class="num wide">2010</td></tr>
+    <tr><td class="num">10</td><th scope="row">South Korea</th><td class="track" aria-hidden="true"><span style="width:44.87%"></span></td><td class="num">0.133</td><td class="num wide">2020</td></tr>
+    <tr><td class="num">11</td><th scope="row">Malaysia</th><td class="track" aria-hidden="true"><span style="width:35.76%"></span></td><td class="num">0.106</td><td class="num wide">2022</td></tr>
+    <tr><td class="num">12</td><th scope="row">Indonesia</th><td class="track" aria-hidden="true"><span style="width:33.67%"></span></td><td class="num">0.100</td><td class="num wide">2010</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-sources">
+  <h2 id="h-sources">Other sources and weights</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Weights</th><th scope="col" class="num">Taiwan’s rank</th><th scope="col" class="num">Average change (pp)</th><th scope="col" class="num">Years</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">IMF WEO</th><td>equal</td><td class="num">7 of 12</td><td class="num">0.179</td><td class="num">14/14</td></tr>
+    <tr><th scope="row">Hybrid: WDI plus Taiwan from DGBAS</th><td>equal</td><td class="num">7 of 12</td><td class="num">0.181</td><td class="num">14/14</td></tr>
+    <tr><th scope="row">Hybrid: WDI plus Taiwan from IMF WEO</th><td>equal</td><td class="num">7 of 12</td><td class="num">0.179</td><td class="num">14/14</td></tr>
+    <tr><th scope="row">PWT</th><td>previous-year population</td><td class="num">9 of 12</td><td class="num">0.022</td><td class="num">14/14</td></tr>
+    <tr><th scope="row">IMF WEO</th><td>previous-year population</td><td class="num">9 of 12</td><td class="num">0.022</td><td class="num">14/14</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">PWT: Penn World Table 11.0. WDI: World Bank World Development Indicators. DGBAS: DGBAS annual national accounts series. IMF WEO: IMF World Economic Outlook. </p>
+  <p class="note">Hybrid rows keep the other economies from WDI and take only Taiwan from the second source. No institution publishes them in this form.</p>
+</section>
+
+<section class="wrap" aria-labelledby="h-limits">
+  <h2 id="h-limits">What this does not show</h2>
+  <ul>
+    <li>It is descriptive. There is no causal claim and no significance test.</li>
+    <li>With equal weights, the change is fixed by arithmetic: how far an economy is from the mean, divided by the number of others. The formula is not a finding; the distances are.</li>
+    <li>The result belongs to this sample: China, Hong Kong, India, Indonesia, Japan, Malaysia, Philippines, Singapore, South Korea, Taiwan, Thailand, Viet Nam. A different list gives different numbers and ranks.</li>
+    <li>One economy is removed at a time. Leaving out several together is not covered.</li>
+    <li>A missing row in a file does not mean the database has no code for the economy, or that published aggregates exclude it. It says nothing about why a source lists or omits an economy.</li>
+    <li>Historical values can include estimates and are revised over time.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="reproduce" aria-labelledby="h-data">
+  <h2 id="h-data">Data and downloads</h2>
+  <ul>
+    <li>Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), &#34;The Next Generation of the Penn World Table&#34;, American Economic Review, 105(10), 3150-3182. Data: Penn World Table 11.0, doi:10.34894/FABVLR, CC BY 4.0. Growth rates and sample selection computed by this project.</li>
+    <li>Source: World Bank, World Development Indicators, CC BY 4.0. Computation by this project.</li>
+    <li>Source: Directorate-General of Budget, Accounting and Statistics (DGBAS), Executive Yuan, Taiwan, annual national accounts series (data.gov.tw/dataset/44218), Open Government Data License, version 1.0. Computation by this project.</li>
+    <li>Source: International Monetary Fund, World Economic Outlook Database, October 2026, https://data.imf.org/datasets/WEO (retrieved via IMF DataMapper). Averages, differences and ranks are computed by this project, not by the IMF. Reuse is subject to the IMF&#39;s terms: https://www.imf.org/en/About/copyright-and-terms.</li>
+  </ul>
+  <p>For IMF WEO, this site shows only computed averages, differences and ranks, not the individual source values.</p>
+  <p>Results: <a href="effects.csv" download>effects.csv</a>, <a href="influence.csv" download>influence.csv</a>, <a href="coverage.csv" download>coverage.csv</a>, <a href="regression.json" download>regression.json</a>, <a href="manifest.json" download>manifest.json</a>. Summary: <a href="summary.en.md" download>summary.en.md</a>. Methods (Traditional Chinese): <a href="methods.md" download>methods.md</a>. Code: <a href="https://github.com/jjohnnystwsss/missing-taiwan">github.com/jjohnnystwsss/missing-taiwan</a>.</p>
+  <p class="note">run_id <code>9ac9a07bc215ef43</code>, Missing Taiwan 0.1.0. Economies are listed under the separate codes the sources use.</p>
+</section>
+</main>
+</body>
+</html>

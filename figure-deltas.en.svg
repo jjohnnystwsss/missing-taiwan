@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-label="How much does including Taiwan move the 12-economy average?" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="880" height="430" fill="#ffffff"/>
+<text x="62" y="34" font-size="20" font-weight="600" fill="#20262e">How much does including Taiwan move the 12-economy average?</text>
+<text x="62" y="60" font-size="14" fill="#56606c">Mean real GDP growth of all 12 economies minus the mean without Taiwan, percentage points</text>
+<text x="62" y="416" font-size="12" fill="#56606c">Sample: this study&#x27;s purposive sample of 12 Asian economies. Data: Penn World Table 11.0, CC BY 4.0. Descriptive, not causal.</text>
+<line x1="62" x2="860" y1="368.0" y2="368.0" stroke="#d9dee4"/><text x="54" y="372.0" text-anchor="end" font-size="12" fill="#56606c">−0.75</text>
+<line x1="62" x2="860" y1="322.0" y2="322.0" stroke="#d9dee4"/><text x="54" y="326.0" text-anchor="end" font-size="12" fill="#56606c">−0.5</text>
+<line x1="62" x2="860" y1="276.0" y2="276.0" stroke="#d9dee4"/><text x="54" y="280.0" text-anchor="end" font-size="12" fill="#56606c">−0.25</text>
+<line x1="62" x2="860" y1="230.0" y2="230.0" stroke="#20262e"/><text x="54" y="234.0" text-anchor="end" font-size="12" fill="#56606c">0</text>
+<line x1="62" x2="860" y1="184.0" y2="184.0" stroke="#d9dee4"/><text x="54" y="188.0" text-anchor="end" font-size="12" fill="#56606c">+0.25</text>
+<line x1="62" x2="860" y1="138.0" y2="138.0" stroke="#d9dee4"/><text x="54" y="142.0" text-anchor="end" font-size="12" fill="#56606c">+0.5</text>
+<line x1="62" x2="860" y1="92.0" y2="92.0" stroke="#d9dee4"/><text x="54" y="96.0" text-anchor="end" font-size="12" fill="#56606c">+0.75</text>
+<text x="90.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2010</text>
+<path fill="#a01f63" d="M78.5 230.0V204.6Q78.5 200.6 82.5 200.6H98.5Q102.5 200.6 102.5 204.6V230.0Z"/>
+<text x="147.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2011</text>
+<path fill="#a01f63" d="M135.5 230.0V242.3Q135.5 246.3 139.5 246.3H155.5Q159.5 246.3 159.5 242.3V230.0Z"/>
+<text x="204.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2012</text>
+<path fill="#a01f63" d="M192.5 230.0V267.9Q192.5 271.9 196.5 271.9H212.5Q216.5 271.9 216.5 267.9V230.0Z"/>
+<text x="261.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2013</text>
+<path fill="#a01f63" d="M249.5 230.0V261.3Q249.5 265.3 253.5 265.3H269.5Q273.5 265.3 273.5 261.3V230.0Z"/>
+<text x="318.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2014</text>
+<path fill="#a01f63" d="M306.5 230.0V230.0Q306.5 227.1 309.4 227.1H327.6Q330.5 227.1 330.5 230.0V230.0Z"/>
+<text x="375.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2015</text>
+<path fill="#a01f63" d="M363.5 230.0V275.1Q363.5 279.1 367.5 279.1H383.5Q387.5 279.1 387.5 275.1V230.0Z"/>
+<text x="432.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2016</text>
+<path fill="#a01f63" d="M420.5 230.0V264.7Q420.5 268.7 424.5 268.7H440.5Q444.5 268.7 444.5 264.7V230.0Z"/>
+<text x="489.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2017</text>
+<path fill="#a01f63" d="M477.5 230.0V253.4Q477.5 257.4 481.5 257.4H497.5Q501.5 257.4 501.5 253.4V230.0Z"/>
+<text x="546.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2018</text>
+<path fill="#a01f63" d="M534.5 230.0V255.0Q534.5 259.0 538.5 259.0H554.5Q558.5 259.0 558.5 255.0V230.0Z"/>
+<text x="603.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2019</text>
+<path fill="#a01f63" d="M591.5 230.0V230.0Q591.5 233.8 595.3 233.8H611.7Q615.5 233.8 615.5 230.0V230.0Z"/>
+<text x="660.5" y="388" text-anchor="middle" font-size="12" fill="#20262e">2020</text>
+<path fill="#a01f63" d="M648.5 230.0V127.7Q648.5 123.7 652.5 123.7H668.5Q672.5 123.7 672.5 127.7V230.0Z"/>
+<text x="660.5" y="116.7" text-anchor="middle" font-size="13" font-weight="600" fill="#20262e">+0.578</text>
+<text x="717.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2021</text>
+<path fill="#a01f63" d="M705.5 230.0V213.7Q705.5 209.7 709.5 209.7H725.5Q729.5 209.7 729.5 213.7V230.0Z"/>
+<text x="774.5" y="388" text-anchor="middle" font-size="12" fill="#56606c">2022</text>
+<path fill="#a01f63" d="M762.5 230.0V250.3Q762.5 254.3 766.5 254.3H782.5Q786.5 254.3 786.5 250.3V230.0Z"/>
+<text x="831.5" y="388" text-anchor="middle" font-size="12" fill="#20262e">2023</text>
+<path fill="#a01f63" d="M819.5 230.0V265.0Q819.5 269.0 823.5 269.0H839.5Q843.5 269.0 843.5 265.0V230.0Z"/>
+<text x="831.5" y="286.0" text-anchor="middle" font-size="13" font-weight="600" fill="#20262e">−0.212</text></svg>

@@ -1,0 +1,919 @@
+{
+  "code_hash": "ff40d65169dd90e3a2b585c36998d33e19f635941093a43ea634495307b5c6fb",
+  "config": {
+    "economies": [
+      "TWN",
+      "CHN",
+      "HKG",
+      "JPN",
+      "KOR",
+      "IDN",
+      "MYS",
+      "PHL",
+      "SGP",
+      "THA",
+      "VNM",
+      "IND"
+    ],
+    "experiment_id": "asia12-2010-2023-v1",
+    "http": {
+      "connect_timeout": 10.0,
+      "max_attempts": 3,
+      "max_download_mb": 120.0,
+      "max_retry_after_seconds": 120.0,
+      "max_uncompressed_mb": 600.0,
+      "on_429": "stop",
+      "pause_seconds": 1.5,
+      "read_timeout": 90.0
+    },
+    "labels": {
+      "CHN": {
+        "en": "China",
+        "zh": "中國"
+      },
+      "HKG": {
+        "en": "Hong Kong",
+        "zh": "香港"
+      },
+      "IDN": {
+        "en": "Indonesia",
+        "zh": "印尼"
+      },
+      "IND": {
+        "en": "India",
+        "zh": "印度"
+      },
+      "JPN": {
+        "en": "Japan",
+        "zh": "日本"
+      },
+      "KOR": {
+        "en": "South Korea",
+        "zh": "韓國"
+      },
+      "MYS": {
+        "en": "Malaysia",
+        "zh": "馬來西亞"
+      },
+      "PHL": {
+        "en": "Philippines",
+        "zh": "菲律賓"
+      },
+      "SGP": {
+        "en": "Singapore",
+        "zh": "新加坡"
+      },
+      "THA": {
+        "en": "Thailand",
+        "zh": "泰國"
+      },
+      "TWN": {
+        "en": "Taiwan",
+        "zh": "臺灣"
+      },
+      "VNM": {
+        "en": "Viet Nam",
+        "zh": "越南"
+      }
+    },
+    "language": "zh-Hant",
+    "missing_policy": "strict_by_analysis",
+    "primary": {
+      "indicator": "real_gdp_growth_pct",
+      "source": "pwt11",
+      "weighting": "equal"
+    },
+    "replication": {
+      "indicator": "real_gdp_growth_pct",
+      "source": "weo",
+      "weighting": "equal"
+    },
+    "sample_label": "本研究的亞洲 12 經濟體樣本",
+    "sample_label_en": "this study's purposive sample of 12 Asian economies",
+    "schema_version": 1,
+    "secondary": [
+      "population_weighted",
+      "hybrid_growth",
+      "nominal_rank",
+      "pwt_ols"
+    ],
+    "showcase_years": [
+      2020,
+      2023
+    ],
+    "sources": {
+      "dgbas": {
+        "auxiliary": {},
+        "control_rows": [],
+        "data_source_label": null,
+        "documented": [],
+        "doi": null,
+        "files": [
+          {
+            "key": null,
+            "name": "na8101a1a.xml",
+            "sha256": null,
+            "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230514/na8101a1a.xml"
+          }
+        ],
+        "historical_through": {},
+        "kind": "dgbas",
+        "landing_url": "https://data.gov.tw/dataset/44218",
+        "license": {
+          "attribution": "資料來源：行政院主計總處「國民所得統計-常用資料-年」（data.gov.tw/dataset/44218），依政府資料開放授權條款第 1 版使用，由本專案計算。",
+          "attribution_en": "Source: Directorate-General of Budget, Accounting and Statistics (DGBAS), Executive Yuan, Taiwan, annual national accounts series (data.gov.tw/dataset/44218), Open Government Data License, version 1.0. Computation by this project.",
+          "name": "政府資料開放授權條款第 1 版",
+          "name_en": "Open Government Data License, version 1.0",
+          "publish": "values",
+          "url": "https://data.gov.tw/license"
+        },
+        "metrics": {
+          "gdp_pc_usd": {
+            "conversion": "原值",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "平均每人GDP(名目值，美元)",
+            "raw_unit": "美元／人",
+            "scale": 1
+          },
+          "gdp_usd": {
+            "conversion": "原值 × 10⁶",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "國內生產毛額GDP(名目值，百萬美元)",
+            "raw_unit": "百萬美元",
+            "scale": 1000000
+          },
+          "population": {
+            "conversion": "原值",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "期中人口(人)",
+            "raw_unit": "人",
+            "scale": 1
+          },
+          "real_gdp_growth_pct": {
+            "conversion": "原值（已是年增率，不再換算）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "經濟成長率(%)",
+            "raw_unit": "%",
+            "scale": 1
+          }
+        },
+        "not_applicable": {
+          "cpi_avg_growth_pct": "此表不提供 CPI"
+        },
+        "only_economies": [
+          "TWN"
+        ],
+        "pinned": false,
+        "publisher": "行政院主計總處",
+        "release": null,
+        "title": "國民所得統計-常用資料-年",
+        "title_en": "DGBAS annual national accounts series"
+      },
+      "pwt11": {
+        "auxiliary": {
+          "cgdpo": {
+            "conversion": "原值",
+            "derived": false,
+            "legend": "in mil. 2021US$",
+            "note": null,
+            "publish_values": true,
+            "raw_key": "cgdpo",
+            "raw_unit": "百萬 2021 美元（當期 PPP，產出面）",
+            "scale": 1
+          },
+          "rgdpna": {
+            "conversion": "原值",
+            "derived": false,
+            "legend": "in mil. 2021US$",
+            "note": null,
+            "publish_values": true,
+            "raw_key": "rgdpna",
+            "raw_unit": "百萬 2021 美元（固定本國價格）",
+            "scale": 1
+          }
+        },
+        "control_rows": [
+          "JPN",
+          "KOR"
+        ],
+        "data_source_label": null,
+        "documented": [],
+        "doi": "https://doi.org/10.34894/FABVLR",
+        "files": [
+          {
+            "key": null,
+            "name": "pwt110.xlsx",
+            "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+            "url": "https://dataverse.nl/api/access/datafile/554105"
+          }
+        ],
+        "historical_through": {},
+        "kind": "pwt",
+        "landing_url": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
+        "license": {
+          "attribution": "Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), \"The Next Generation of the Penn World Table\", American Economic Review, 105(10), 3150-3182. Data: Penn World Table 11.0, doi:10.34894/FABVLR, CC BY 4.0. Growth rates and sample selection computed by this project.",
+          "attribution_en": null,
+          "name": "CC BY 4.0",
+          "name_en": null,
+          "publish": "values",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "metrics": {
+          "population": {
+            "conversion": "pop × 10⁶",
+            "derived": false,
+            "legend": "in millions",
+            "note": null,
+            "publish_values": true,
+            "raw_key": "pop",
+            "raw_unit": "百萬人",
+            "scale": 1000000
+          },
+          "real_gdp_growth_pct": {
+            "conversion": "100 × (rgdpna[t] ÷ rgdpna[t−1] − 1)",
+            "derived": true,
+            "legend": null,
+            "note": "由 rgdpna 自行換算的年增率",
+            "publish_values": true,
+            "raw_key": "rgdpna",
+            "raw_unit": "百萬 2021 美元（固定本國價格）",
+            "scale": 1
+          }
+        },
+        "not_applicable": {
+          "cpi_avg_growth_pct": "PWT 沒有 CPI 年增率",
+          "gdp_pc_usd": "PWT 沒有當期美元每人 GDP",
+          "gdp_usd": "PWT 沒有當期美元 GDP；PPP 金額不可代用"
+        },
+        "only_economies": null,
+        "pinned": true,
+        "publisher": "Groningen Growth and Development Centre, University of Groningen",
+        "release": "11.0",
+        "title": "Penn World Table 11.0",
+        "title_en": null
+      },
+      "wdi": {
+        "auxiliary": {},
+        "control_rows": [
+          "JPN",
+          "KOR"
+        ],
+        "data_source_label": "World Development Indicators",
+        "documented": [
+          {
+            "checked_on": "2026-12-19",
+            "text": "DataBank 的中繼資料頁有代碼 TWN。",
+            "topic": "database_code",
+            "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN"
+          },
+          {
+            "checked_on": "2026-12-19",
+            "text": "多數指標的世界與高所得彙總值已計入臺灣，部分農業資料的處理方式不同。",
+            "topic": "aggregate_inclusion",
+            "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/114933-where-are-your-data-on-taiwan"
+          }
+        ],
+        "doi": null,
+        "files": [
+          {
+            "key": "NY.GDP.MKTP.KD.ZG",
+            "name": "NY.GDP.MKTP.KD.ZG.zip",
+            "sha256": null,
+            "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv"
+          },
+          {
+            "key": "NY.GDP.MKTP.CD",
+            "name": "NY.GDP.MKTP.CD.zip",
+            "sha256": null,
+            "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD?downloadformat=csv"
+          },
+          {
+            "key": "NY.GDP.PCAP.CD",
+            "name": "NY.GDP.PCAP.CD.zip",
+            "sha256": null,
+            "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv"
+          },
+          {
+            "key": "FP.CPI.TOTL.ZG",
+            "name": "FP.CPI.TOTL.ZG.zip",
+            "sha256": null,
+            "url": "https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv"
+          },
+          {
+            "key": "SP.POP.TOTL",
+            "name": "SP.POP.TOTL.zip",
+            "sha256": null,
+            "url": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv"
+          }
+        ],
+        "historical_through": {},
+        "kind": "wdi",
+        "landing_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures",
+        "license": {
+          "attribution": "Source: World Bank, World Development Indicators, CC BY 4.0. Computation by this project.",
+          "attribution_en": null,
+          "name": "CC BY 4.0",
+          "name_en": null,
+          "publish": "values",
+          "url": "https://datacatalog.worldbank.org/public-licenses"
+        },
+        "metrics": {
+          "cpi_avg_growth_pct": {
+            "conversion": "原值（%）",
+            "derived": false,
+            "legend": null,
+            "note": "世界銀行標示原始出處為 IMF International Financial Statistics",
+            "publish_values": false,
+            "raw_key": "FP.CPI.TOTL.ZG",
+            "raw_unit": "Inflation, consumer prices (annual %)",
+            "scale": 1
+          },
+          "gdp_pc_usd": {
+            "conversion": "原值（美元／人）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "NY.GDP.PCAP.CD",
+            "raw_unit": "GDP per capita (current US$)",
+            "scale": 1
+          },
+          "gdp_usd": {
+            "conversion": "原值（美元）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "NY.GDP.MKTP.CD",
+            "raw_unit": "GDP (current US$)",
+            "scale": 1
+          },
+          "population": {
+            "conversion": "原值（人）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "SP.POP.TOTL",
+            "raw_unit": "Population, total",
+            "scale": 1
+          },
+          "real_gdp_growth_pct": {
+            "conversion": "原值（%）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "NY.GDP.MKTP.KD.ZG",
+            "raw_unit": "GDP growth (annual %)",
+            "scale": 1
+          }
+        },
+        "not_applicable": {},
+        "only_economies": null,
+        "pinned": false,
+        "publisher": "World Bank",
+        "release": null,
+        "title": "World Development Indicators",
+        "title_en": "World Bank World Development Indicators"
+      },
+      "weo": {
+        "auxiliary": {},
+        "control_rows": [
+          "JPN",
+          "KOR"
+        ],
+        "data_source_label": null,
+        "documented": [],
+        "doi": null,
+        "files": [
+          {
+            "key": "NGDP_RPCH",
+            "name": "NGDP_RPCH.json",
+            "sha256": null,
+            "url": "https://www.imf.org/external/datamapper/api/v2/NGDP_RPCH"
+          },
+          {
+            "key": "NGDPD",
+            "name": "NGDPD.json",
+            "sha256": null,
+            "url": "https://www.imf.org/external/datamapper/api/v2/NGDPD"
+          },
+          {
+            "key": "NGDPDPC",
+            "name": "NGDPDPC.json",
+            "sha256": null,
+            "url": "https://www.imf.org/external/datamapper/api/v2/NGDPDPC"
+          },
+          {
+            "key": "PCPIPCH",
+            "name": "PCPIPCH.json",
+            "sha256": null,
+            "url": "https://www.imf.org/external/datamapper/api/v2/PCPIPCH"
+          },
+          {
+            "key": "LP",
+            "name": "LP.json",
+            "sha256": null,
+            "url": "https://www.imf.org/external/datamapper/api/v2/LP"
+          }
+        ],
+        "historical_through": {},
+        "kind": "weo",
+        "landing_url": "https://www.imf.org/external/datamapper/api/help",
+        "license": {
+          "attribution": "Source: International Monetary Fund, World Economic Outlook Database, October 2026, https://data.imf.org/datasets/WEO (retrieved via IMF DataMapper). Averages, differences and ranks are computed by this project, not by the IMF. Reuse is subject to the IMF's terms: https://www.imf.org/en/About/copyright-and-terms.",
+          "attribution_en": null,
+          "name": "IMF Copyright and Usage（含 Special Terms for Statistical Data）",
+          "name_en": "IMF Copyright and Usage",
+          "publish": "derived",
+          "url": "https://www.imf.org/en/About/copyright-and-terms"
+        },
+        "metrics": {
+          "cpi_avg_growth_pct": {
+            "conversion": "原值（%）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "PCPIPCH",
+            "raw_unit": "Annual percent change",
+            "scale": 1
+          },
+          "gdp_pc_usd": {
+            "conversion": "原值",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "NGDPDPC",
+            "raw_unit": "U.S. dollars per capita",
+            "scale": 1
+          },
+          "gdp_usd": {
+            "conversion": "原值 × 10⁹",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "NGDPD",
+            "raw_unit": "Billions of U.S. dollars",
+            "scale": 1000000000
+          },
+          "population": {
+            "conversion": "原值 × 10⁶",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "LP",
+            "raw_unit": "Millions of people",
+            "scale": 1000000
+          },
+          "real_gdp_growth_pct": {
+            "conversion": "原值（%）",
+            "derived": false,
+            "legend": null,
+            "note": null,
+            "publish_values": true,
+            "raw_key": "NGDP_RPCH",
+            "raw_unit": "Annual percent change",
+            "scale": 1
+          }
+        },
+        "not_applicable": {},
+        "only_economies": null,
+        "pinned": false,
+        "publisher": "International Monetary Fund",
+        "release": "World Economic Outlook (October 2026)",
+        "title": "World Economic Outlook",
+        "title_en": "IMF World Economic Outlook"
+      }
+    },
+    "synthetic": false,
+    "target": "TWN",
+    "years": {
+      "end": 2023,
+      "start": 2010,
+      "warmup": 2009
+    }
+  },
+  "config_hash": "b18fce325911168132e6e53b8284057fa657fc14660663c6fd6fa6dd6a21605a",
+  "contains_synthetic": false,
+  "degraded": false,
+  "derived_only_sources": [
+    "weo"
+  ],
+  "files": [
+    {
+      "attempts": 1,
+      "bytes": 361957,
+      "file": "na8101a1a.xml",
+      "final_url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230514/na8101a1a.xml",
+      "license_url": "https://data.gov.tw/license",
+      "parser_version": "dgbas-1",
+      "release": "國民所得統計-常用資料-年（1951–2025）",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:13+00:00",
+      "schema_fingerprint": "6c294da33f090cd2de8925bc076b308b1f838b78a892a58a09ee9bcbb79c126d",
+      "sha256": "9369bbdbaafb5cfe667a69f82af77d6550f089c9a9bfb6b238d400ca45b52eac",
+      "source": "dgbas",
+      "source_updated_at": "",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230514/na8101a1a.xml"
+    },
+    {
+      "bytes": 5839841,
+      "file": "pwt110.xlsx",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "parser_version": "pwt-1",
+      "release": "PWT 11.0",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:49:33+00:00",
+      "schema_fingerprint": "b720646c6fe4360534355916cc149cd07f1a914bc046d9a61f5ca5f008241c1c",
+      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+      "source": "pwt11",
+      "source_updated_at": "",
+      "url": "https://dataverse.nl/api/access/datafile/554105"
+    },
+    {
+      "attempts": 1,
+      "bytes": 114928,
+      "file": "FP.CPI.TOTL.ZG.zip",
+      "final_url": "https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses",
+      "parser_version": "wdi-1",
+      "release": "WDI（Last Updated 2026-12-16）",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:09+00:00",
+      "schema_fingerprint": "80b2f51b2959af80a709ba71eefe6bfdde5bf141ce2d6ea8648bf552b56870fb",
+      "sha256": "98c3f004fae7aab565b1e21a2991d82e49f59e334259c6ca336b5d9c7a103bbf",
+      "source": "wdi",
+      "source_updated_at": "2026-12-16",
+      "url": "https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv"
+    },
+    {
+      "attempts": 1,
+      "bytes": 142617,
+      "file": "NY.GDP.MKTP.CD.zip",
+      "final_url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses",
+      "parser_version": "wdi-1",
+      "release": "WDI（Last Updated 2026-12-16）",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:06+00:00",
+      "schema_fingerprint": "80b2f51b2959af80a709ba71eefe6bfdde5bf141ce2d6ea8648bf552b56870fb",
+      "sha256": "62132d097ba156605b2f0f8d2439973add2a089f7d3cf85ace7c5b7fabd96d94",
+      "source": "wdi",
+      "source_updated_at": "2026-12-16",
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD?downloadformat=csv"
+    },
+    {
+      "attempts": 1,
+      "bytes": 140959,
+      "file": "NY.GDP.MKTP.KD.ZG.zip",
+      "final_url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses",
+      "parser_version": "wdi-1",
+      "release": "WDI（Last Updated 2026-12-16）",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:05+00:00",
+      "schema_fingerprint": "80b2f51b2959af80a709ba71eefe6bfdde5bf141ce2d6ea8648bf552b56870fb",
+      "sha256": "bb44debf30be3006cd9850e2c5068f16e5ae37cc9ef7344606cfcb7fead0d52f",
+      "source": "wdi",
+      "source_updated_at": "2026-12-16",
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv"
+    },
+    {
+      "attempts": 1,
+      "bytes": 147888,
+      "file": "NY.GDP.PCAP.CD.zip",
+      "final_url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses",
+      "parser_version": "wdi-1",
+      "release": "WDI（Last Updated 2026-12-16）",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:08+00:00",
+      "schema_fingerprint": "80b2f51b2959af80a709ba71eefe6bfdde5bf141ce2d6ea8648bf552b56870fb",
+      "sha256": "124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72",
+      "source": "wdi",
+      "source_updated_at": "2026-12-16",
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv"
+    },
+    {
+      "attempts": 1,
+      "bytes": 90306,
+      "file": "SP.POP.TOTL.zip",
+      "final_url": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL",
+      "license_url": "https://datacatalog.worldbank.org/public-licenses",
+      "parser_version": "wdi-1",
+      "release": "WDI（Last Updated 2026-12-16）",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:11+00:00",
+      "schema_fingerprint": "80b2f51b2959af80a709ba71eefe6bfdde5bf141ce2d6ea8648bf552b56870fb",
+      "sha256": "49c4d1d14aca1ec98f91ae420efcf8294f47455226e6cc0fb1d3fd58daba68bd",
+      "source": "wdi",
+      "source_updated_at": "2026-12-16",
+      "url": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv"
+    },
+    {
+      "attempts": 1,
+      "bytes": 151053,
+      "file": "LP.json",
+      "final_url": "https://www.imf.org/external/datamapper/api/v2/LP",
+      "license_url": "https://www.imf.org/en/About/copyright-and-terms",
+      "parser_version": "weo-1",
+      "release": "World Economic Outlook (October 2026)",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:30+00:00",
+      "schema_fingerprint": "4e84b4f6ea0bd02b8f425462b796a9954a2c33de13006f21288745feaaaafd9b",
+      "sha256": "b4bafcfffd782557529a213ea2142a7e54de5345268c7a16229e51e2d8b45e0e",
+      "source": "weo",
+      "source_updated_at": "2026-10-08 14:43:39",
+      "url": "https://www.imf.org/external/datamapper/api/v2/LP"
+    },
+    {
+      "attempts": 1,
+      "bytes": 158100,
+      "file": "NGDPD.json",
+      "final_url": "https://www.imf.org/external/datamapper/api/v2/NGDPD",
+      "license_url": "https://www.imf.org/en/About/copyright-and-terms",
+      "parser_version": "weo-1",
+      "release": "World Economic Outlook (October 2026)",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:24+00:00",
+      "schema_fingerprint": "4e84b4f6ea0bd02b8f425462b796a9954a2c33de13006f21288745feaaaafd9b",
+      "sha256": "baf886cc2d5b29bcd39977859cd5c02a74311e021fcaf7aa63a7befde21534d1",
+      "source": "weo",
+      "source_updated_at": "2026-10-08 14:43:33",
+      "url": "https://www.imf.org/external/datamapper/api/v2/NGDPD"
+    },
+    {
+      "attempts": 1,
+      "bytes": 176106,
+      "file": "NGDPDPC.json",
+      "final_url": "https://www.imf.org/external/datamapper/api/v2/NGDPDPC",
+      "license_url": "https://www.imf.org/en/About/copyright-and-terms",
+      "parser_version": "weo-1",
+      "release": "World Economic Outlook (October 2026)",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:26+00:00",
+      "schema_fingerprint": "4e84b4f6ea0bd02b8f425462b796a9954a2c33de13006f21288745feaaaafd9b",
+      "sha256": "aa18aca223a7e2f74393daecc109a7f0ab8cf57b28751246cee563da64094e88",
+      "source": "weo",
+      "source_updated_at": "2026-10-08 14:43:33",
+      "url": "https://www.imf.org/external/datamapper/api/v2/NGDPDPC"
+    },
+    {
+      "attempts": 1,
+      "bytes": 122271,
+      "file": "NGDP_RPCH.json",
+      "final_url": "https://www.imf.org/external/datamapper/api/v2/NGDP_RPCH",
+      "license_url": "https://www.imf.org/en/About/copyright-and-terms",
+      "parser_version": "weo-1",
+      "release": "World Economic Outlook (October 2026)",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:22+00:00",
+      "schema_fingerprint": "4e84b4f6ea0bd02b8f425462b796a9954a2c33de13006f21288745feaaaafd9b",
+      "sha256": "428f3e58534ac017d58e43bbda87d613f94c673171c102d5b64ee97f86f3cc61",
+      "source": "weo",
+      "source_updated_at": "2026-10-08 14:43:32",
+      "url": "https://www.imf.org/external/datamapper/api/v2/NGDP_RPCH"
+    },
+    {
+      "attempts": 1,
+      "bytes": 121838,
+      "file": "PCPIPCH.json",
+      "final_url": "https://www.imf.org/external/datamapper/api/v2/PCPIPCH",
+      "license_url": "https://www.imf.org/en/About/copyright-and-terms",
+      "parser_version": "weo-1",
+      "release": "World Economic Outlook (October 2026)",
+      "retrieval": "http",
+      "retrieved_at_utc": "2026-12-19T08:51:28+00:00",
+      "schema_fingerprint": "4e84b4f6ea0bd02b8f425462b796a9954a2c33de13006f21288745feaaaafd9b",
+      "sha256": "3183be640193b22c1c81f4875e33c66b7a0390aec06de6377be90d52e59223d1",
+      "source": "weo",
+      "source_updated_at": "2026-10-08 14:43:36",
+      "url": "https://www.imf.org/external/datamapper/api/v2/PCPIPCH"
+    }
+  ],
+  "git_commit": "7dcd7a8277e5241e81da40fdf469e300511da309",
+  "git_dirty": false,
+  "lock_hash": "ced04adee5b533319e4ff976969a883613ed102febec0e3e42658ee3c131da69",
+  "outputs": [
+    {
+      "bytes": 30902,
+      "file": "audit.json",
+      "sha256": "9f979508c3cd71bac2c9fcb7720e59330c68a1279b95a9ac395f5057d0e67041"
+    },
+    {
+      "bytes": 1515,
+      "file": "comparison.csv",
+      "sha256": "2bd18ec0193af654db459d32b7b28b6eb18e6297b11bbbc24161732f95063013"
+    },
+    {
+      "bytes": 14855,
+      "file": "coverage.csv",
+      "sha256": "427ed728c4418c9f1fd53434778530d90369fd9b79b73a1c964ff0ced3c928a9"
+    },
+    {
+      "bytes": 181417,
+      "file": "effects.csv",
+      "sha256": "e9a0de71345e78dafb5bc673786d7d287fdf8b508b7209f271e72b7eef8009de"
+    },
+    {
+      "bytes": 4714,
+      "file": "figure-deltas.en.svg",
+      "sha256": "91e05af9f090b2dc55354386d36753d73fc27344e4ea49153f0d4272f9e1db67"
+    },
+    {
+      "bytes": 4690,
+      "file": "figure-deltas.svg",
+      "sha256": "719acaca93654387c2d1c59208b8433e73db14bea4c8629667a80766e43c3134"
+    },
+    {
+      "bytes": 4779,
+      "file": "figure-ranking.en.svg",
+      "sha256": "a648c2b900ad64b115163f0561edc5db31adbf6f33bdfc16f9d9a64df5b21fd9"
+    },
+    {
+      "bytes": 4763,
+      "file": "figure-ranking.svg",
+      "sha256": "7a7437499edcdfd0e6f373f56492b7d96d3f9a9f048877a551ec078e373f208e"
+    },
+    {
+      "bytes": 1806,
+      "file": "hybrid_decomposition.csv",
+      "sha256": "25d0c6edbed234236e30f88a33beb580c2607afb2c84c8c2089eb6d3e687dad8"
+    },
+    {
+      "bytes": 25436,
+      "file": "index.html",
+      "sha256": "cff4342e456eb47fb2cff60b563dd6601ecca028113b2696d08a4207d0a1aead"
+    },
+    {
+      "bytes": 7810,
+      "file": "influence.csv",
+      "sha256": "0a205671d7f54dee4cc6ffaa2bd9afd406732b9a8ffcc75469241e27b72e757d"
+    },
+    {
+      "bytes": 8405,
+      "file": "methods.md",
+      "sha256": "c4bdcf8e1e5ce7db685bb11dc8df3bc1a28c7bf3b3769ebe90071cfdb5a6e37e"
+    },
+    {
+      "bytes": 14131,
+      "file": "ranks.csv",
+      "sha256": "05df6b5f8afa86180f7cf7b26b1f589bf7a572813fa0e5ce6e5381cb3a1c62b7"
+    },
+    {
+      "bytes": 7468,
+      "file": "regression.json",
+      "sha256": "094b30cefaef23f0f5c443a9f04db009694d9de7be5f2ddd084587f8177d0899"
+    },
+    {
+      "bytes": 521612,
+      "file": "report.html",
+      "sha256": "63899c1888061661d764a017c595dc3f5c36afeac818c0ee7703ba3a0771f67a"
+    },
+    {
+      "bytes": 3767,
+      "file": "summary.en.md",
+      "sha256": "9af2f8c87baea0bef767d9e275291e2e41175f8bf0fb276d315a925d81261b5e"
+    }
+  ],
+  "package_version": "0.1.0",
+  "profile": "full",
+  "public_note": "公開版依 sources.yaml 的 publish 層級輸出：values 可放數值，derived 只放算出的結果，withheld 不放。",
+  "run_id": "9ac9a07bc215ef43",
+  "schema_version": 1,
+  "snapshot_id": "study01",
+  "sources": {
+    "dgbas": {
+      "duplicates_merged": 0,
+      "facts": {
+        "real_gdp_growth_pct": {
+          "items_in_file": 15
+        }
+      },
+      "release": "國民所得統計-常用資料-年（1951–2025）",
+      "state": "ok",
+      "vintage": "國民所得統計-常用資料-年（1951–2025）"
+    },
+    "pwt11": {
+      "duplicates_merged": 0,
+      "facts": {
+        "population": {
+          "economies_in_file": 185,
+          "target_row_in_file": true
+        }
+      },
+      "release": "PWT 11.0",
+      "state": "ok",
+      "vintage": "Penn World Table, version 11.0"
+    },
+    "wdi": {
+      "duplicates_merged": 0,
+      "facts": {
+        "cpi_avg_growth_pct": {
+          "indicator_metadata": {
+            "name": "Inflation, consumer prices (annual %)",
+            "source_organization": "International Financial Statistics database, International Monetary Fund (IMF)"
+          },
+          "rows_in_file": 266,
+          "target_in_country_metadata": false,
+          "target_row_in_file": false
+        },
+        "gdp_pc_usd": {
+          "indicator_metadata": {
+            "name": "GDP per capita (current US$)",
+            "source_organization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)"
+          },
+          "rows_in_file": 266,
+          "target_in_country_metadata": false,
+          "target_row_in_file": false
+        },
+        "gdp_usd": {
+          "indicator_metadata": {
+            "name": "GDP (current US$)",
+            "source_organization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)"
+          },
+          "rows_in_file": 266,
+          "target_in_country_metadata": false,
+          "target_row_in_file": false
+        },
+        "population": {
+          "indicator_metadata": {
+            "name": "Population, total",
+            "source_organization": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics D"
+          },
+          "rows_in_file": 266,
+          "target_in_country_metadata": false,
+          "target_row_in_file": false
+        },
+        "real_gdp_growth_pct": {
+          "indicator_metadata": {
+            "name": "GDP growth (annual %)",
+            "source_organization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)"
+          },
+          "rows_in_file": 266,
+          "target_in_country_metadata": false,
+          "target_row_in_file": false
+        }
+      },
+      "release": "WDI（Last Updated 2026-12-16）",
+      "state": "ok",
+      "vintage": "2026-12-16"
+    },
+    "weo": {
+      "duplicates_merged": 0,
+      "facts": {
+        "cpi_avg_growth_pct": {
+          "economies_in_response": 228,
+          "projection_year": 2026,
+          "target_row_in_file": true,
+          "unit": "Annual percent change"
+        },
+        "gdp_pc_usd": {
+          "economies_in_response": 229,
+          "projection_year": 2026,
+          "target_row_in_file": true,
+          "unit": "U.S. dollars per capita"
+        },
+        "gdp_usd": {
+          "economies_in_response": 229,
+          "projection_year": 2026,
+          "target_row_in_file": true,
+          "unit": "Billions of U.S. dollars"
+        },
+        "population": {
+          "economies_in_response": 229,
+          "projection_year": 2026,
+          "target_row_in_file": true,
+          "unit": "Millions of people"
+        },
+        "real_gdp_growth_pct": {
+          "economies_in_response": 229,
+          "projection_year": 2026,
+          "target_row_in_file": true,
+          "unit": "Annual percent change"
+        }
+      },
+      "release": "World Economic Outlook (October 2026)",
+      "state": "ok",
+      "vintage": "World Economic Outlook (October 2026)"
+    }
+  },
+  "withheld_sources": []
+}
