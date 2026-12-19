@@ -19,5 +19,5 @@ hybrid_wdi_dgbas: {2020: 0.579285, 2023: -0.219988}
 regression: {full: -1.1406722, minus: -1.2286000, delta: 0.0879278}
 pwt_raw: {rgdpna_2022: 1422647.75, rgdpna_2023: 1440848.5, pop_2023: 23.342541, growth_2023: 1.27935745}
 dgbas_2023: {real_gdp_growth_pct: 1.08, gdp_usd: 757328000000, gdp_pc_usd: 32444, population: 23342541}
-weo_2023: {real_gdp_growth_pct: 1.1, gdp_usd: 757387000000, population: 23420000}
+# IMF 各經濟體的原始數值不寫進倉庫；驗收時直接讀本機快照的 JSON 核對。
 coverage: {wdi: [770, 840], weo: [840, 840], dgbas: [56, 56]}

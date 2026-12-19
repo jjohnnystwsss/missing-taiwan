@@ -120,9 +120,25 @@ def test_raw_values(full):
     assert value(full, "pwt11", "rgdpna", 2023) == raw["rgdpna_2023"]
     assert value(full, "pwt11", "population", 2023) == pytest.approx(raw["pop_2023"] * 1e6)
     assert value(full, "pwt11", "real_gdp_growth_pct", 2023) == pytest.approx(raw["growth_2023"], abs=1e-8)
-    for source in ("dgbas", "weo"):
-        for metric, expected in PILOT[f"{source}_2023"].items():
-            assert value(full, source, metric, 2023) == pytest.approx(expected, rel=1e-12)
+    for metric, expected in PILOT["dgbas_2023"].items():
+        assert value(full, "dgbas", metric, 2023) == pytest.approx(expected, rel=1e-12)
+
+
+def test_weo_values_match_the_local_json(full, asia12):
+    """不經過解析器，直接讀快照裡的 JSON，逐格核對數值與換算倍數。"""
+    import json
+
+    factors = {"NGDP_RPCH": 1, "NGDPD": 10**9, "NGDPDPC": 1, "PCPIPCH": 1, "LP": 10**6}
+    compared = 0
+    for metric, spec in asia12.sources["weo"].metrics.items():
+        code = spec.raw_key
+        document = json.loads(full.snapshot.path("weo", f"{code}.json").read_text(encoding="utf-8"))
+        for iso3 in asia12.economies:
+            for year in asia12.years.study:
+                expected = document["values"][code][iso3][str(year)] * factors[code]
+                assert value(full, "weo", metric, year, iso3) == pytest.approx(expected, rel=1e-12)
+                compared += 1
+    assert compared == 840
 
 
 @pytest.mark.parametrize("year", [2020, 2023])
