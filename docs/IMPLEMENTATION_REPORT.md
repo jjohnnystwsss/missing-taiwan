@@ -52,7 +52,7 @@ IMF 數字的來源：International Monetary Fund, World Economic Outlook Databa
 
 - [x] PWT 差值容差 1e−6、斜率容差 1e−5。
 - [x] 168 筆等權剔除結果；目標換成日本仍成立；PWT 沒有取用 WDI 的值，混合分析沒有改寫原始表。
-- [x] 輸出 `report.html`、`methods.md`、`summary.en.md`、第 4 節表格與來源清單。每個圖上的數字都有測試對回 `effects.csv` 的列。
+- [x] 輸出 `report.html`、`methods.md`、`summary.en.md`、第 4 節表格與來源清單。研究頁內嵌的逐年成長率與差值有測試逐一對回 `effects.csv` 的列；排名與迴歸圖直接讀 `influence.csv`、`ranks.csv`、`regression.json`。
 - [x] 離線重跑的 CSV 逐位元組相同。CI 只用自造的小檔案。
 - [x] 公開資料夾通過白名單檢查。README 用一張 PWT 完整時間圖和兩個年份。
 
