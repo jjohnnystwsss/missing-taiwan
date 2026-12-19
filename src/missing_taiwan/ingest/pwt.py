@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import warnings
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def _sheet(book, title: str, name: str):
 
 def _parse_book(book, name: str, spec: SourceConfig, config: Config, into: ParsedSource) -> None:
     title = next(_sheet(book, "Info", name).iter_rows(max_row=1, max_col=1, values_only=True), (None,))[0]
-    if f"PWT {spec.release}" not in str(title) and f"Penn World Table {spec.release}" not in str(title):
+    if not re.fullmatch(rf"Penn World Table, version {re.escape(spec.release)}", str(title).strip()):
         raise SourceParseError(f"Info!A1 是 {title!r}，不是 PWT {spec.release}", file=name)
 
     raw_specs = {

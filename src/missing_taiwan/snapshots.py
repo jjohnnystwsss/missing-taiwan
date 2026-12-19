@@ -244,6 +244,24 @@ def _quarantine(snapshot: Snapshot, source: str, name: str, staged: Path) -> str
     return f"{QUARANTINE}/{source}/{name}"
 
 
+def _reuse_quarantined(snapshot: Snapshot, source: str, file: FileSpec, config: Config) -> bool:
+    """解析器或設定修正後，先重新檢查已下載的原檔，省下一次請求。"""
+    error = snapshot.manifest["errors"].get(f"{source}/{file.name}", {})
+    kept = error.get("quarantined")
+    if not kept or not (snapshot.directory / kept).exists():
+        return False
+    staged = snapshot.staging(source) / file.name
+    shutil.copyfile(snapshot.directory / kept, staged)
+    origin = error.get("origin") or {"retrieval": "http", "retrieved_at_utc": error["at_utc"]}
+    try:
+        _accept(snapshot, source, file, staged, config, **origin)
+    except SourceParseError:
+        staged.unlink(missing_ok=True)
+        return False
+    (snapshot.directory / kept).unlink()
+    return True
+
+
 def fetch(
     snapshot: Snapshot,
     config: Config,
@@ -273,6 +291,10 @@ def fetch(
                 if snapshot.path(source, file.name).exists() and snapshot.entry(source, file.name):
                     log(f"{key}：已存在，略過")
                     continue
+                if _reuse_quarantined(snapshot, source, file, config):
+                    log(f"{key}：先前隔離的原檔已通過檢查，不重新下載")
+                    snapshot.save()
+                    continue
                 if blocked:
                     snapshot.record_error(
                         source, file.name, "not_attempted", f"同來源已被拒絕（{blocked.kind}）"
@@ -283,19 +305,16 @@ def fetch(
                     sleep(http.pause_seconds)
                 first = False
                 staged = snapshot.staging(source) / file.name
+                origin: dict[str, object] = {}
                 try:
                     final_url, attempts = _download(client, file, staged, config, sleep)
-                    _accept(
-                        snapshot,
-                        source,
-                        file,
-                        staged,
-                        config,
-                        retrieval="http",
-                        final_url=final_url,
-                        attempts=attempts,
-                        retrieved_at_utc=_now(),
-                    )
+                    origin = {
+                        "retrieval": "http",
+                        "final_url": final_url,
+                        "attempts": attempts,
+                        "retrieved_at_utc": _now(),
+                    }
+                    _accept(snapshot, source, file, staged, config, **origin)
                     log(f"{key}：完成")
                 except _Blocked as error:
                     blocked = error
@@ -305,7 +324,9 @@ def fetch(
                     log(f"{key}：{error}")
                 except SourceParseError as error:
                     kept = _quarantine(snapshot, source, file.name, staged)
-                    snapshot.record_error(source, file.name, "schema", str(error), quarantined=kept)
+                    snapshot.record_error(
+                        source, file.name, "schema", str(error), quarantined=kept, origin=origin
+                    )
                     failed.append(key)
                     log(f"{key}：{error}")
                 finally:

@@ -165,6 +165,15 @@ def test_pinned_version_mismatch_keeps_the_original(tmp_path, online, inputs):
     error = snapshot.manifest["errors"]["pwt11/pwt110.xlsx"]
     assert "SHA-256" in error["message"]
     assert (snapshot.directory / error["quarantined"]).exists()
+    # 登記新版雜湊後，直接重用已下載的原檔，不再發請求。
+    retrieved = error["origin"]["retrieved_at_utc"]
+    digest = snapshots.sha256_file(snapshot.directory / error["quarantined"])
+    files = (spec.files[0].model_copy(update={"sha256": digest}),)
+    client, calls = server(inputs)
+    config = edit(online, "pwt11", pinned=True, files=files)
+    assert fetch(snapshot, config, sources=["pwt11"], client=client, sleep=lambda _: None, log=quiet) == []
+    assert calls == []
+    assert snapshot.entry("pwt11", "pwt110.xlsx")["retrieved_at_utc"] == retrieved
 
 
 def test_ingest_only_fills_gaps(tmp_path, demo, inputs):

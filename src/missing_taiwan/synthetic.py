@@ -134,7 +134,7 @@ def write_pwt_xlsx(
     book = openpyxl.Workbook()
     info = book.active
     info.title = "Info"
-    info["A1"] = f"PWT {release}"
+    info["A1"] = f"Penn World Table, version {release}"
     info["A2"] = NOTICE
     legend = book.create_sheet("Legend")
     for row in (
