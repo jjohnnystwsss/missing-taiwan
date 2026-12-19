@@ -197,15 +197,15 @@ def test_check_recomputes_from_observations(copy):
         check_run(copy)
 
 
-def withhold_weo(folder):
+def publish_weo(folder, level):
     manifest = json.loads((folder / "manifest.json").read_text())
-    manifest["config"]["sources"]["weo"]["license"]["publish"] = "withheld"
+    manifest["config"]["sources"]["weo"]["license"]["publish"] = level
     (folder / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False))
     reseal(folder)
 
 
 def test_public_export_has_no_trace_of_withheld_values(copy, tmp_path):
-    withhold_weo(copy)
+    publish_weo(copy, "withheld")
     public = tmp_path / "public"
     export(copy, public)
     assert {p.name for p in public.iterdir()} == PUBLIC_FILES
@@ -240,7 +240,7 @@ def test_public_whitelist_rejects(copy, tmp_path, name, content, message):
 
 def test_public_whitelist_rejects_withheld_rows(copy, tmp_path):
     """即使有人手動把未核准來源的表格貼回公開資料夾，也會被擋。"""
-    withhold_weo(copy)
+    publish_weo(copy, "withheld")
     public = tmp_path / "public"
     export(copy, public)
     for name, message in (("effects.csv", "未核准來源"), ("audit.json", "未核准來源")):
@@ -263,3 +263,65 @@ def test_export_refuses_and_keeps_the_previous_public_folder(copy, tmp_path):
     with pytest.raises(PublishError, match="本機路徑"):
         export(copy, public)
     assert (public / "manifest.json").read_bytes() == before
+
+
+def test_derived_sources_publish_results_but_not_raw_values(copy, tmp_path, finished):
+    publish_weo(copy, "derived")
+    public = tmp_path / "public"
+    export(copy, public)
+    full = pd.read_csv(copy / "effects.csv")
+    effects = pd.read_csv(public / "effects.csv")
+    keys = ["analysis", "source", "year", "omitted_iso3"]
+    both = full.merge(effects, on=keys, suffixes=("", "_public"))
+    assert len(both) == len(full) == len(effects)
+    complete = both["quality"] != "insufficient_panel"
+    assert both.loc[complete, "delta_pp"].equals(both.loc[complete, "delta_pp_public"])  # 結果不變
+    # 原始值：IMF 的全部拿掉；混合來源只拿掉取自 IMF 的目標，WDI 的成員保留。
+    from_weo = (both["source"] == "weo") | (
+        (both["source"] == "hybrid:wdi+weo") & (both["omitted_iso3"] == "TWN")
+    )
+    assert both.loc[complete & from_weo, "omitted_value_public"].isna().all()
+    assert both.loc[complete & ~from_weo, "omitted_value_public"].notna().all()
+    ranks = pd.read_csv(public / "ranks.csv")
+    assert ranks["value"].isna().all()
+    assert ranks["rank_full"].notna().any()
+    coverage = pd.read_csv(public / "coverage.csv")
+    assert "not_run" not in set(coverage.loc[coverage["source"] == "weo", "cell_status"])
+    check_run(public)
+
+
+@pytest.mark.parametrize("name", ["effects.csv", "ranks.csv", "comparison.csv", "hybrid_decomposition.csv"])
+def test_raw_values_of_a_derived_source_are_caught(copy, tmp_path, name):
+    publish_weo(copy, "derived")
+    public = tmp_path / "public"
+    export(copy, public)
+    shutil.copyfile(copy / name, public / name)
+    reseal(public)
+    with pytest.raises(PublishError, match="的原始值"):
+        check_public(public)
+
+
+@pytest.mark.parametrize("name", ["report.html", "audit.json"])
+def test_raw_values_inside_documents_are_caught(copy, tmp_path, name):
+    publish_weo(copy, "derived")
+    public = tmp_path / "public"
+    export(copy, public)
+    shutil.copyfile(copy / name, public / name)
+    reseal(public)
+    with pytest.raises(PublishError, match="的原始值"):
+        check_public(public)
+
+
+def test_public_folder_must_credit_every_source(copy, tmp_path):
+    publish_weo(copy, "derived")
+    manifest = json.loads((copy / "manifest.json").read_text())
+    manifest["config"]["sources"]["weo"]["license"]["attribution"] = "Source: IMF (test credit)"
+    (copy / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False))
+    reseal(copy)
+    public = tmp_path / "public"
+    export(copy, public)
+    text = (public / "methods.md").read_text(encoding="utf-8")
+    (public / "methods.md").write_text(text.replace("Source: IMF (test credit)", ""), encoding="utf-8")
+    reseal(public)
+    with pytest.raises(PublishError, match="沒有標示來源 weo"):
+        check_public(public)

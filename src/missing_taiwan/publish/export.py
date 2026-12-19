@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..contracts import Config, Observations
+from .redact import redact, sources_at
 from .validate import PUBLIC_FILES, check_public, check_run, read_manifest
 
 WITHHELD = "授權條件尚未核准公開，公開版不含此來源的數值"
@@ -21,7 +22,7 @@ def export(run_dir: Path, out: Path) -> list[str]:
     check_run(run_dir)
     manifest = read_manifest(run_dir)
     config = Config.model_validate(manifest["config"])
-    withheld = [s for s, spec in config.sources.items() if spec.license.publish != "values"]
+    withheld = sources_at(config, "withheld")
     panel = Observations(pd.read_parquet(run_dir / "observations.parquet"))
     kept = panel.frame[~panel.frame["source"].isin(withheld)]
     failed = {
@@ -31,11 +32,15 @@ def export(run_dir: Path, out: Path) -> list[str]:
     }
     absent = {s: i["reason"] for s, i in manifest["sources"].items() if i["state"] == "not_run"}
     absent |= dict.fromkeys(withheld, WITHHELD)
-    results = analyse(Observations(kept), config, failed=failed, absent=absent)
+    results = redact(analyse(Observations(kept), config, failed=failed, absent=absent), config)
 
     public = {
         **manifest,
-        "public_note": "公開版只含有明確發布許可的來源；其餘來源只列出處與雜湊。",
+        "public_note": (
+            "公開版依 sources.yaml 的 publish 層級輸出："
+            "values 可放數值，derived 只放算出的結果，withheld 不放。"
+        ),
+        "derived_only_sources": sources_at(config, "derived"),
         "withheld_sources": withheld,
         "sources": {
             s: {"state": "withheld", "reason": WITHHELD} if s in withheld else info

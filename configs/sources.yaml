@@ -147,9 +147,12 @@ sources:
       name: IMF Copyright and Usage（含 Special Terms for Statistical Data）
       name_en: IMF Copyright and Usage
       url: https://www.imf.org/en/About/copyright-and-terms
-      # withheld：公開輸出完全不放 IMF 數值與由它算出的結果，直到有人核准。
-      publish: withheld
-      attribution: "Source: International Monetary Fund, World Economic Outlook Database, October 2026, via IMF DataMapper."
+      # 2026-12-19 核准：公開輸出放算出的平均、差值與名次，並標示來源；各經濟體的原始數值不放。
+      publish: derived
+      attribution: >-
+        Source: International Monetary Fund, World Economic Outlook Database, October 2026,
+        https://data.imf.org/datasets/WEO (retrieved via IMF DataMapper).
+        Averages, differences and ranks are computed by this project, not by the IMF.
     # 回應缺 projection-year 時，只有在這裡登記已核對的歷史區間才放行。
     historical_through: {}
     metrics:

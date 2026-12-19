@@ -187,7 +187,8 @@ class FileSpec(_Strict):
 class License(_Strict):
     name: str
     url: str
-    publish: Literal["values", "withheld"]
+    # values 可放數值；derived 只放算出的結果；withheld 完全不放。
+    publish: Literal["values", "derived", "withheld"]
     name_en: str | None = None
     attribution: str
     attribution_en: str | None = None

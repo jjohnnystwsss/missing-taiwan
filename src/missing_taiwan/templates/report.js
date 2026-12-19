@@ -180,6 +180,14 @@
     }).join("，加上");
   };
 
+  const partsOf = (source) => (source.startsWith("hybrid:") ? source.slice(7).split("+") : [source]);
+  const credit = (keys) => [...new Set(keys)].map((x) => sources[x].license.attribution).join(" ");
+  const resultsOnly = (keys) => keys.filter((x) => meta.profile === "public" && sources[x].license.publish === "derived");
+  const hiddenNote = (keys) => {
+    const names = resultsOnly(keys).map((x) => sources[x].name);
+    return names.length ? `公開版只列由${spaced(` ${names.join("、")}`)}算出的平均、差值與名次，不列它的個別原始數值。` : "";
+  };
+
   /* ---------- 以零為中心的逐年直條圖 ---------- */
   function columns(box, { values, scale, color, height, marks = {}, labels = new Set(), name, pick, reasons = {}, describe }) {
     const width = Math.max(260, box.clientWidth);
@@ -261,7 +269,7 @@
     line(entry.full, `全部 ${entry.n} 個 ${fixed(entry.full)}%`, 10, false, fullIsLow);
     line(entry.minus[target], `拿掉${zh[target]} ${fixed(entry.minus[target])}%`, 30, true, !fullIsLow);
     const placed = [];
-    const ordered = economies.map((e) => e.iso3).sort((a, b) => (a === target) - (b === target) || entry.value[a] - entry.value[b]);
+    const ordered = economies.map((e) => e.iso3).filter((i) => entry.value[i] !== null).sort((a, b) => (a === target) - (b === target) || entry.value[a] - entry.value[b]);
     for (const iso3 of ordered) {
       const cx = x(entry.value[iso3]);
       let cy = base - 12;
@@ -358,6 +366,7 @@
           h("span", {}, which === "a" ? "案例甲" : "案例乙")))),
     );
     drawCases(k);
+    $("values-credit").textContent = `${credit(partsOf(state.source))} ${hiddenNote(partsOf(state.source))}`.trim();
     const rows = years.map((y) => {
       const e = yearData(k, y);
       return e && e.delta ? [y, e.value[target], e.n, e.full, e.n - 1, e.minus[target], e.delta[target]] : [y, null, null, null, null, null, e ? explain(e.missing) : "沒有資料"];
@@ -366,7 +375,7 @@
       name: `deltas-${slug()}`,
       header: ["年", `${name}成長率（%）`, "成員數", "全部平均（%）", "拿掉後成員數", "拿掉後平均（%）", "差（百分點）"],
       raw: rows,
-      rows: rows.map((r) => r.map((c, i) => (c === null ? "—" : typeof c === "string" ? `無法計算：${c}` : i === 6 ? signed(c, 6) : [1, 3, 5].includes(i) ? fixed(c, 6) : String(c)))),
+      rows: rows.map((r) => r.map((c, i) => (c === null ? (i === 1 && r[2] !== null ? "不列" : "—") : typeof c === "string" ? `無法計算：${c}` : i === 6 ? signed(c, 6) : [1, 3, 5].includes(i) ? fixed(c, 6) : String(c)))),
       options: { numeric: [1, 2, 3, 4, 5, 6] },
     });
   }
@@ -374,7 +383,7 @@
   function drawCases(k) {
     const box = $("cases");
     const entries = ["a", "b"].map((which) => ({ which, year: state[which], entry: yearData(k, state[which]) }));
-    const shown = entries.filter((e) => e.entry && e.entry.value).flatMap((e) => Object.values(e.entry.value));
+    const shown = entries.filter((e) => e.entry && e.entry.value).flatMap((e) => [...Object.values(e.entry.value).filter((v) => v !== null), e.entry.full, e.entry.minus[target]]);
     const pad = shown.length ? (Math.max(...shown) - Math.min(...shown)) * 0.06 || 1 : 1;
     const domain = shown.length ? [Math.min(...shown) - pad, Math.max(...shown) + pad] : [0, 1];
     box.replaceChildren();
@@ -391,23 +400,22 @@
         continue;
       }
       const equal = state.weight === "equal";
-      const total = sum(economies.map((e) => entry.value[e.iso3] * (equal ? 1 : entry.weight[e.iso3])));
-      const own = entry.value[target] * (equal ? 1 : entry.weight[target]);
       const share = entry.weight[target];
+      const anyValue = economies.some((e) => entry.value[e.iso3] !== null);
       const line = (top, bottom, result) => `${fixed(top, 6)} ÷ ${bottom} = ${fixed(result, 6)}%`;
-      panel.append(chart, h("dl", { class: "sums" },
-        h("dt", {}, `全部 ${N} 個`), h("dd", {}, line(total, equal ? N : "1", entry.full)),
-        h("dt", {}, `拿掉${zh[target]}`), h("dd", {}, line(total - own, equal ? N - 1 : fixed(1 - share, 6), entry.minus[target])),
+      panel.append(anyValue ? chart : "", h("dl", { class: "sums" },
+        h("dt", {}, `全部 ${N} 個`), h("dd", {}, line(entry.full * (equal ? N : 1), equal ? N : "1", entry.full)),
+        h("dt", {}, `拿掉${zh[target]}`), h("dd", {}, line(entry.minus[target] * (equal ? N - 1 : 1 - share), equal ? N - 1 : fixed(1 - share, 6), entry.minus[target])),
         h("dt", {}, "差"), h("dd", { class: "result" }, `${signed(entry.delta[target], 6)} 個百分點`)));
       if (!equal) panel.append(h("p", { class: "note" }, `分子是「人口比重 × 成長率」的加總，人口取 ${Number(year) - 1} 年，${zh[target]}佔 ${fixed(share * 100, 2)}%。`));
-      const rows = economies.map((e) => [e.iso3, entry.value[e.iso3], entry.weight[e.iso3], entry.delta[e.iso3]]).sort((p, q) => q[1] - p[1]);
+      const rows = economies.map((e) => [e.iso3, entry.value[e.iso3], entry.weight[e.iso3], entry.delta[e.iso3]]).sort((p, q) => (q[1] === null || p[1] === null ? q[3] - p[3] : q[1] - p[1]));
       const header = ["經濟體", "成長率（%）", "權重", "拿掉後的差（百分點）", "出處"];
-      const details = h("details", { open: openCases.has(which) }, h("summary", {}, `${year} 年的 ${N} 個數值與出處`),
+      const details = h("details", { open: openCases.has(which) }, h("summary", {}, `${year} 年的 ${N} 個成員與出處`),
         h("div", { class: "table-tools" }, h("button", { type: "button", onclick: () => download(`case-${year}-${slug()}.csv`, header, rows.map((r) => [...r, origin(r[0], year)])) }, "下載 CSV")),
-        h("div", { class: "scroll" }, table(header, rows.map((r) => [zh[r[0]], fixed(r[1], 4), `${fixed(r[2] * 100, 2)}%`, signed(r[3], 4), origin(r[0], year)]), { numeric: [1, 2, 3], mark: (r) => r[0] === zh[target] })));
+        h("div", { class: "scroll" }, table(header, rows.map((r) => [zh[r[0]], r[1] === null ? "不列" : fixed(r[1], 4), `${fixed(r[2] * 100, 2)}%`, signed(r[3], 4), origin(r[0], year)]), { numeric: [1, 2, 3], mark: (r) => r[0] === zh[target] })));
       details.addEventListener("toggle", () => (details.open ? openCases.add(which) : openCases.delete(which)));
       panel.append(details);
-      strip(chart, entry, domain);
+      if (anyValue) strip(chart, entry, domain);
     }
   }
   const openCases = new Set();
@@ -569,6 +577,8 @@
       if (stateText[source.state]) parts.push(`${sources[name].name}：${source.reason}。`);
     }
     $("multiples-finding").textContent = parts.join("");
+    const used = shown.flatMap((x) => partsOf(x.source));
+    $("multiples-credit").textContent = `${credit(used)} ${hiddenNote([...new Set(used)])}`.trim();
 
     const growth = Object.keys(sources).filter((source) => ((data.cells[source] || {}).real_gdp_growth_pct || {}).cells)
       .filter((source) => data.cells[source].real_gdp_growth_pct.cells[target].some((c) => c[2] !== null));
@@ -606,8 +616,10 @@
     const finding = changed.length
       ? `${spaced(label(state.rank))}前五的名單，${top.length} 年裡有 ${changed.length} 年會因為拿掉${zh[target]}而換人。遞補的是${runs.map((r) => `${r.name}（${r.from === r.to ? r.from : `${r.from}–${r.to}`}）`).join("、")}。`
       : `${spaced(label(state.rank))}前五的名單，${top.length} 年裡沒有一年因為拿掉${zh[target]}而改變。`;
+    const ranked = [...new Set(data.ranks.map((r) => r.source))];
     const header = ["經濟體", `${label(state.rank)}（${data.metrics.find((x) => x.key === state.rank).unit}）`, "全部的名次", `拿掉${zh[target]}後`, "同分成員"];
     const raw = rows.map((r) => [zh[r.iso3], r.value, r.rank_full, r.rank_minus, r.tie_count]);
+    const shownValue = (v) => (v === null ? (resultsOnly(ranked).length ? "不列" : "—") : grouped(v));
     box.replaceChildren(
       h("p", {}, finding, "名次往前移只是因為少了一個成員，不代表競爭力改變。"),
       h("div", { class: "controls" },
@@ -615,9 +627,10 @@
         h("label", {}, "年份 ", h("select", { "data-fk": "ry", onchange: (e) => update({ ry: e.target.value }) }, years.map((y) => h("option", { value: y, selected: String(y) === state.ry }, String(y))))),
         h("button", { type: "button", onclick: () => download(`ranks-${state.rank}-${state.ry}.csv`, header, raw) }, "下載 CSV")),
       h("div", { class: "scroll" }, table(header, raw.map((r) => (r[2] === null
-        ? [r[0], r[1] === null ? "—" : grouped(r[1]), "湊不齊成員，不排名", "", ""]
-        : [r[0], grouped(r[1]), String(r[2]), r[3] === null ? "—" : `${r[3]}${r[3] < r[2] ? "（往前 1）" : ""}`, r[4] > 1 ? `${r[4]} 個同分` : "無"])),
-      { numeric: [1, 2, 3], mark: (r) => r[0] === zh[target] })));
+        ? [r[0], shownValue(r[1]), "湊不齊成員，不排名", "", ""]
+        : [r[0], shownValue(r[1]), String(r[2]), r[3] === null ? "—" : `${r[3]}${r[3] < r[2] ? "（往前 1）" : ""}`, r[4] > 1 ? `${r[4]} 個同分` : "無"])),
+      { numeric: [1, 2, 3], mark: (r) => r[0] === zh[target] })),
+      h("p", { class: "note" }, `${credit(ranked)} ${hiddenNote(ranked)}`.trim()));
   }
 
   function drawRegression() {
@@ -706,7 +719,7 @@
       source.name, f.file, f.release || "", (f.retrieved_at_utc || "").replace("T", " ").replace("+00:00", " UTC") + (f.retrieval === "manual" ? "（人工下載）" : ""),
       f.source_updated_at || "—", h("span", { class: "hash" }, f.sha256), /^https?:/.test(f.url) ? h("a", { href: f.url, rel: "noreferrer" }, "原始檔") : f.url]));
     $("files").replaceChildren(table(["來源", "檔名", "版本", "取得時間", "來源標示的更新時間", "SHA-256", "網址"], rows));
-    const names = ["effects.csv", "influence.csv", "coverage.csv", ...(meta.profile === "public" ? [] : ["ranks.csv", "comparison.csv", "hybrid_decomposition.csv"]), "regression.json", "audit.json", "manifest.json", "methods.md", "summary.en.md", "figure-deltas.svg"];
+    const names = ["effects.csv", "influence.csv", "coverage.csv", "ranks.csv", "comparison.csv", "hybrid_decomposition.csv", "regression.json", "audit.json", "manifest.json", "methods.md", "summary.en.md", "figure-deltas.svg"];
     $("downloads").replaceChildren("以下檔案和這一頁放在同一個資料夾：", ...names.flatMap((name, i) => [i ? "、" : "", h("a", { href: name, download: name }, name)]), "。每張圖下方的表格也可以直接下載 CSV。");
   }
   function drawCitations() {

@@ -175,8 +175,19 @@ def test_outputs_and_wording(full):
 
 
 def test_public_folder(full, tmp_path):
-    export(full.out, tmp_path / "public")
-    names = {p.name for p in (tmp_path / "public").iterdir()}
-    assert names == PUBLIC_FILES
-    effects = pd.read_csv(tmp_path / "public" / "effects.csv")
-    assert set(effects["source"]) == {"pwt11", "wdi", "hybrid:wdi+dgbas"}
+    """IMF 只放算出的結果並標示來源；各經濟體的原始數值不放。"""
+    public = tmp_path / "public"
+    export(full.out, public)
+    assert {p.name for p in public.iterdir()} == PUBLIC_FILES
+    effects = pd.read_csv(public / "effects.csv")
+    assert {"weo", "hybrid:wdi+weo"} <= set(effects["source"])
+    weo = effects[(effects["source"] == "weo") & (effects["analysis"] == "equal_growth")]
+    assert len(weo) == 168
+    assert weo["delta_pp"].notna().all()
+    assert weo["omitted_value"].isna().all()
+    ranks = pd.read_csv(public / "ranks.csv")
+    assert ranks["rank_full"].notna().all()
+    assert ranks["value"].isna().all()
+    for name in ("report.html", "methods.md", "summary.en.md"):
+        text = (public / name).read_text(encoding="utf-8")
+        assert "Source: International Monetary Fund, World Economic Outlook Database, October 2026" in text

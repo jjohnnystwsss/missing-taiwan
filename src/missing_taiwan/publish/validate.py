@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import csv
+import html
+import io
 import json
 import re
 from pathlib import Path
@@ -10,6 +13,7 @@ import duckdb
 
 from ..contracts import TOLERANCE, InvariantError, PublishError, UsageError
 from ..ingest._files import sha256_file
+from .redact import CSV_NAMES, raw_values
 
 RUN_FILES = {
     "manifest.json",
@@ -33,6 +37,9 @@ PUBLIC_FILES = frozenset(
         "coverage.csv",
         "effects.csv",
         "influence.csv",
+        "comparison.csv",
+        "hybrid_decomposition.csv",
+        "ranks.csv",
         "regression.json",
         "audit.json",
         "report.html",
@@ -42,6 +49,7 @@ PUBLIC_FILES = frozenset(
     }
 )
 SYNTHETIC_MARK = "合成測試資料"
+SOURCE_FIELDS = ("source", "source_a", "source_b")
 
 
 def read_manifest(folder: Path) -> dict:
@@ -216,15 +224,15 @@ def _check_regression(folder: Path, economies: int) -> None:
 
 
 def _check_page(folder: Path, manifest: dict, error: type) -> None:
-    html = (folder / "report.html").read_text(encoding="utf-8")
+    page = (folder / "report.html").read_text(encoding="utf-8")
     external = re.search(
         r"""<(?:script|link|img|iframe|source|video|audio)\b[^>]*\b(?:src|href)\s*=\s*["']?\s*(?:https?:)?//""",
-        html,
+        page,
         re.IGNORECASE,
-    ) or re.search(r"(?:@import|url\()\s*[\"']?\s*(?:https?:)?//", html, re.IGNORECASE)
+    ) or re.search(r"(?:@import|url\()\s*[\"']?\s*(?:https?:)?//", page, re.IGNORECASE)
     if external:
         raise error("report.html 會向外部載入資源")
-    if manifest["contains_synthetic"] != (f'data-synthetic="true">{SYNTHETIC_MARK}' in html):
+    if manifest["contains_synthetic"] != (f'data-synthetic="true">{SYNTHETIC_MARK}' in page):
         raise error("合成資料標記與 manifest 不一致")
 
 
@@ -251,9 +259,9 @@ def check_public(folder: Path) -> list[str]:
     if "public_note" not in manifest:
         raise PublishError("這不是 mt export 產生的公開資料夾")
     _check_outputs(folder, manifest, PUBLIC_FILES, PublishError)
-    withheld = sorted(
-        s for s, spec in manifest["config"]["sources"].items() if spec["license"]["publish"] != "values"
-    )
+    levels = {s: spec["license"]["publish"] for s, spec in manifest["config"]["sources"].items()}
+    withheld = sorted(s for s, level in levels.items() if level == "withheld")
+    derived = sorted(s for s, level in levels.items() if level == "derived")
     for name in sorted(PUBLIC_FILES):
         text = (folder / name).read_text(encoding="utf-8")
         for label, pattern in FORBIDDEN.items():
@@ -261,40 +269,94 @@ def check_public(folder: Path) -> list[str]:
                 raise PublishError(f"{name} 含有{label}：{found.group(0)[:40]!r}")
         if name.endswith(".csv"):
             _no_withheld_rows(name, text, withheld)
-    _no_withheld_json(folder, withheld)
+    documents = _documents(folder)
+    _no_withheld_json(documents, withheld)
+    _only_results(folder, documents, derived, manifest["config"]["target"])
+    _credits_present(folder, manifest)
     _check_page(folder, manifest, PublishError)
     return [
         "檔名都在白名單上，雜湊一致",
         "沒有本機路徑、電子郵件或憑證",
         f"沒有未核准來源的數值（{', '.join(withheld) or '無'}）",
+        f"只放算出結果的來源沒有個別原始值（{', '.join(derived) or '無'}）",
+        "每個用到的來源都有標示",
         "頁面自包含，合成標記正確",
     ]
 
 
 def _no_withheld_rows(name: str, text: str, withheld: list[str]) -> None:
-    import csv
-    import io
-
+    if not withheld:
+        return
     for row in csv.DictReader(io.StringIO(text)):
-        tokens = set(re.split(r"[:+]", row.get("source", "")))
+        tokens = {t for k in SOURCE_FIELDS for t in re.split(r"[:+]", row.get(k) or "")}
         if not tokens & set(withheld):
             continue
         if name == "coverage.csv" and row["cell_status"] == "not_run" and not row["observed_years"]:
             continue
-        raise PublishError(f"{name} 含有未核准來源 {row['source']} 的資料列")
+        raise PublishError(f"{name} 含有未核准來源 {', '.join(sorted(tokens & set(withheld)))} 的資料列")
 
 
-def _no_withheld_json(folder: Path, withheld: list[str]) -> None:
-    """頁面內嵌資料與 JSON 檔裡，未核准來源只能出現在「未納入」的說明。"""
+def _documents(folder: Path) -> dict[str, dict]:
     page = (folder / "report.html").read_text(encoding="utf-8")
     match = re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.DOTALL)
     if not match:
         raise PublishError("report.html 找不到內嵌資料")
-    documents = {
+    return {
         "report.html": json.loads(match.group(1)),
         "audit.json": json.loads((folder / "audit.json").read_text(encoding="utf-8")),
         "regression.json": json.loads((folder / "regression.json").read_text(encoding="utf-8")),
     }
+
+
+def _only_results(folder: Path, documents: dict[str, dict], derived: list[str], target: str) -> None:
+    """derived 來源可以有平均、差值與名次，但不能有任何個別經濟體的原始值。"""
+    if not derived:
+        return
+
+    def require(name: str, table: str, rows: list[dict]) -> None:
+        if leaks := raw_values(table, rows, derived, target):
+            raise PublishError(f"{name} 含有只能放算出結果的來源的原始值：欄位 {leaks[0][1]}")
+
+    for table, name in CSV_NAMES.items():
+        text = (folder / name).read_text(encoding="utf-8")
+        require(name, table, list(csv.DictReader(io.StringIO(text))))
+    page, audit = documents["report.html"], documents["audit.json"]
+    require("audit.json", "target_differences", audit["target_source_differences"])
+    for name, flagged in (("audit.json", audit["flagged_values"]), ("report.html", page["flagged"])):
+        require(name, "large_growth", flagged["large_growth"])
+        if any(row["values"].get(s) is not None for row in flagged["source_spread"] for s in derived):
+            raise PublishError(f"{name} 含有只能放算出結果的來源的原始值：source_spread")
+    for table in ("ranks", "comparison", "decomposition", "target_differences"):
+        require("report.html", table, page[table])
+    effects = [
+        {"source": key.split("|", 1)[1], "omitted_iso3": iso3, "omitted_value": value}
+        for key, years in page["effects"].items()
+        for entry in years.values()
+        for iso3, value in entry.get("value", {}).items()
+    ]
+    require("report.html", "effects", effects)
+    for source in derived:
+        for metric in page["cells"].get(source, {}).values():
+            if any(c[1] or c[2] is not None for row in metric["cells"].values() for c in row):
+                raise PublishError(f"report.html 的逐年狀態含有 {source} 的原始值")
+
+
+def _credits_present(folder: Path, manifest: dict) -> None:
+    """有數字就要有出處：頁面、方法與英文摘要都必須帶授權標示。"""
+    for source, spec in manifest["config"]["sources"].items():
+        if manifest["sources"][source]["state"] != "ok":
+            continue
+        for name in ("report.html", "methods.md", "summary.en.md"):
+            text = html.unescape((folder / name).read_text(encoding="utf-8"))
+            credit = spec["license"]["attribution"]
+            if name == "summary.en.md":
+                credit = spec["license"].get("attribution_en") or credit
+            if credit not in text:
+                raise PublishError(f"{name} 沒有標示來源 {source}")
+
+
+def _no_withheld_json(documents: dict[str, dict], withheld: list[str]) -> None:
+    """頁面內嵌資料與 JSON 檔裡，未核准來源只能出現在「未納入」的說明。"""
     metadata = {"sources", "config", "files"}  # 出處與授權說明本來就要列出來
 
     def has_number(node: object) -> bool:

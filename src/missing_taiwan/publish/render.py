@@ -110,7 +110,7 @@ def _effects(frame: pd.DataFrame) -> dict[str, dict[str, object]]:
         years[str(year)] = {
             "full": float(first["full"]),
             "n": int(first["n_full"]),
-            "value": {i: float(v) for i, v in rows["omitted_value"].items()},
+            "value": {i: _clean(v) for i, v in rows["omitted_value"].items()},
             "minus": {i: float(v) for i, v in rows["minus"].items()},
             "delta": {i: float(v) for i, v in rows["delta_pp"].items()},
             "weight": {i: float(v) for i, v in rows["weight"].items()},
@@ -126,7 +126,8 @@ def _cells(observations: pd.DataFrame, config: Config, profile: str) -> dict[str
         spec = config.sources[source].metrics.get(metric)
         if spec is None:
             continue
-        show = profile != "public" or spec.publish_values
+        publish = config.sources[source].license.publish
+        show = profile != "public" or (spec.publish_values and publish == "values")
         table = {}
         for iso3, own in group.groupby("iso3", sort=True):
             table[iso3] = [
