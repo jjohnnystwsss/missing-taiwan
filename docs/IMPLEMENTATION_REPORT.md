@@ -11,7 +11,7 @@
 
 ## 資料版本
 
-快照 `study01`，run_id `7c6f9d391ae5e6cb`。完整雜湊在公開輸出的 `manifest.json`。
+快照 `study01`，run_id `9ac9a07bc215ef43`。完整雜湊在公開輸出的 `manifest.json`。
 
 | 檔案 | 版本 | SHA-256 |
 |---|---|---|

@@ -25,7 +25,7 @@ Data: Penn World Table (PWT) 11.0, 2010–2023, equal weights.
 | 2023, the last year in PWT | 1.279% | 3.610% | 3.822% | −0.212 |
 
 - An independent rerun on the IMF's World Economic Outlook (October 2026) also puts Taiwan 7th, at 0.179. The direction matches PWT in all 14 years.
-- With previous-year population as weights, Taiwan's average effect falls to 0.022 and it ranks 9th. China and India dominate.
+- With previous-year population as weights, Taiwan's average effect falls to 0.022 and it ranks 9th, because China and India hold 78% of the sample's population.
 
 ## Try it offline
 
@@ -79,7 +79,7 @@ effect_j = average over the years of |delta_j|
 
 - These are descriptive statistics, with no causal claim and no significance test.
 - With equal weights, the formula above makes each effect a matter of arithmetic: distance from the mean, divided by the number of others. What is informative is how far each economy is from the mean in real data.
-- The sample was chosen in advance and does not represent Asia. A different list gives different numbers and ranks.
+- The list is fixed and was not adjusted to the results. It does not represent Asia. A different list gives different numbers and ranks.
 - One economy is left out at a time.
 - The results say nothing about why a source lists or omits an economy.
 

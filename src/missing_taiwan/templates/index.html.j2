@@ -34,7 +34,7 @@
     </div>
   </dl>
   {% endif %}
-  <p class="note">Data: {{ primary.title_en }}, equal weights. The sample was chosen in advance for this study and does not represent Asia as a whole.</p>
+  <p class="note">Data: {{ primary.title_en }}, equal weights. The list of economies is fixed and was not adjusted to the results. It does not represent Asia as a whole.</p>
 </header>
 
 <main>
@@ -110,7 +110,7 @@
   <ul>
     <li>It is descriptive. There is no causal claim and no significance test.</li>
     <li>With equal weights, the change is fixed by arithmetic: how far an economy is from the mean, divided by the number of others. The formula is not a finding; the distances are.</li>
-    <li>The result belongs to this sample: {{ facts.en.values()|join(", ") }}. A different list gives different numbers and ranks.</li>
+    <li>The result belongs to this sample: {{ facts.en.values()|sort|join(", ") }}. A different list gives different numbers and ranks.</li>
     <li>One economy is removed at a time. Leaving out several together is not covered.</li>
     <li>A missing row in a file does not mean the database has no code for the economy, or that published aggregates exclude it. It says nothing about why a source lists or omits an economy.</li>
     <li>Historical values can include estimates and are revised over time.</li>
