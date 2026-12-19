@@ -203,6 +203,7 @@ def demo_config() -> Config:
         spec["title"] = f"{NOTICE}／仿 {spec['title']} 格式"
         spec["pinned"] = False
         spec["landing_url"] = "synthetic:demo"
+        spec.pop("documented", None)  # 官方文件的說明不適用於編造的資料
         spec["license"] = {
             "name": NOTICE,
             "url": "synthetic:demo",

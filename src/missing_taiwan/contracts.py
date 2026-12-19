@@ -173,6 +173,8 @@ class MetricSpec(_Strict):
     legend: str | None = None
     derived: bool = False
     note: str | None = None
+    # false：公開版只列狀態與出處，不列數值（例如原始出處另有第三方條款）。
+    publish_values: bool = True
 
 
 class FileSpec(_Strict):
@@ -187,6 +189,15 @@ class License(_Strict):
     url: str
     publish: Literal["values", "withheld"]
     attribution: str
+
+
+class DocumentedFact(_Strict):
+    """無法從下載檔看出、要靠官方文件說明的事。"""
+
+    topic: Literal["database_code", "aggregate_inclusion"]
+    text: str
+    url: str
+    checked_on: str
 
 
 class SourceConfig(_Strict):
@@ -206,6 +217,7 @@ class SourceConfig(_Strict):
     data_source_label: str | None = None
     only_economies: tuple[str, ...] | None = None
     historical_through: dict[str, int] = Field(default_factory=dict)
+    documented: tuple[DocumentedFact, ...] = ()
 
     @model_validator(mode="after")
     def _covers_metrics(self) -> SourceConfig:

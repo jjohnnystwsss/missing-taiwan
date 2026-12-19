@@ -229,7 +229,11 @@ def _check_page(folder: Path, manifest: dict, error: type) -> None:
 # --- 公開輸出 ---------------------------------------------------------------
 
 FORBIDDEN = {
-    "本機路徑": re.compile(r"/Users/|/home/[a-z]|/private/|/var/folders/|[A-Z]:\\\\?Users|file://", re.I),
+    "本機路徑": re.compile(
+        # 前面接著網域字元的是網址路徑，不是本機路徑。
+        r"(?<![\w.-])/(?:Users|home|private|var/folders)/\w|[A-Z]:\\{1,2}Users|file://",
+        re.I,
+    ),
     "電子郵件": re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}"),
     "疑似憑證": re.compile(
         r"AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|xox[abp]-|"

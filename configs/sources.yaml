@@ -85,11 +85,20 @@ sources:
       url: https://datacatalog.worldbank.org/public-licenses
       publish: values
       attribution: "Source: World Bank, World Development Indicators, CC BY 4.0. Computation by this project."
+    documented:
+      - topic: database_code
+        text: DataBank 的中繼資料頁有代碼 TWN，標籤是「Taiwan, China」。
+        url: https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN
+        checked_on: "2026-12-19"
+      - topic: aggregate_inclusion
+        text: 世界銀行說明，多數指標的世界與高所得彙總值已計入臺灣，且不計入中國的估計值；部分取自糧農組織的農業資料則把臺灣列在中國的數字裡。
+        url: https://datahelpdesk.worldbank.org/knowledgebase/articles/114933-where-are-your-data-on-taiwan
+        checked_on: "2026-12-19"
     metrics:
       real_gdp_growth_pct: {raw_key: NY.GDP.MKTP.KD.ZG, raw_unit: "GDP growth (annual %)", scale: 1, conversion: 原值（%）}
       gdp_usd: {raw_key: NY.GDP.MKTP.CD, raw_unit: "GDP (current US$)", scale: 1, conversion: 原值（美元）}
       gdp_pc_usd: {raw_key: NY.GDP.PCAP.CD, raw_unit: "GDP per capita (current US$)", scale: 1, conversion: 原值（美元／人）}
-      cpi_avg_growth_pct: {raw_key: FP.CPI.TOTL.ZG, raw_unit: "Inflation, consumer prices (annual %)", scale: 1, conversion: 原值（%）}
+      cpi_avg_growth_pct: {raw_key: FP.CPI.TOTL.ZG, raw_unit: "Inflation, consumer prices (annual %)", scale: 1, conversion: 原值（%）, note: 世界銀行標示原始出處為 IMF International Financial Statistics, publish_values: false}
       population: {raw_key: SP.POP.TOTL, raw_unit: "Population, total", scale: 1, conversion: 原值（人）}
 
   dgbas:

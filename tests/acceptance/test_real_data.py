@@ -11,8 +11,8 @@ from dataclasses import dataclass
 import pandas as pd
 import pytest
 import yaml
-from conftest import REPO
 
+from conftest import REPO
 from missing_taiwan.analysis import leave_one_out
 from missing_taiwan.contracts import Config, Observations
 from missing_taiwan.pipeline import no_network, run
