@@ -52,7 +52,7 @@ def parse_file(path: Path, file: FileSpec, spec: SourceConfig, config: Config, i
         value = parse_number(record["Item_VALUE"], file=name, locator=where)
         metric = wanted[record["Item"]]
         if ECONOMY in config.economies:
-            into.labels.setdefault(ECONOMY, "中華民國（臺灣）統計，原檔未列經濟體欄")
+            into.labels.setdefault(ECONOMY, "（原檔沒有經濟體名稱欄）")
             into.add(Cell(metric, ECONOMY, year, value, record["Item_VALUE"], record["Item"], name, where))
     lost = sorted(set(wanted) - found)
     if lost:

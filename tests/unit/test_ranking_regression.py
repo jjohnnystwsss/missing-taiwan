@@ -14,7 +14,7 @@ def ranks_for(values, design=FOUR):
     )
 
 
-def test_m07_competition_rank_with_ties():
+def test_competition_rank_with_ties():
     table = ranks_for({"TWN": 8.0, "B": 8.0, "C": 6.0, "D": 4.0}).set_index("iso3")
     assert [int(table.at[i, "rank_full"]) for i in ("TWN", "B", "C", "D")] == [1, 1, 3, 4]
     assert [int(table.at[i, "rank_minus"]) for i in ("B", "C", "D")] == [1, 2, 3]
@@ -35,7 +35,7 @@ def test_top_n_reports_who_enters():
     assert (row["entered"], row["left"], row["changed"], row["has_ties"]) == (["C"], ["TWN"], True, False)
 
 
-def test_m08_ols_recovers_a_line():
+def test_ols_recovers_a_line():
     x = [1.0, 2.0, 3.0, 4.0]
     y = [7 - 2 * v for v in x]
     full = ols(x, y)
@@ -47,7 +47,7 @@ def test_m08_ols_recovers_a_line():
 
 
 @pytest.mark.parametrize("x", [[2.0] * 4, [0.1 + 0.2, 0.3, 0.3, 0.3], [1e9] * 4])
-def test_m08_identical_x_is_not_estimable(x):
+def test_identical_x_is_not_estimable(x):
     fit = ols(x, [1.0, 2.0, 3.0, 4.0])
     assert fit.status == "not_estimable"
     assert fit.slope is None

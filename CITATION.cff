@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below, and cite the data sources listed in the README.
+title: "Missing Taiwan: leave-one-out sensitivity of cross-country statistics"
+abstract: >-
+  Measures how much the average real GDP growth rate of a fixed sample of economies changes when Taiwan,
+  or any other economy, is left out. Includes data ingestion with sealed snapshots, an independent SQL
+  recomputation, and static reports.
+type: software
+authors:
+  - name: jjohnnystwsss
+    website: https://github.com/jjohnnystwsss
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/jjohnnystwsss/missing-taiwan
+keywords:
+  - economic statistics
+  - sensitivity analysis
+  - leave-one-out
+  - Taiwan
+  - Penn World Table
+  - reproducible research
+references:
+  - type: article
+    title: The Next Generation of the Penn World Table
+    authors:
+      - family-names: Feenstra
+        given-names: Robert C.
+      - family-names: Inklaar
+        given-names: Robert
+      - family-names: Timmer
+        given-names: Marcel P.
+    journal: American Economic Review
+    year: 2015
+    volume: 105
+    issue: 10
+    start: 3150
+    end: 3182

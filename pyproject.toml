@@ -21,6 +21,9 @@ dependencies = [
   "typer>=0.12",
 ]
 
+[project.urls]
+Repository = "https://github.com/jjohnnystwsss/missing-taiwan"
+
 [project.scripts]
 mt = "missing_taiwan.cli:main"
 
@@ -39,6 +42,7 @@ packages = ["src/missing_taiwan"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "-ra"
 filterwarnings = ["error"]
 markers = ["realdata: needs a sealed local snapshot; skipped when it is absent"]
@@ -46,7 +50,7 @@ markers = ["realdata: needs a sealed local snapshot; skipped when it is absent"]
 [tool.ruff]
 line-length = 110
 target-version = "py312"
-src = ["src", "tests"]
+src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4"]

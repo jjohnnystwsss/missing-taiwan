@@ -29,7 +29,11 @@ RUN_FILES = {
     "report.html",
     "methods.md",
     "summary.en.md",
+    "index.html",
     "figure-deltas.svg",
+    "figure-deltas.en.svg",
+    "figure-ranking.svg",
+    "figure-ranking.en.svg",
 }
 PUBLIC_FILES = frozenset(
     {
@@ -45,10 +49,14 @@ PUBLIC_FILES = frozenset(
         "report.html",
         "methods.md",
         "summary.en.md",
+        "index.html",
         "figure-deltas.svg",
+        "figure-deltas.en.svg",
+        "figure-ranking.svg",
+        "figure-ranking.en.svg",
     }
 )
-SYNTHETIC_MARK = "合成測試資料"
+SYNTHETIC_MARKS = {"report.html": "合成測試資料", "index.html": "Synthetic test data"}
 SOURCE_FIELDS = ("source", "source_a", "source_b")
 
 
@@ -224,16 +232,20 @@ def _check_regression(folder: Path, economies: int) -> None:
 
 
 def _check_page(folder: Path, manifest: dict, error: type) -> None:
-    page = (folder / "report.html").read_text(encoding="utf-8")
-    external = re.search(
-        r"""<(?:script|link|img|iframe|source|video|audio)\b[^>]*\b(?:src|href)\s*=\s*["']?\s*(?:https?:)?//""",
-        page,
-        re.IGNORECASE,
-    ) or re.search(r"(?:@import|url\()\s*[\"']?\s*(?:https?:)?//", page, re.IGNORECASE)
-    if external:
-        raise error("report.html 會向外部載入資源")
-    if manifest["contains_synthetic"] != (f'data-synthetic="true">{SYNTHETIC_MARK}' in page):
-        raise error("合成資料標記與 manifest 不一致")
+    for name, mark in SYNTHETIC_MARKS.items():
+        page = (folder / name).read_text(encoding="utf-8")
+        external = re.search(
+            r"""<(?:script|link|img|iframe|source|video|audio)\b[^>]*\b(?:src|href)\s*=\s*["']?\s*(?:https?:)?//""",
+            page,
+            re.IGNORECASE,
+        ) or re.search(r"(?:@import|url\()\s*[\"']?\s*(?:https?:)?//", page, re.IGNORECASE)
+        if external:
+            raise error(f"{name} 會向外部載入資源")
+        if manifest["contains_synthetic"] != (f'data-synthetic="true">{mark}' in page):
+            raise error(f"{name} 的合成資料標記與 manifest 不一致")
+        for target in re.findall(r"""\bhref\s*=\s*["']([^"'#:]+)["']""", page):
+            if not (folder / target).is_file():
+                raise error(f"{name} 連到不存在的檔案 {target}")
 
 
 # --- 公開輸出 ---------------------------------------------------------------
@@ -277,7 +289,7 @@ def check_public(folder: Path) -> list[str]:
     return [
         "檔名都在白名單上，雜湊一致",
         "沒有本機路徑、電子郵件或憑證",
-        f"沒有未核准來源的數值（{', '.join(withheld) or '無'}）",
+        f"沒有不公開來源的數值（{', '.join(withheld) or '無'}）",
         f"只放算出結果的來源沒有個別原始值（{', '.join(derived) or '無'}）",
         "每個用到的來源都有標示",
         "頁面自包含，合成標記正確",
@@ -293,7 +305,7 @@ def _no_withheld_rows(name: str, text: str, withheld: list[str]) -> None:
             continue
         if name == "coverage.csv" and row["cell_status"] == "not_run" and not row["observed_years"]:
             continue
-        raise PublishError(f"{name} 含有未核准來源 {', '.join(sorted(tokens & set(withheld)))} 的資料列")
+        raise PublishError(f"{name} 含有不公開來源 {', '.join(sorted(tokens & set(withheld)))} 的資料列")
 
 
 def _documents(folder: Path) -> dict[str, dict]:
@@ -346,17 +358,17 @@ def _credits_present(folder: Path, manifest: dict) -> None:
     for source, spec in manifest["config"]["sources"].items():
         if manifest["sources"][source]["state"] != "ok":
             continue
-        for name in ("report.html", "methods.md", "summary.en.md"):
+        for name in ("report.html", "methods.md", "summary.en.md", "index.html"):
             text = html.unescape((folder / name).read_text(encoding="utf-8"))
             credit = spec["license"]["attribution"]
-            if name == "summary.en.md":
+            if name in ("summary.en.md", "index.html"):
                 credit = spec["license"].get("attribution_en") or credit
             if credit not in text:
                 raise PublishError(f"{name} 沒有標示來源 {source}")
 
 
 def _no_withheld_json(documents: dict[str, dict], withheld: list[str]) -> None:
-    """頁面內嵌資料與 JSON 檔裡，未核准來源只能出現在「未納入」的說明。"""
+    """頁面內嵌資料與 JSON 檔裡，不公開來源只能出現在「未納入」的說明。"""
     metadata = {"sources", "config", "files"}  # 出處與授權說明本來就要列出來
 
     def has_number(node: object) -> bool:
@@ -388,12 +400,12 @@ def _no_withheld_json(documents: dict[str, dict], withheld: list[str]) -> None:
                 tokens |= set(values) & set(withheld)
             carries = any(isinstance(node.get(k), (int, float)) for k in numeric) or isinstance(values, dict)
             if carries and tokens & set(withheld):
-                raise PublishError(f"{name} 含有未核准來源的數值")
+                raise PublishError(f"{name} 含有不公開來源的數值")
             for key, child in node.items():
                 if key in metadata:
                     continue
                 if set(re.split(r"[:+|]", key)) & set(withheld) and has_number(child):
-                    raise PublishError(f"{name} 含有未核准來源 {key} 的數值")
+                    raise PublishError(f"{name} 含有不公開來源 {key} 的數值")
                 walk(child, name)
         elif isinstance(node, list):
             for child in node:

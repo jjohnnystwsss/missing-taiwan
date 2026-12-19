@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="description" content="Does the average growth rate change when {{ facts.target_en }} is left out of a cross-country comparison? A reproducible leave-one-out experiment.">
+<title>{{ "Synthetic demo: " if meta.synthetic else "" }}Does the answer change when {{ facts.target_en }} is left out?</title>
+<style>{{ css|safe }}</style>
+</head>
+<body class="english">
+{% if meta.synthetic %}
+<p class="banner" data-synthetic="true">Synthetic test data: every number on this page is made up to demonstrate the software.</p>
+{% endif %}
+{% set primary = sources[meta.primary] %}
+<header class="wrap top">
+  <p class="switch"><a href="report.html" hreflang="zh-Hant">Interactive report (in Traditional Chinese)</a></p>
+  <h1>Does the answer change when {{ facts.target_en }} is left out of cross-country statistics?</h1>
+  {% if facts.unlisted_en %}
+  <p class="lede">The files downloaded from the {{ facts.unlisted_long_en|join(" and the ") }} have no row for {{ facts.target_en }}, so a comparison built only on them runs without it. This page measures how much that matters for one simple number: the average growth rate of {{ facts.n }} economies.</p>
+  {% else %}
+  <p class="lede">This page measures how much including or leaving out {{ facts.target_en }} matters for one simple number: the average growth rate of {{ facts.n }} economies.</p>
+  {% endif %}
+  {% if facts.own %}
+  <dl class="answers">
+    <div>
+      <dt>How much does the average move?</dt>
+      <dd>By <strong>{{ facts.own.mean_abs_delta_pp|pct }}</strong> percentage points a year on average, {{ meta.years|first }}–{{ meta.years|last }}. Including {{ facts.target_en }} raises the average in {{ facts.positive }} years and lowers it in {{ facts.negative }}. The largest change is {{ facts.peak_delta|pp }} in {{ facts.own.max_abs_year }}.</dd>
+    </div>
+    <div>
+      <dt>Is that a lot?</dt>
+      <dd>{{ facts.target_en }} ranks <strong>{{ facts.own.influence_rank }} of {{ facts.n }}</strong>. {% if facts.bigger_en %}Leaving out any one of these moves the average more: {{ facts.bigger_en|join(", ") }}.{% else %}No other economy moves the average more.{% endif %}{% if facts.own.influence_rank > facts.n / 2 %} In this sample, {{ facts.target_en }}’s effect is not unusually large.{% endif %}</dd>
+    </div>
+  </dl>
+  {% endif %}
+  <p class="note">Data: {{ primary.title_en }}, equal weights. The sample was chosen in advance for this study and does not represent Asia as a whole.</p>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="h-years">
+  <h2 id="h-years">Every year, with and without {{ facts.target_en }}</h2>
+  <p>Each bar is the mean real GDP growth rate of all {{ facts.n }} economies minus the mean of the {{ facts.n - 1 }} without {{ facts.target_en }}, in percentage points.</p>
+  <div class="plot" role="img" aria-label="Bar chart of the yearly difference. The same numbers are in the table below.">
+    {% for tick in chart.ticks %}
+    <div class="tick{{ " zero" if tick.zero else "" }}" style="top:{{ tick.top }}%"><span>{{ tick.label }}</span></div>
+    {% endfor %}
+    {% for bar in chart.bars %}
+    {% if bar.missing %}
+    <span class="gap" style="left:{{ bar.center }}%">n/a</span>
+    {% else %}
+    <div class="bar {{ "up" if bar.up else "down" }}" style="left:{{ bar.center }}%;width:{{ bar.width }}%;top:{{ bar.top }}%;height:{{ bar.height }}%">{% if bar.label %}<b>{{ bar.label }}</b>{% endif %}</div>
+    {% endif %}
+    <span class="year" style="left:{{ bar.center }}%"><i>{{ bar.year // 100 }}</i>{{ "%02d"|format(bar.year % 100) }}</span>
+    {% endfor %}
+  </div>
+  <details>
+    <summary>Table</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Year</th><th scope="col" class="num">{{ facts.target_en }} (%)</th><th scope="col" class="num">All {{ facts.n }} (%)</th><th scope="col" class="num">Without {{ facts.target_en }} (%)</th><th scope="col" class="num">Difference (pp)</th></tr></thead>
+      <tbody>
+      {% for year in meta.years %}
+      {% if year in facts.by_year %}
+      {% set row = facts.by_year[year] %}
+      <tr><th scope="row">{{ year }}</th><td class="num">{{ row.value|pct }}</td><td class="num">{{ row.full|pct }}</td><td class="num">{{ row.minus|pct }}</td><td class="num">{{ row.delta|pp }}</td></tr>
+      {% else %}
+      <tr><th scope="row">{{ year }}</th><td colspan="4">Not computable: at least one economy has no value.</td></tr>
+      {% endif %}
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </details>
+  {% set example = facts.by_year.get(meta.showcase[0]) %}
+  {% if example %}
+  <p>Take {{ meta.showcase[0] }}. {{ facts.target_en }} grew {{ example.value|pct }}%. The mean of all {{ facts.n }} economies was {{ example.full|pct }}%; without {{ facts.target_en }} it was {{ example.minus|pct }}%. The difference is {{ example.delta|pp }}, which equals ({{ example.value|pct }} − ({{ example.full|pct }})) ÷ {{ facts.n - 1 }}.</p>
+  {% endif %}
+</section>
+
+<section class="wrap" aria-labelledby="h-rank">
+  <h2 id="h-rank">Compared with leaving out any other economy</h2>
+  <p>The same experiment, repeated for each economy in turn. The number is the average absolute change in the yearly mean, in percentage points.</p>
+  <div class="scroll"><table class="ranking">
+    <thead><tr><th scope="col" class="num">Rank</th><th scope="col">Left out</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col" class="num">Average change</th><th scope="col" class="num wide">Largest in</th></tr></thead>
+    <tbody>
+    {% for row in facts.influence %}
+    <tr{% if row.iso3 == meta.target %} class="is-target"{% endif %}><td class="num">{{ row.influence_rank }}</td><th scope="row">{{ facts.en[row.iso3] }}</th><td class="track" aria-hidden="true"><span style="width:{{ (100 * row.mean_abs_delta_pp / facts.top.mean_abs_delta_pp)|round(2) }}%"></span></td><td class="num">{{ row.mean_abs_delta_pp|pct }}</td><td class="num wide">{{ row.max_abs_year }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+{% if facts.other_ranks %}
+<section class="wrap" aria-labelledby="h-sources">
+  <h2 id="h-sources">Other sources and weights</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Weights</th><th scope="col" class="num">{{ facts.target_en }}’s rank</th><th scope="col" class="num">Average change (pp)</th><th scope="col" class="num">Years</th></tr></thead>
+    <tbody>
+    {% for row in facts.other_ranks %}
+    <tr><th scope="row">{{ row.label_en }}</th><td>{{ "previous-year population" if row.analysis == "population_weighted" else "equal" }}</td><td class="num">{{ row.influence_rank }} of {{ facts.n }}</td><td class="num">{{ row.mean_abs_delta_pp|pct }}</td><td class="num">{{ row.valid_years }}/{{ row.expected_years }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="note">{% for short, long in facts.abbreviations %}{{ short }}: {{ long }}. {% endfor %}</p>
+  <p class="note">Hybrid rows keep the other economies from WDI and take only {{ facts.target_en }} from the second source. No institution publishes them in this form.</p>
+</section>
+{% endif %}
+
+<section class="wrap" aria-labelledby="h-limits">
+  <h2 id="h-limits">What this does not show</h2>
+  <ul>
+    <li>It is descriptive. There is no causal claim and no significance test.</li>
+    <li>With equal weights, the change is fixed by arithmetic: how far an economy is from the mean, divided by the number of others. The formula is not a finding; the distances are.</li>
+    <li>The result belongs to this sample: {{ facts.en.values()|join(", ") }}. A different list gives different numbers and ranks.</li>
+    <li>One economy is removed at a time. Leaving out several together is not covered.</li>
+    <li>A missing row in a file does not mean the database has no code for the economy, or that published aggregates exclude it. It says nothing about why a source lists or omits an economy.</li>
+    <li>Historical values can include estimates and are revised over time.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="reproduce" aria-labelledby="h-data">
+  <h2 id="h-data">Data and downloads</h2>
+  <ul>
+  {% for source in sources.values() if source.state == "ok" %}
+    <li>{{ source.license.attribution_en or source.license.attribution }}</li>
+  {% endfor %}
+  </ul>
+  {% if results_only %}
+  <p>For {{ results_only|join(" and ") }}, this site shows only computed averages, differences and ranks, not the individual source values.</p>
+  {% endif %}
+  <p>Results: {% for name in downloads %}<a href="{{ name }}" download>{{ name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Summary: <a href="summary.en.md" download>summary.en.md</a>. Methods (Traditional Chinese): <a href="methods.md" download>methods.md</a>. Code: <a href="{{ repository }}">{{ repository|replace("https://", "") }}</a>.</p>
+  <p class="note">run_id <code>{{ meta.run_id }}</code>, Missing Taiwan {{ meta.version }}. Economies are listed under the separate codes the sources use.</p>
+</section>
+</main>
+</body>
+</html>

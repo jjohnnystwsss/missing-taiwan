@@ -9,10 +9,12 @@ from pathlib import Path
 import pandas as pd
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
+from .. import REPOSITORY_URL
 from ..analysis.effects import HYBRID_PREFIX, hybrid_name
 from ..contracts import METRIC_LABELS, METRIC_UNITS, METRICS, STATUS_LABELS, TOLERANCE, Config
-from .figure import deltas_svg
+from .figure import deltas_svg, html_bars, ranking_svg, signed
 
+ENGLISH_DOWNLOADS = ("effects.csv", "influence.csv", "coverage.csv", "regression.json", "manifest.json")
 WEIGHT_OF = {"equal_growth": "equal", "hybrid_growth": "equal", "population_weighted": "population"}
 
 
@@ -27,11 +29,6 @@ def _environment() -> Environment:
     environment.filters["pp"] = signed
     environment.filters["pct"] = lambda v, digits=3: f"{v:.{digits}f}".replace("-", "−")
     return environment
-
-
-def signed(value: float, digits: int = 3) -> str:
-    """帶正負號，負號用真正的減號。"""
-    return f"{value:+.{digits}f}".replace("-", "−")
 
 
 def embed_json(payload: object) -> str:
@@ -320,6 +317,12 @@ def build_facts(payload: dict[str, object], config: Config) -> dict[str, object]
     facts: dict[str, object] = {
         **{g: [payload["sources"][k]["name"] for k in keys] for g, keys in groups.items()},
         **{f"{g}_en": [names_en[k] for k in keys] for g, keys in groups.items()},
+        "unlisted_long_en": [
+            f"{payload['sources'][k]['title_en']} ({names_en[k]})" for k in groups["unlisted"]
+        ],
+        "abbreviations": [
+            (names_en[k], s["title_en"]) for k, s in payload["sources"].items() if s["state"] == "ok"
+        ],
         "target_zh": zh[target],
         "target_en": en[target],
         "deltas": deltas,
@@ -333,7 +336,12 @@ def build_facts(payload: dict[str, object], config: Config) -> dict[str, object]
         "zh": zh,
         "en": en,
         "influence": table,
-        "bigger": [zh[r["iso3"]] for r in table if own and r["mean_abs_delta_pp"] > own["mean_abs_delta_pp"]],
+        **{
+            key: [
+                names[r["iso3"]] for r in table if own and r["mean_abs_delta_pp"] > own["mean_abs_delta_pp"]
+            ]
+            for key, names in (("bigger", zh), ("bigger_en", en))
+        },
         "by_year": {
             int(y): {
                 "full": v["full"],
@@ -356,7 +364,7 @@ def build_facts(payload: dict[str, object], config: Config) -> dict[str, object]
 
 
 def render(run_dir: Path, profile: str) -> Path:
-    """寫出 report.html、methods.md、summary.en.md 與主圖 SVG，回傳頁面路徑。"""
+    """寫出互動頁、英文頁、方法、英文摘要與靜態圖，回傳互動頁路徑。"""
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     config = Config.model_validate(manifest["config"])
     payload = build_payload(run_dir, profile)
@@ -373,12 +381,31 @@ def render(run_dir: Path, profile: str) -> Path:
         "names": _names,
         "hybrid_name": hybrid_name,
     }
+    css = (templates / "report.css").read_text(encoding="utf-8")
+    names_en = _source_names(config, NAMES_EN)
+    (run_dir / "index.html").write_text(
+        environment.get_template("index.html.j2").render(
+            **context,
+            css=css,
+            chart=html_bars(payload, facts),
+            repository=REPOSITORY_URL,
+            downloads=ENGLISH_DOWNLOADS,
+            results_only=[
+                names_en[key]
+                for key, source in payload["sources"].items()
+                if profile == "public"
+                and source["state"] == "ok"
+                and source["license"]["publish"] == "derived"
+            ],
+        ),
+        encoding="utf-8",
+    )
     page = run_dir / "report.html"
     page.write_text(
         environment.get_template("report.html.j2").render(
             **context,
             data=embed_json(payload),
-            css=(templates / "report.css").read_text(encoding="utf-8"),
+            css=css,
             js=(templates / "report.js").read_text(encoding="utf-8"),
         ),
         encoding="utf-8",
@@ -388,5 +415,8 @@ def render(run_dir: Path, profile: str) -> Path:
     for name in ("methods.md", "summary.en.md"):
         text = plain.get_template(f"{name}.j2").render(**context)
         (run_dir / name).write_text(text.replace("<", "&lt;").rstrip() + "\n", encoding="utf-8")
-    (run_dir / "figure-deltas.svg").write_text(deltas_svg(payload, facts), encoding="utf-8")
+    for name, draw in (("deltas", deltas_svg), ("ranking", ranking_svg)):
+        for lang, suffix in (("zh", ""), ("en", ".en")):
+            figure = run_dir / f"figure-{name}{suffix}.svg"
+            figure.write_text(draw(payload, facts, lang), encoding="utf-8")
     return page

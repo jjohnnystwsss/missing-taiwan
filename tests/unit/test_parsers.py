@@ -35,7 +35,7 @@ def wdi_files(tmp_path, demo, growth, **options):
     return files
 
 
-def test_m03_blank_year_and_absent_row_are_different(tmp_path, demo):
+def test_blank_year_and_absent_row_are_different(tmp_path, demo):
     blank = {"AAA": FULL, "BBB": FULL, "TWN": {**FULL, 2020: ""}}
     observations = parse_snapshot("wdi", wdi_files(tmp_path / "a", demo, blank), demo)
     assert cell(observations, "real_gdp_growth_pct", "TWN", 2020)["status"] == "year_missing"
@@ -49,7 +49,7 @@ def test_m03_blank_year_and_absent_row_are_different(tmp_path, demo):
     assert (row["cell_status"], row["eligible_years"], row["observed_years"]) == ("entity_absent", 6, 0)
 
 
-def test_m03_lost_control_rows_mean_source_error(tmp_path, demo):
+def test_lost_control_rows_mean_source_error(tmp_path, demo):
     with pytest.raises(SourceParseError, match="控制列"):
         parse_snapshot("wdi", wdi_files(tmp_path, demo, {"TWN": FULL}), demo)
     broken = source_error_observations("wdi", demo, "s")
@@ -128,7 +128,7 @@ def weo_files(tmp_path, demo, overrides=None, **options):
     return files
 
 
-def test_m04_weo_filters_and_scales(tmp_path, demo):
+def test_weo_filters_and_scales(tmp_path, demo):
     extra = {
         "gdp_usd": {"TWN": {**FULL, 2023: 2.5}, "WEOWORLD": {2023: 105000}, "ZZZ": {2023: 1}},
         "gdp_pc_usd": {"TWN": {**FULL, 2023: 2.5}},
@@ -208,7 +208,7 @@ def pwt_file(tmp_path, demo, levels, **options):
     )
 
 
-def test_m05_growth_needs_two_adjacent_years_of_the_same_place(tmp_path, demo):
+def test_growth_needs_two_adjacent_years_of_the_same_place(tmp_path, demo):
     steady = dict.fromkeys(YEARS, 100.0)
     gap = {year: 100.0 + year - 2017 for year in YEARS if year != 2020}
     levels = {"AAA": {**steady, 2023: 103.0}, "BBB": gap, "TWN": steady}
@@ -254,7 +254,7 @@ def dgbas_rows(demo, **growth):
     ]
 
 
-def test_m06_only_the_exact_item_frequency_and_type(tmp_path, demo):
+def test_only_the_exact_item_frequency_and_type(tmp_path, demo):
     path = tmp_path / demo.sources["dgbas"].files[0].name
     rows = dgbas_rows(demo, y2023="", y2022=-1.2)
     noise = [
@@ -274,7 +274,7 @@ def test_m06_only_the_exact_item_frequency_and_type(tmp_path, demo):
     assert (applicable["observed"], applicable["eligible"]) == (23, 24)
 
 
-def test_m06_similar_item_name_is_not_a_substitute(tmp_path, demo):
+def test_similar_item_name_is_not_a_substitute(tmp_path, demo):
     path = tmp_path / demo.sources["dgbas"].files[0].name
     rows = [("經濟成長率（%）" if r[0] == "經濟成長率(%)" else r[0], *r[1:]) for r in dgbas_rows(demo)]
     synthetic.write_dgbas_xml(path, rows)

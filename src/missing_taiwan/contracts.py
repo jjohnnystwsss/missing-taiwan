@@ -327,7 +327,7 @@ def parse_number(raw: object, *, file: str, locator: str) -> Decimal | None:
 
 
 def to_canonical(value: Decimal, scale: int) -> float:
-    """用十進位乘上換算倍數再轉浮點，避免 1.1 × 10⁹ 之類的尾差。"""
+    """用十進位乘上換算倍數再轉浮點，避免 4.35 × 100 變成 434.99999999999994。"""
     return float(value * scale)
 
 

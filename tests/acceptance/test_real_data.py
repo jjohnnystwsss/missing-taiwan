@@ -1,4 +1,4 @@
-"""規格第 8 節的真資料驗收。需要本機已封存的快照；CI 沒有資料時整份略過。
+"""真資料驗收。需要本機已封存的快照；CI 沒有資料時整份略過。
 
 用 MT_SNAPSHOT 指定快照名稱，預設 study01。
 """
@@ -24,7 +24,7 @@ pytestmark = pytest.mark.realdata
 
 ROOT = REPO / "data" / "raw"
 NAME = os.environ.get("MT_SNAPSHOT", "study01")
-PILOT = yaml.safe_load((REPO / "tests/acceptance/pilot_2026-12-19.yaml").read_text(encoding="utf-8"))
+REFERENCE = yaml.safe_load((REPO / "tests/acceptance/reference_2026-12-19.yaml").read_text(encoding="utf-8"))
 
 
 @dataclass
@@ -53,8 +53,8 @@ def full(tmp_path_factory, asia12: Config) -> Finished:
 
 def same_file(full: Finished, key: str) -> None:
     source, name = key.split("/")
-    if full.snapshot.entry(source, name)["sha256"] != PILOT["files"][key]:
-        pytest.skip(f"{key} 與先導快照不同版本，另行檢閱差異")
+    if full.snapshot.entry(source, name)["sha256"] != REFERENCE["files"][key]:
+        pytest.skip(f"{key} 與參考值的快照不同版本，另行檢閱差異")
 
 
 def target(full: Finished, analysis: str, source: str, year: int) -> pd.Series:
@@ -83,16 +83,16 @@ def value(full: Finished, source: str, metric: str, year: int, iso3: str = "TWN"
 
 @pytest.mark.parametrize("source", ["pwt11", "weo"])
 @pytest.mark.parametrize("year", [2020, 2023])
-def test_pilot_effects(full, source, year):
+def test_reference_effects(full, source, year):
     if source == "pwt11":
         same_file(full, "pwt11/pwt110.xlsx")
-    expected = PILOT["equal_growth"][source][year]
+    expected = REFERENCE["equal_growth"][source][year]
     row = target(full, "equal_growth", source, year)
     for key, column in (("full", "full"), ("minus", "minus"), ("delta", "delta_pp")):
         assert row[column] == pytest.approx(expected[key], abs=1e-6)
 
 
-def test_pilot_influence_and_regression(full):
+def test_reference_influence_and_regression(full):
     same_file(full, "pwt11/pwt110.xlsx")
     influence = pd.read_csv(full.out / "influence.csv")
     own = influence[
@@ -100,27 +100,27 @@ def test_pilot_influence_and_regression(full):
         & (influence["source"] == "pwt11")
         & (influence["iso3"] == "TWN")
     ].iloc[0]
-    assert own["mean_abs_delta_pp"] == pytest.approx(PILOT["pwt_influence"]["mean_abs"], abs=1e-6)
-    assert own["mean_signed_delta_pp"] == pytest.approx(PILOT["pwt_influence"]["mean_signed"], abs=1e-6)
-    assert own["max_abs_year"] == PILOT["pwt_influence"]["max_abs_year"]
+    assert own["mean_abs_delta_pp"] == pytest.approx(REFERENCE["pwt_influence"]["mean_abs"], abs=1e-6)
+    assert own["mean_signed_delta_pp"] == pytest.approx(REFERENCE["pwt_influence"]["mean_signed"], abs=1e-6)
+    assert own["max_abs_year"] == REFERENCE["pwt_influence"]["max_abs_year"]
     import json
 
     report = json.loads((full.out / "regression.json").read_text(encoding="utf-8"))
     drop = next(f for f in report["leave_one_out"] if f["omitted_iso3"] == "TWN")
-    assert report["full"]["slope"] == pytest.approx(PILOT["regression"]["full"], abs=1e-5)
-    assert drop["slope"] == pytest.approx(PILOT["regression"]["minus"], abs=1e-5)
-    assert drop["slope_delta"] == pytest.approx(PILOT["regression"]["delta"], abs=1e-5)
+    assert report["full"]["slope"] == pytest.approx(REFERENCE["regression"]["full"], abs=1e-5)
+    assert drop["slope"] == pytest.approx(REFERENCE["regression"]["minus"], abs=1e-5)
+    assert drop["slope_delta"] == pytest.approx(REFERENCE["regression"]["delta"], abs=1e-5)
     assert len(report["points"]) == 12
 
 
 def test_raw_values(full):
     same_file(full, "pwt11/pwt110.xlsx")
-    raw = PILOT["pwt_raw"]
+    raw = REFERENCE["pwt_raw"]
     assert value(full, "pwt11", "rgdpna", 2022) == raw["rgdpna_2022"]
     assert value(full, "pwt11", "rgdpna", 2023) == raw["rgdpna_2023"]
     assert value(full, "pwt11", "population", 2023) == pytest.approx(raw["pop_2023"] * 1e6)
     assert value(full, "pwt11", "real_gdp_growth_pct", 2023) == pytest.approx(raw["growth_2023"], abs=1e-8)
-    for metric, expected in PILOT["dgbas_2023"].items():
+    for metric, expected in REFERENCE["dgbas_2023"].items():
         assert value(full, "dgbas", metric, 2023) == pytest.approx(expected, rel=1e-12)
 
 
@@ -142,17 +142,17 @@ def test_weo_values_match_the_local_json(full, asia12):
 
 
 @pytest.mark.parametrize("year", [2020, 2023])
-def test_pilot_hybrid(full, year):
+def test_reference_hybrid(full, year):
     same_file(full, "wdi/NY.GDP.MKTP.KD.ZG.zip")
     same_file(full, "dgbas/na8101a1a.xml")
     row = target(full, "hybrid_growth", "hybrid:wdi+dgbas", year)
-    assert row["delta_pp"] == pytest.approx(PILOT["hybrid_wdi_dgbas"][year], abs=1e-6)
+    assert row["delta_pp"] == pytest.approx(REFERENCE["hybrid_wdi_dgbas"][year], abs=1e-6)
 
 
-def test_pilot_coverage(full):
+def test_reference_coverage(full):
     coverage = pd.read_csv(full.out / "coverage.csv")
     totals = coverage.groupby("source")[["observed_years", "eligible_years"]].sum()
-    for source, (observed, eligible) in PILOT["coverage"].items():
+    for source, (observed, eligible) in REFERENCE["coverage"].items():
         assert tuple(totals.loc[source].astype(int)) == (observed, eligible)
 
 

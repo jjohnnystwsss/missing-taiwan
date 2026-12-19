@@ -1,4 +1,4 @@
-"""公開版：從觀察值重新篩選來源、重算、重畫，再用白名單複製。未核准的來源從一開始就不進來。"""
+"""公開版：從觀察值重新篩選來源、重算、重畫，再用白名單複製。不公開的來源從一開始就不進來。"""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from ..contracts import Config, Observations
 from .redact import redact, sources_at
 from .validate import PUBLIC_FILES, check_public, check_run, read_manifest
 
-WITHHELD = "授權條件尚未核准公開，公開版不含此來源的數值"
+WITHHELD = "授權條件尚未確認，公開版不含此來源的數值"
 
 
 def export(run_dir: Path, out: Path) -> list[str]:

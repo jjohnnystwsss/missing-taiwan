@@ -70,7 +70,7 @@ def test_fetch_validate_and_seal(tmp_path, online, inputs):
     assert len(calls) == 12
 
 
-def test_m10_403_stops_that_source_and_is_not_missing_taiwan(tmp_path, online, inputs):
+def test_403_stops_that_source_and_is_not_missing_taiwan(tmp_path, online, inputs):
     client, calls = server(inputs, lambda r, _: httpx.Response(403) if "/weo/" in r.url.path else None)
     snapshot = open_snapshot(tmp_path / "raw", "s1", create=True)
     failed = fetch(snapshot, online, client=client, sleep=lambda _: None, log=quiet)
@@ -92,7 +92,7 @@ def test_m10_403_stops_that_source_and_is_not_missing_taiwan(tmp_path, online, i
     assert snapshot.manifest["status"] == "sealed"
 
 
-def test_m10_html_with_status_200_is_quarantined(tmp_path, online, inputs):
+def test_html_with_status_200_is_quarantined(tmp_path, online, inputs):
     page = "<!DOCTYPE html><html><body>Just a moment...</body></html>"
     client, _ = server(
         inputs, lambda r, _: httpx.Response(200, text=page) if r.url.path.endswith("CD.zip") else None

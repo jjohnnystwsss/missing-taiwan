@@ -25,7 +25,7 @@ def target_row(effects: Effects, year: int = 2023, iso3: str = "TWN"):
     return frame[(frame["year"] == year) & (frame["omitted_iso3"] == iso3)].iloc[0]
 
 
-def test_m01_equal_weight_three_places():
+def test_equal_weight_three_places():
     effects = leave_one_out(make_panel("s", {"real_gdp_growth_pct": GROWTH}), THREE, "equal")
     row = target_row(effects)
     assert (row["full"], row["minus"], row["delta_pp"]) == (4.0, 2.0, 2.0)
@@ -36,7 +36,7 @@ def test_m01_equal_weight_three_places():
 
 
 @pytest.mark.parametrize("factor", [1.0, 1e6])
-def test_m02_population_weight_is_scale_free(factor):
+def test_population_weight_is_scale_free(factor):
     people = {i: {y: v * factor for y, v in s.items()} for i, s in PEOPLE.items()}
     panel = make_panel("s", {"real_gdp_growth_pct": GROWTH, "population": people})
     row = target_row(leave_one_out(panel, THREE, "population"))

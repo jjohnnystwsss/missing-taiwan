@@ -28,3 +28,4 @@ jobs:
           uv run mt check --run build/demo
           uv run mt export --run build/demo --profile public --out build/public
           uv run mt check --run build/public
+          uv run python scripts/pages.py check

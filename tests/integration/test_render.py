@@ -47,7 +47,7 @@ def embedded(folder) -> dict:
     return json.loads(re.search(r'id="data">(.*?)</script>', html, re.DOTALL).group(1))
 
 
-def test_m10_special_characters_are_escaped(page):
+def test_special_characters_are_escaped(page):
     html = (page / "report.html").read_text(encoding="utf-8")
     assert "<img" not in html
     assert html.count("</script>") == 2  # 只有頁面自己的兩個 script

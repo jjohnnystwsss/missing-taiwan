@@ -720,7 +720,7 @@
       source.name, f.file, f.release || "", (f.retrieved_at_utc || "").replace("T", " ").replace("+00:00", " UTC") + (f.retrieval === "manual" ? "（人工下載）" : ""),
       f.source_updated_at || "—", h("span", { class: "hash" }, f.sha256), /^https?:/.test(f.url) ? h("a", { href: f.url, rel: "noreferrer" }, "原始檔") : f.url]));
     $("files").replaceChildren(table(["來源", "檔名", "版本", "取得時間", "來源標示的更新時間", "SHA-256", "網址"], rows));
-    const names = ["effects.csv", "influence.csv", "coverage.csv", "ranks.csv", "comparison.csv", "hybrid_decomposition.csv", "regression.json", "audit.json", "manifest.json", "methods.md", "summary.en.md", "figure-deltas.svg"];
+    const names = ["effects.csv", "influence.csv", "coverage.csv", "ranks.csv", "comparison.csv", "hybrid_decomposition.csv", "regression.json", "audit.json", "manifest.json", "methods.md", "summary.en.md", "figure-deltas.svg", "figure-ranking.svg"];
     $("downloads").replaceChildren("以下檔案和這一頁放在同一個資料夾：", ...names.flatMap((name, i) => [i ? "、" : "", h("a", { href: name, download: name }, name)]), "。每張圖下方的表格也可以直接下載 CSV。");
   }
   function drawCitations() {

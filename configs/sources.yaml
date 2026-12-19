@@ -69,6 +69,7 @@ sources:
   wdi:
     kind: wdi
     title: World Development Indicators
+    title_en: World Bank World Development Indicators
     publisher: World Bank
     release: null
     landing_url: https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures
@@ -133,6 +134,7 @@ sources:
   weo:
     kind: weo
     title: World Economic Outlook
+    title_en: IMF World Economic Outlook
     publisher: International Monetary Fund
     release: World Economic Outlook (October 2026)
     landing_url: https://www.imf.org/external/datamapper/api/help
@@ -147,12 +149,13 @@ sources:
       name: IMF Copyright and Usage（含 Special Terms for Statistical Data）
       name_en: IMF Copyright and Usage
       url: https://www.imf.org/en/About/copyright-and-terms
-      # 2026-12-19 核准：公開輸出放算出的平均、差值與名次，並標示來源；各經濟體的原始數值不放。
+      # 公開輸出只放算出的平均、差值與名次，並標示來源；各經濟體的原始數值不放。
       publish: derived
       attribution: >-
         Source: International Monetary Fund, World Economic Outlook Database, October 2026,
         https://data.imf.org/datasets/WEO (retrieved via IMF DataMapper).
         Averages, differences and ranks are computed by this project, not by the IMF.
+        Reuse is subject to the IMF's terms: https://www.imf.org/en/About/copyright-and-terms.
     # 回應缺 projection-year 時，只有在這裡登記已核對的歷史區間才放行。
     historical_through: {}
     metrics:

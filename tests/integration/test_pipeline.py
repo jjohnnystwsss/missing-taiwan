@@ -51,7 +51,7 @@ def copy(finished, tmp_path):
     return tmp_path / "out"
 
 
-def test_demo_numbers_match_m01_and_m02(finished):
+def test_demo_numbers_match_hand_calculation(finished):
     effects = pd.read_csv(finished[0] / "out" / "effects.csv")
     rows = effects[
         (effects["source"] == "pwt11") & (effects["year"] == 2023) & (effects["omitted_iso3"] == "TWN")
@@ -73,7 +73,7 @@ def test_missing_states_survive_to_the_output(finished):
     assert effects[effects["source"] == "wdi"]["quality"].eq("insufficient_panel").all()
 
 
-def test_m09_order_of_rows_does_not_matter(finished, demo):
+def test_order_of_rows_does_not_matter(finished, demo):
     _, _, outcome = finished
     shuffled = outcome.results.observations.frame.sample(frac=1, random_state=7)
     again = analyse(Observations(shuffled), demo)
@@ -82,7 +82,7 @@ def test_m09_order_of_rows_does_not_matter(finished, demo):
     assert again.coverage.frame.equals(outcome.results.coverage.frame)
 
 
-def test_m09_rerun_is_byte_identical(finished, demo, tmp_path):
+def test_rerun_is_byte_identical(finished, demo, tmp_path):
     root, snapshot, outcome = finished
     again = run(snapshot, demo, tmp_path / "again", runs_dir=root / "runs")
     assert again.run_id == outcome.run_id
@@ -91,7 +91,7 @@ def test_m09_rerun_is_byte_identical(finished, demo, tmp_path):
     assert (root / "runs" / outcome.run_id / "manifest.json").exists()
 
 
-def test_m09_tampering_with_a_sealed_file_is_caught(tmp_path, demo):
+def test_tampering_with_a_sealed_file_is_caught(tmp_path, demo):
     snapshot = build_snapshot(tmp_path, demo)
     path = snapshot.path("weo", "NGDP_RPCH.json")
     path.chmod(0o644)
@@ -239,11 +239,11 @@ def test_public_whitelist_rejects(copy, tmp_path, name, content, message):
 
 
 def test_public_whitelist_rejects_withheld_rows(copy, tmp_path):
-    """即使有人手動把未核准來源的表格貼回公開資料夾，也會被擋。"""
+    """即使有人手動把不公開來源的表格貼回公開資料夾，也會被擋。"""
     publish_weo(copy, "withheld")
     public = tmp_path / "public"
     export(copy, public)
-    for name, message in (("effects.csv", "未核准來源"), ("audit.json", "未核准來源")):
+    for name, message in (("effects.csv", "不公開來源"), ("audit.json", "不公開來源")):
         kept = (public / name).read_bytes()
         shutil.copyfile(copy / name, public / name)
         reseal(public)
